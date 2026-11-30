@@ -502,12 +502,14 @@ type CreateIncidentCreated struct {
 	// Status (Japanese translation).
 	Status string `json:"status"`
 	// Root cause (Japanese translation).
-	RootCause    string                            `json:"root_cause"`
-	Experimental bool                              `json:"experimental"`
-	Metrics      CreateIncidentCreatedMetrics      `json:"metrics"`
-	Service      CreateIncidentCreatedService      `json:"service"`
-	Labels       []CreateIncidentCreatedLabelsItem `json:"labels"`
-	CreatedAt    time.Time                         `json:"created_at"`
+	RootCause    string `json:"root_cause"`
+	Experimental bool   `json:"experimental"`
+	// 対応フェーズの間隔（秒）。どちらかの時刻が記録されていないとき、またはメトリクス可視化を使えないプラン（Team
+	// / Pro 以外）では null になる。.
+	Metrics   CreateIncidentCreatedMetrics      `json:"metrics"`
+	Service   CreateIncidentCreatedService      `json:"service"`
+	Labels    []CreateIncidentCreatedLabelsItem `json:"labels"`
+	CreatedAt time.Time                         `json:"created_at"`
 }
 
 // GetUUID returns the value of UUID.
@@ -626,6 +628,8 @@ func (s *CreateIncidentCreatedLabelsItem) SetName(val string) {
 	s.Name = val
 }
 
+// 対応フェーズの間隔（秒）。どちらかの時刻が記録されていないとき、またはメトリクス可視化を使えないプラン（Team
+// / Pro 以外）では null になる。.
 type CreateIncidentCreatedMetrics struct {
 	// Time to Detect (seconds).
 	Ttd NilInt `json:"ttd"`
@@ -6553,6 +6557,22 @@ func (s *DeleteIncidentDocumentTemplateUnauthorized) SetErrors(val []string) {
 
 func (*DeleteIncidentDocumentTemplateUnauthorized) deleteIncidentDocumentTemplateRes() {}
 
+type DeleteIncidentDocumentTemplateUnprocessableEntity struct {
+	Error OptString `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteIncidentDocumentTemplateUnprocessableEntity) GetError() OptString {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteIncidentDocumentTemplateUnprocessableEntity) SetError(val OptString) {
+	s.Error = val
+}
+
+func (*DeleteIncidentDocumentTemplateUnprocessableEntity) deleteIncidentDocumentTemplateRes() {}
+
 // DeleteIncidentNoContent is response for DeleteIncident operation.
 type DeleteIncidentNoContent struct{}
 
@@ -7703,15 +7723,17 @@ type GetIncidentOK struct {
 	// Status (Japanese translation).
 	Status string `json:"status"`
 	// Root cause (Japanese translation).
-	RootCause    string                    `json:"root_cause"`
-	Experimental bool                      `json:"experimental"`
-	Metrics      GetIncidentOKMetrics      `json:"metrics"`
-	Service      GetIncidentOKService      `json:"service"`
-	Labels       []GetIncidentOKLabelsItem `json:"labels"`
-	CreatedAt    time.Time                 `json:"created_at"`
+	RootCause    string `json:"root_cause"`
+	Experimental bool   `json:"experimental"`
+	// 対応フェーズの間隔（秒）。どちらかの時刻が記録されていないとき、またはメトリクス可視化を使えないプラン（Team
+	// / Pro 以外）では null になる。.
+	Metrics   GetIncidentOKMetrics      `json:"metrics"`
+	Service   GetIncidentOKService      `json:"service"`
+	Labels    []GetIncidentOKLabelsItem `json:"labels"`
+	CreatedAt time.Time                 `json:"created_at"`
 	// Incident description.
 	Description OptNilString `json:"description"`
-	// State document as markdown.
+	// State document as markdown. null when the current plan does not include the state document.
 	StateDocument        OptNilString                            `json:"state_document"`
 	IncidentSlackChannel OptNilGetIncidentOKIncidentSlackChannel `json:"incident_slack_channel"`
 }
@@ -7876,6 +7898,8 @@ func (s *GetIncidentOKLabelsItem) SetName(val string) {
 	s.Name = val
 }
 
+// 対応フェーズの間隔（秒）。どちらかの時刻が記録されていないとき、またはメトリクス可視化を使えないプラン（Team
+// / Pro 以外）では null になる。.
 type GetIncidentOKMetrics struct {
 	// Time to Detect (seconds).
 	Ttd NilInt `json:"ttd"`
@@ -15477,12 +15501,14 @@ type ListIncidentsOKIncidentsItem struct {
 	// Status (Japanese translation).
 	Status string `json:"status"`
 	// Root cause (Japanese translation).
-	RootCause    string                                   `json:"root_cause"`
-	Experimental bool                                     `json:"experimental"`
-	Metrics      ListIncidentsOKIncidentsItemMetrics      `json:"metrics"`
-	Service      ListIncidentsOKIncidentsItemService      `json:"service"`
-	Labels       []ListIncidentsOKIncidentsItemLabelsItem `json:"labels"`
-	CreatedAt    time.Time                                `json:"created_at"`
+	RootCause    string `json:"root_cause"`
+	Experimental bool   `json:"experimental"`
+	// 対応フェーズの間隔（秒）。どちらかの時刻が記録されていないとき、またはメトリクス可視化を使えないプラン（Team
+	// / Pro 以外）では null になる。.
+	Metrics   ListIncidentsOKIncidentsItemMetrics      `json:"metrics"`
+	Service   ListIncidentsOKIncidentsItemService      `json:"service"`
+	Labels    []ListIncidentsOKIncidentsItemLabelsItem `json:"labels"`
+	CreatedAt time.Time                                `json:"created_at"`
 }
 
 // GetUUID returns the value of UUID.
@@ -15599,6 +15625,8 @@ func (s *ListIncidentsOKIncidentsItemLabelsItem) SetName(val string) {
 	s.Name = val
 }
 
+// 対応フェーズの間隔（秒）。どちらかの時刻が記録されていないとき、またはメトリクス可視化を使えないプラン（Team
+// / Pro 以外）では null になる。.
 type ListIncidentsOKIncidentsItemMetrics struct {
 	// Time to Detect (seconds).
 	Ttd NilInt `json:"ttd"`
@@ -27782,15 +27810,17 @@ type UpdateIncidentOK struct {
 	// Status (Japanese translation).
 	Status string `json:"status"`
 	// Root cause (Japanese translation).
-	RootCause    string                       `json:"root_cause"`
-	Experimental bool                         `json:"experimental"`
-	Metrics      UpdateIncidentOKMetrics      `json:"metrics"`
-	Service      UpdateIncidentOKService      `json:"service"`
-	Labels       []UpdateIncidentOKLabelsItem `json:"labels"`
-	CreatedAt    time.Time                    `json:"created_at"`
+	RootCause    string `json:"root_cause"`
+	Experimental bool   `json:"experimental"`
+	// 対応フェーズの間隔（秒）。どちらかの時刻が記録されていないとき、またはメトリクス可視化を使えないプラン（Team
+	// / Pro 以外）では null になる。.
+	Metrics   UpdateIncidentOKMetrics      `json:"metrics"`
+	Service   UpdateIncidentOKService      `json:"service"`
+	Labels    []UpdateIncidentOKLabelsItem `json:"labels"`
+	CreatedAt time.Time                    `json:"created_at"`
 	// Incident description.
 	Description OptNilString `json:"description"`
-	// State document as markdown.
+	// State document as markdown. null when the current plan does not include the state document.
 	StateDocument        OptNilString                               `json:"state_document"`
 	IncidentSlackChannel OptNilUpdateIncidentOKIncidentSlackChannel `json:"incident_slack_channel"`
 }
@@ -27955,6 +27985,8 @@ func (s *UpdateIncidentOKLabelsItem) SetName(val string) {
 	s.Name = val
 }
 
+// 対応フェーズの間隔（秒）。どちらかの時刻が記録されていないとき、またはメトリクス可視化を使えないプラン（Team
+// / Pro 以外）では null になる。.
 type UpdateIncidentOKMetrics struct {
 	// Time to Detect (seconds).
 	Ttd NilInt `json:"ttd"`
@@ -33553,6 +33585,22 @@ func (s *UpdateServiceArchitectureContextUnauthorized) SetErrors(val []string) {
 }
 
 func (*UpdateServiceArchitectureContextUnauthorized) updateServiceArchitectureContextRes() {}
+
+type UpdateServiceArchitectureContextUnprocessableEntity struct {
+	Error OptString `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateServiceArchitectureContextUnprocessableEntity) GetError() OptString {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateServiceArchitectureContextUnprocessableEntity) SetError(val OptString) {
+	s.Error = val
+}
+
+func (*UpdateServiceArchitectureContextUnprocessableEntity) updateServiceArchitectureContextRes() {}
 
 type UpdateServiceLabelNotFound struct {
 	Error OptString `json:"error"`
