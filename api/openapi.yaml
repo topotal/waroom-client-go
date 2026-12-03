@@ -2,7 +2,7 @@
 openapi: 3.1.0
 info:
   title: Waroom V0 Public API
-  version: 0.2.0
+  version: 0.2.4
   description: Public API for Waroom incident management
 servers:
 - url: https://api.app.waroom.com
@@ -97,8 +97,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -177,8 +177,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -268,6 +268,8 @@ paths:
                         experimental:
                           type: boolean
                         metrics:
+                          description: 対応フェーズの間隔（秒）。どちらかの時刻が記録されていないとき、またはメトリクス可視化を使えないプラン（Team
+                            / Pro 以外）では null になる。
                           type: object
                           required:
                           - ttd
@@ -357,8 +359,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -447,6 +449,8 @@ paths:
                   experimental:
                     type: boolean
                   metrics:
+                    description: 対応フェーズの間隔（秒）。どちらかの時刻が記録されていないとき、またはメトリクス可視化を使えないプラン（Team
+                      / Pro 以外）では null になる。
                     type: object
                     required:
                     - ttd
@@ -513,8 +517,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -594,6 +598,8 @@ paths:
                     experimental:
                       type: boolean
                     metrics:
+                      description: 対応フェーズの間隔（秒）。どちらかの時刻が記録されていないとき、またはメトリクス可視化を使えないプラン（Team
+                        / Pro 以外）では null になる。
                       type: object
                       required:
                       - ttd
@@ -657,7 +663,8 @@ paths:
                       type:
                       - string
                       - 'null'
-                      description: State document as markdown
+                      description: State document as markdown. null when the current
+                        plan does not include the state document
                     incident_slack_channel:
                       type:
                       - object
@@ -682,8 +689,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -773,6 +780,8 @@ paths:
                     experimental:
                       type: boolean
                     metrics:
+                      description: 対応フェーズの間隔（秒）。どちらかの時刻が記録されていないとき、またはメトリクス可視化を使えないプラン（Team
+                        / Pro 以外）では null になる。
                       type: object
                       required:
                       - ttd
@@ -836,7 +845,8 @@ paths:
                       type:
                       - string
                       - 'null'
-                      description: State document as markdown
+                      description: State document as markdown. null when the current
+                        plan does not include the state document
                     incident_slack_channel:
                       type:
                       - object
@@ -861,8 +871,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -922,8 +932,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -1014,8 +1024,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -1106,8 +1116,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -1252,8 +1262,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -1350,8 +1360,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -1520,8 +1530,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -1677,8 +1687,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -1827,8 +1837,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -1995,8 +2005,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2063,8 +2073,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2160,8 +2170,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2265,8 +2275,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2362,8 +2372,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2455,8 +2465,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2555,8 +2565,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2568,6 +2578,15 @@ paths:
                     type: string
         '404':
           description: Resource not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '422':
+          description: Validation error
           content:
             application/json:
               schema:
@@ -2624,8 +2643,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2714,8 +2733,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2777,8 +2796,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2842,8 +2861,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2921,8 +2940,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2984,8 +3003,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2997,6 +3016,15 @@ paths:
                     type: string
         '404':
           description: Resource not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '422':
+          description: Validation error
           content:
             application/json:
               schema:
@@ -3103,8 +3131,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -3205,8 +3233,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -3321,8 +3349,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -3388,8 +3416,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -3524,8 +3552,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -3663,8 +3691,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -3794,8 +3822,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -3861,8 +3889,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -3987,8 +4015,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4109,8 +4137,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4271,8 +4299,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4409,8 +4437,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4540,8 +4568,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4694,8 +4722,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4754,8 +4782,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4809,8 +4837,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4866,8 +4894,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4977,8 +5005,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5086,8 +5114,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5175,8 +5203,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5284,8 +5312,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5345,8 +5373,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5457,8 +5485,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5550,8 +5578,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5633,8 +5661,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5733,8 +5761,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5794,8 +5822,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5859,8 +5887,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5922,8 +5950,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5968,8 +5996,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5994,9 +6022,9 @@ paths:
       - Users
       operationId: listUsers
       summary: List users
-      description: |
-        組織のユーザーを返す。オンコールの API でユーザーを指定するときは、ここで返る sub を使う。
-        Team / Pro プランに加えて、オンコールを契約している組織でも使える。
+      description: '組織のユーザーを返す。オンコールの API でユーザーを指定するときは、ここで返る sub を使う。
+
+        '
       security:
       - bearerAuth: []
       parameters:
@@ -6133,8 +6161,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -6260,8 +6288,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -6382,8 +6410,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:

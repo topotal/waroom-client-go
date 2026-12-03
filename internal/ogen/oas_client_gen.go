@@ -424,8 +424,7 @@ type Invoker interface {
 	// ListUsers invokes listUsers operation.
 	//
 	// 組織のユーザーを返す。オンコールの API
-	// でユーザーを指定するときは、ここで返る sub を使う。 Team / Pro
-	// プランに加えて、オンコールを契約している組織でも使える。.
+	// でユーザーを指定するときは、ここで返る sub を使う。.
 	//
 	// GET /api/v0/users
 	ListUsers(ctx context.Context, params ListUsersParams) (ListUsersRes, error)
@@ -6827,8 +6826,7 @@ func (c *Client) sendListServices(ctx context.Context) (res ListServicesRes, err
 // ListUsers invokes listUsers operation.
 //
 // 組織のユーザーを返す。オンコールの API
-// でユーザーを指定するときは、ここで返る sub を使う。 Team / Pro
-// プランに加えて、オンコールを契約している組織でも使える。.
+// でユーザーを指定するときは、ここで返る sub を使う。.
 //
 // GET /api/v0/users
 func (c *Client) ListUsers(ctx context.Context, params ListUsersParams) (ListUsersRes, error) {
