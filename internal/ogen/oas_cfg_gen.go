@@ -10,7 +10,7 @@ import (
 )
 
 var regexMap = map[string]ogenregex.Regexp{
-	"^/[\\w\\-/]*$": ogenregex.MustCompile("^/[\\w\\-/]*$"),
+	"^(/[\\w\\-]+)+$": ogenregex.MustCompile("^(/[\\w\\-]+)+$"),
 }
 
 type (

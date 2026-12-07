@@ -1209,15 +1209,17 @@ func (s *CreateIncidentActionItemUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CreateIncidentActionItemUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfCreateIncidentActionItemUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes CreateIncidentActionItemUnprocessableEntity from json.
@@ -1225,18 +1227,29 @@ func (s *CreateIncidentActionItemUnprocessableEntity) Decode(d *jx.Decoder) erro
 	if s == nil {
 		return errors.New("invalid: unable to decode CreateIncidentActionItemUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -1244,6 +1257,38 @@ func (s *CreateIncidentActionItemUnprocessableEntity) Decode(d *jx.Decoder) erro
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode CreateIncidentActionItemUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateIncidentActionItemUnprocessableEntity) {
+					name = jsonFieldsNameOfCreateIncidentActionItemUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -3283,15 +3328,17 @@ func (s *CreateIncidentUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CreateIncidentUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfCreateIncidentUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes CreateIncidentUnprocessableEntity from json.
@@ -3299,18 +3346,29 @@ func (s *CreateIncidentUnprocessableEntity) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode CreateIncidentUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -3318,6 +3376,38 @@ func (s *CreateIncidentUnprocessableEntity) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode CreateIncidentUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateIncidentUnprocessableEntity) {
+					name = jsonFieldsNameOfCreateIncidentUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -3504,7 +3594,7 @@ func (s *CreateOnCallEscalationPolicyCreatedEscalationPolicy) Encode(e *jx.Encod
 func (s *CreateOnCallEscalationPolicyCreatedEscalationPolicy) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -3562,8 +3652,8 @@ func (s *CreateOnCallEscalationPolicyCreatedEscalationPolicy) Decode(d *jx.Decod
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -3758,7 +3848,7 @@ func (s *CreateOnCallEscalationPolicyCreatedEscalationPolicyStepsItem) Encode(e 
 func (s *CreateOnCallEscalationPolicyCreatedEscalationPolicyStepsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -3798,8 +3888,8 @@ func (s *CreateOnCallEscalationPolicyCreatedEscalationPolicyStepsItem) Decode(d 
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -3958,7 +4048,7 @@ func (s *CreateOnCallEscalationPolicyCreatedEscalationPolicyStepsItemTeam) Encod
 func (s *CreateOnCallEscalationPolicyCreatedEscalationPolicyStepsItemTeam) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -3988,8 +4078,8 @@ func (s *CreateOnCallEscalationPolicyCreatedEscalationPolicyStepsItemTeam) Decod
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -4088,7 +4178,7 @@ func (s *CreateOnCallEscalationPolicyCreatedEscalationPolicyTimeSlotsItem) Encod
 func (s *CreateOnCallEscalationPolicyCreatedEscalationPolicyTimeSlotsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("day_of_week")
@@ -4123,8 +4213,8 @@ func (s *CreateOnCallEscalationPolicyCreatedEscalationPolicyTimeSlotsItem) Decod
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -4667,7 +4757,7 @@ func (s *CreateOnCallEscalationPolicyReqEscalationPolicyStepsItem) Encode(e *jx.
 func (s *CreateOnCallEscalationPolicyReqEscalationPolicyStepsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("team_uuid")
-		e.Str(s.TeamUUID)
+		json.EncodeUUID(e, s.TeamUUID)
 	}
 	{
 		if s.StepType.Set {
@@ -4701,8 +4791,8 @@ func (s *CreateOnCallEscalationPolicyReqEscalationPolicyStepsItem) Decode(d *jx.
 		case "team_uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.TeamUUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.TeamUUID = v
 				if err != nil {
 					return err
 				}
@@ -5081,17 +5171,10 @@ func (s *CreateOnCallEscalationPolicyUnprocessableEntity) encodeFields(e *jx.Enc
 		}
 		e.ArrEnd()
 	}
-	{
-		if s.RotationIndex.Set {
-			e.FieldStart("rotation_index")
-			s.RotationIndex.Encode(e)
-		}
-	}
 }
 
-var jsonFieldsNameOfCreateOnCallEscalationPolicyUnprocessableEntity = [2]string{
+var jsonFieldsNameOfCreateOnCallEscalationPolicyUnprocessableEntity = [1]string{
 	0: "errors",
-	1: "rotation_index",
 }
 
 // Decode decodes CreateOnCallEscalationPolicyUnprocessableEntity from json.
@@ -5122,16 +5205,6 @@ func (s *CreateOnCallEscalationPolicyUnprocessableEntity) Decode(d *jx.Decoder) 
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"errors\"")
-			}
-		case "rotation_index":
-			if err := func() error {
-				s.RotationIndex.Reset()
-				if err := s.RotationIndex.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"rotation_index\"")
 			}
 		default:
 			return d.Skip()
@@ -5185,6 +5258,1664 @@ func (s *CreateOnCallEscalationPolicyUnprocessableEntity) MarshalJSON() ([]byte,
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *CreateOnCallEscalationPolicyUnprocessableEntity) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CreateOnCallRotationOverrideBadRequest) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CreateOnCallRotationOverrideBadRequest) encodeFields(e *jx.Encoder) {
+	{
+		if s.Error.Set {
+			e.FieldStart("error")
+			s.Error.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfCreateOnCallRotationOverrideBadRequest = [1]string{
+	0: "error",
+}
+
+// Decode decodes CreateOnCallRotationOverrideBadRequest from json.
+func (s *CreateOnCallRotationOverrideBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateOnCallRotationOverrideBadRequest to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "error":
+			if err := func() error {
+				s.Error.Reset()
+				if err := s.Error.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"error\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CreateOnCallRotationOverrideBadRequest")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateOnCallRotationOverrideBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateOnCallRotationOverrideBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CreateOnCallRotationOverrideCreated) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CreateOnCallRotationOverrideCreated) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("override")
+		s.Override.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfCreateOnCallRotationOverrideCreated = [1]string{
+	0: "override",
+}
+
+// Decode decodes CreateOnCallRotationOverrideCreated from json.
+func (s *CreateOnCallRotationOverrideCreated) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateOnCallRotationOverrideCreated to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "override":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Override.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"override\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CreateOnCallRotationOverrideCreated")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateOnCallRotationOverrideCreated) {
+					name = jsonFieldsNameOfCreateOnCallRotationOverrideCreated[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateOnCallRotationOverrideCreated) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateOnCallRotationOverrideCreated) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CreateOnCallRotationOverrideCreatedOverride) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CreateOnCallRotationOverrideCreatedOverride) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("uuid")
+		json.EncodeUUID(e, s.UUID)
+	}
+	{
+		e.FieldStart("user")
+		s.User.Encode(e)
+	}
+	{
+		e.FieldStart("replaced_user")
+		s.ReplacedUser.Encode(e)
+	}
+	{
+		e.FieldStart("start_at")
+		json.EncodeDateTime(e, s.StartAt)
+	}
+	{
+		e.FieldStart("end_at")
+		json.EncodeDateTime(e, s.EndAt)
+	}
+	{
+		e.FieldStart("reason")
+		s.Reason.Encode(e)
+	}
+	{
+		e.FieldStart("created_at")
+		json.EncodeDateTime(e, s.CreatedAt)
+	}
+	{
+		e.FieldStart("updated_at")
+		json.EncodeDateTime(e, s.UpdatedAt)
+	}
+}
+
+var jsonFieldsNameOfCreateOnCallRotationOverrideCreatedOverride = [8]string{
+	0: "uuid",
+	1: "user",
+	2: "replaced_user",
+	3: "start_at",
+	4: "end_at",
+	5: "reason",
+	6: "created_at",
+	7: "updated_at",
+}
+
+// Decode decodes CreateOnCallRotationOverrideCreatedOverride from json.
+func (s *CreateOnCallRotationOverrideCreatedOverride) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateOnCallRotationOverrideCreatedOverride to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "uuid":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"uuid\"")
+			}
+		case "user":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.User.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"user\"")
+			}
+		case "replaced_user":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.ReplacedUser.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"replaced_user\"")
+			}
+		case "start_at":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.StartAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"start_at\"")
+			}
+		case "end_at":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.EndAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"end_at\"")
+			}
+		case "reason":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				if err := s.Reason.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"reason\"")
+			}
+		case "created_at":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.CreatedAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"created_at\"")
+			}
+		case "updated_at":
+			requiredBitSet[0] |= 1 << 7
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.UpdatedAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"updated_at\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CreateOnCallRotationOverrideCreatedOverride")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b11111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateOnCallRotationOverrideCreatedOverride) {
+					name = jsonFieldsNameOfCreateOnCallRotationOverrideCreatedOverride[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateOnCallRotationOverrideCreatedOverride) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateOnCallRotationOverrideCreatedOverride) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CreateOnCallRotationOverrideCreatedOverrideReplacedUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CreateOnCallRotationOverrideCreatedOverrideReplacedUser) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sub")
+		e.Str(s.Sub)
+	}
+	{
+		e.FieldStart("nickname")
+		e.Str(s.Nickname)
+	}
+	{
+		e.FieldStart("picture")
+		e.Str(s.Picture)
+	}
+	{
+		e.FieldStart("status")
+		s.Status.Encode(e)
+	}
+	{
+		e.FieldStart("slack_user")
+		s.SlackUser.Encode(e)
+	}
+	{
+		e.FieldStart("phone_verified")
+		e.Bool(s.PhoneVerified)
+	}
+	{
+		e.FieldStart("created_at")
+		json.EncodeDateTime(e, s.CreatedAt)
+	}
+}
+
+var jsonFieldsNameOfCreateOnCallRotationOverrideCreatedOverrideReplacedUser = [7]string{
+	0: "sub",
+	1: "nickname",
+	2: "picture",
+	3: "status",
+	4: "slack_user",
+	5: "phone_verified",
+	6: "created_at",
+}
+
+// Decode decodes CreateOnCallRotationOverrideCreatedOverrideReplacedUser from json.
+func (s *CreateOnCallRotationOverrideCreatedOverrideReplacedUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateOnCallRotationOverrideCreatedOverrideReplacedUser to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sub":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Sub = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sub\"")
+			}
+		case "nickname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Nickname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"nickname\"")
+			}
+		case "picture":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.Picture = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"picture\"")
+			}
+		case "status":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "slack_user":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.SlackUser.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"slack_user\"")
+			}
+		case "phone_verified":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Bool()
+				s.PhoneVerified = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"phone_verified\"")
+			}
+		case "created_at":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.CreatedAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"created_at\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CreateOnCallRotationOverrideCreatedOverrideReplacedUser")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b01111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateOnCallRotationOverrideCreatedOverrideReplacedUser) {
+					name = jsonFieldsNameOfCreateOnCallRotationOverrideCreatedOverrideReplacedUser[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateOnCallRotationOverrideCreatedOverrideReplacedUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateOnCallRotationOverrideCreatedOverrideReplacedUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("key")
+		e.Str(s.Key)
+	}
+}
+
+var jsonFieldsNameOfCreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser = [1]string{
+	0: "key",
+}
+
+// Decode decodes CreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser from json.
+func (s *CreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "key":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Key = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"key\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser) {
+					name = jsonFieldsNameOfCreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatus as json.
+func (s CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatus) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatus from json.
+func (s *CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatus to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatus(v) {
+	case CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatusActive:
+		*s = CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatusActive
+	case CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatusInactive:
+		*s = CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatusInactive
+	case CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatusInvited:
+		*s = CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatusInvited
+	case CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatusInvitationPending:
+		*s = CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatusInvitationPending
+	case CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatusInvitationFailed:
+		*s = CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatusInvitationFailed
+	case CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatusDeactivated:
+		*s = CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatusDeactivated
+	default:
+		*s = CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatus(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateOnCallRotationOverrideCreatedOverrideReplacedUserStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CreateOnCallRotationOverrideCreatedOverrideUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CreateOnCallRotationOverrideCreatedOverrideUser) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sub")
+		e.Str(s.Sub)
+	}
+	{
+		e.FieldStart("nickname")
+		e.Str(s.Nickname)
+	}
+	{
+		e.FieldStart("picture")
+		e.Str(s.Picture)
+	}
+	{
+		e.FieldStart("status")
+		s.Status.Encode(e)
+	}
+	{
+		e.FieldStart("slack_user")
+		s.SlackUser.Encode(e)
+	}
+	{
+		e.FieldStart("phone_verified")
+		e.Bool(s.PhoneVerified)
+	}
+	{
+		e.FieldStart("created_at")
+		json.EncodeDateTime(e, s.CreatedAt)
+	}
+}
+
+var jsonFieldsNameOfCreateOnCallRotationOverrideCreatedOverrideUser = [7]string{
+	0: "sub",
+	1: "nickname",
+	2: "picture",
+	3: "status",
+	4: "slack_user",
+	5: "phone_verified",
+	6: "created_at",
+}
+
+// Decode decodes CreateOnCallRotationOverrideCreatedOverrideUser from json.
+func (s *CreateOnCallRotationOverrideCreatedOverrideUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateOnCallRotationOverrideCreatedOverrideUser to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sub":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Sub = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sub\"")
+			}
+		case "nickname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Nickname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"nickname\"")
+			}
+		case "picture":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.Picture = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"picture\"")
+			}
+		case "status":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "slack_user":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.SlackUser.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"slack_user\"")
+			}
+		case "phone_verified":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Bool()
+				s.PhoneVerified = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"phone_verified\"")
+			}
+		case "created_at":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.CreatedAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"created_at\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CreateOnCallRotationOverrideCreatedOverrideUser")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b01111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateOnCallRotationOverrideCreatedOverrideUser) {
+					name = jsonFieldsNameOfCreateOnCallRotationOverrideCreatedOverrideUser[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateOnCallRotationOverrideCreatedOverrideUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateOnCallRotationOverrideCreatedOverrideUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CreateOnCallRotationOverrideCreatedOverrideUserSlackUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CreateOnCallRotationOverrideCreatedOverrideUserSlackUser) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("key")
+		e.Str(s.Key)
+	}
+}
+
+var jsonFieldsNameOfCreateOnCallRotationOverrideCreatedOverrideUserSlackUser = [1]string{
+	0: "key",
+}
+
+// Decode decodes CreateOnCallRotationOverrideCreatedOverrideUserSlackUser from json.
+func (s *CreateOnCallRotationOverrideCreatedOverrideUserSlackUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateOnCallRotationOverrideCreatedOverrideUserSlackUser to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "key":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Key = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"key\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CreateOnCallRotationOverrideCreatedOverrideUserSlackUser")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateOnCallRotationOverrideCreatedOverrideUserSlackUser) {
+					name = jsonFieldsNameOfCreateOnCallRotationOverrideCreatedOverrideUserSlackUser[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateOnCallRotationOverrideCreatedOverrideUserSlackUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateOnCallRotationOverrideCreatedOverrideUserSlackUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CreateOnCallRotationOverrideCreatedOverrideUserStatus as json.
+func (s CreateOnCallRotationOverrideCreatedOverrideUserStatus) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes CreateOnCallRotationOverrideCreatedOverrideUserStatus from json.
+func (s *CreateOnCallRotationOverrideCreatedOverrideUserStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateOnCallRotationOverrideCreatedOverrideUserStatus to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch CreateOnCallRotationOverrideCreatedOverrideUserStatus(v) {
+	case CreateOnCallRotationOverrideCreatedOverrideUserStatusActive:
+		*s = CreateOnCallRotationOverrideCreatedOverrideUserStatusActive
+	case CreateOnCallRotationOverrideCreatedOverrideUserStatusInactive:
+		*s = CreateOnCallRotationOverrideCreatedOverrideUserStatusInactive
+	case CreateOnCallRotationOverrideCreatedOverrideUserStatusInvited:
+		*s = CreateOnCallRotationOverrideCreatedOverrideUserStatusInvited
+	case CreateOnCallRotationOverrideCreatedOverrideUserStatusInvitationPending:
+		*s = CreateOnCallRotationOverrideCreatedOverrideUserStatusInvitationPending
+	case CreateOnCallRotationOverrideCreatedOverrideUserStatusInvitationFailed:
+		*s = CreateOnCallRotationOverrideCreatedOverrideUserStatusInvitationFailed
+	case CreateOnCallRotationOverrideCreatedOverrideUserStatusDeactivated:
+		*s = CreateOnCallRotationOverrideCreatedOverrideUserStatusDeactivated
+	default:
+		*s = CreateOnCallRotationOverrideCreatedOverrideUserStatus(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s CreateOnCallRotationOverrideCreatedOverrideUserStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateOnCallRotationOverrideCreatedOverrideUserStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CreateOnCallRotationOverrideNotFound) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CreateOnCallRotationOverrideNotFound) encodeFields(e *jx.Encoder) {
+	{
+		if s.Error.Set {
+			e.FieldStart("error")
+			s.Error.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfCreateOnCallRotationOverrideNotFound = [1]string{
+	0: "error",
+}
+
+// Decode decodes CreateOnCallRotationOverrideNotFound from json.
+func (s *CreateOnCallRotationOverrideNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateOnCallRotationOverrideNotFound to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "error":
+			if err := func() error {
+				s.Error.Reset()
+				if err := s.Error.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"error\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CreateOnCallRotationOverrideNotFound")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateOnCallRotationOverrideNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateOnCallRotationOverrideNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CreateOnCallRotationOverridePaymentRequired) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CreateOnCallRotationOverridePaymentRequired) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("error")
+		e.Str(s.Error)
+	}
+}
+
+var jsonFieldsNameOfCreateOnCallRotationOverridePaymentRequired = [1]string{
+	0: "error",
+}
+
+// Decode decodes CreateOnCallRotationOverridePaymentRequired from json.
+func (s *CreateOnCallRotationOverridePaymentRequired) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateOnCallRotationOverridePaymentRequired to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "error":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Error = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"error\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CreateOnCallRotationOverridePaymentRequired")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateOnCallRotationOverridePaymentRequired) {
+					name = jsonFieldsNameOfCreateOnCallRotationOverridePaymentRequired[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateOnCallRotationOverridePaymentRequired) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateOnCallRotationOverridePaymentRequired) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CreateOnCallRotationOverrideReq) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CreateOnCallRotationOverrideReq) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("override")
+		s.Override.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfCreateOnCallRotationOverrideReq = [1]string{
+	0: "override",
+}
+
+// Decode decodes CreateOnCallRotationOverrideReq from json.
+func (s *CreateOnCallRotationOverrideReq) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateOnCallRotationOverrideReq to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "override":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Override.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"override\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CreateOnCallRotationOverrideReq")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateOnCallRotationOverrideReq) {
+					name = jsonFieldsNameOfCreateOnCallRotationOverrideReq[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateOnCallRotationOverrideReq) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateOnCallRotationOverrideReq) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CreateOnCallRotationOverrideReqOverride) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CreateOnCallRotationOverrideReqOverride) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("user_sub")
+		e.Str(s.UserSub)
+	}
+	{
+		e.FieldStart("start_at")
+		e.Str(s.StartAt)
+	}
+	{
+		e.FieldStart("end_at")
+		e.Str(s.EndAt)
+	}
+	{
+		if s.Reason.Set {
+			e.FieldStart("reason")
+			s.Reason.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfCreateOnCallRotationOverrideReqOverride = [4]string{
+	0: "user_sub",
+	1: "start_at",
+	2: "end_at",
+	3: "reason",
+}
+
+// Decode decodes CreateOnCallRotationOverrideReqOverride from json.
+func (s *CreateOnCallRotationOverrideReqOverride) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateOnCallRotationOverrideReqOverride to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "user_sub":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.UserSub = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"user_sub\"")
+			}
+		case "start_at":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.StartAt = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"start_at\"")
+			}
+		case "end_at":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.EndAt = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"end_at\"")
+			}
+		case "reason":
+			if err := func() error {
+				s.Reason.Reset()
+				if err := s.Reason.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"reason\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CreateOnCallRotationOverrideReqOverride")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateOnCallRotationOverrideReqOverride) {
+					name = jsonFieldsNameOfCreateOnCallRotationOverrideReqOverride[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateOnCallRotationOverrideReqOverride) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateOnCallRotationOverrideReqOverride) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CreateOnCallRotationOverrideUnauthorized) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CreateOnCallRotationOverrideUnauthorized) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfCreateOnCallRotationOverrideUnauthorized = [1]string{
+	0: "errors",
+}
+
+// Decode decodes CreateOnCallRotationOverrideUnauthorized from json.
+func (s *CreateOnCallRotationOverrideUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateOnCallRotationOverrideUnauthorized to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"errors\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CreateOnCallRotationOverrideUnauthorized")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateOnCallRotationOverrideUnauthorized) {
+					name = jsonFieldsNameOfCreateOnCallRotationOverrideUnauthorized[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateOnCallRotationOverrideUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateOnCallRotationOverrideUnauthorized) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CreateOnCallRotationOverrideUnprocessableEntity) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CreateOnCallRotationOverrideUnprocessableEntity) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfCreateOnCallRotationOverrideUnprocessableEntity = [1]string{
+	0: "errors",
+}
+
+// Decode decodes CreateOnCallRotationOverrideUnprocessableEntity from json.
+func (s *CreateOnCallRotationOverrideUnprocessableEntity) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateOnCallRotationOverrideUnprocessableEntity to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"errors\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CreateOnCallRotationOverrideUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateOnCallRotationOverrideUnprocessableEntity) {
+					name = jsonFieldsNameOfCreateOnCallRotationOverrideUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateOnCallRotationOverrideUnprocessableEntity) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateOnCallRotationOverrideUnprocessableEntity) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -5357,7 +7088,7 @@ func (s *CreateOnCallTeamCreatedTeam) Encode(e *jx.Encoder) {
 func (s *CreateOnCallTeamCreatedTeam) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -5406,8 +7137,8 @@ func (s *CreateOnCallTeamCreatedTeam) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -5544,7 +7275,7 @@ func (s *CreateOnCallTeamCreatedTeamOnDutyParticipant) Encode(e *jx.Encoder) {
 func (s *CreateOnCallTeamCreatedTeamOnDutyParticipant) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -5584,8 +7315,8 @@ func (s *CreateOnCallTeamCreatedTeamOnDutyParticipant) Decode(d *jx.Decoder) err
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -6080,7 +7811,7 @@ func (s *CreateOnCallTeamCreatedTeamRotation) Encode(e *jx.Encoder) {
 func (s *CreateOnCallTeamCreatedTeamRotation) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -6153,8 +7884,8 @@ func (s *CreateOnCallTeamCreatedTeamRotation) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -6346,7 +8077,7 @@ func (s *CreateOnCallTeamCreatedTeamRotationOnDutyParticipant) Encode(e *jx.Enco
 func (s *CreateOnCallTeamCreatedTeamRotationOnDutyParticipant) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -6386,8 +8117,8 @@ func (s *CreateOnCallTeamCreatedTeamRotationOnDutyParticipant) Decode(d *jx.Deco
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -6882,7 +8613,7 @@ func (s *CreateOnCallTeamCreatedTeamRotationParticipantsItem) Encode(e *jx.Encod
 func (s *CreateOnCallTeamCreatedTeamRotationParticipantsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -6922,8 +8653,8 @@ func (s *CreateOnCallTeamCreatedTeamRotationParticipantsItem) Decode(d *jx.Decod
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -7418,7 +9149,7 @@ func (s *CreateOnCallTeamCreatedTeamRotationTimeSlotsItem) Encode(e *jx.Encoder)
 func (s *CreateOnCallTeamCreatedTeamRotationTimeSlotsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("day_of_week")
@@ -7453,8 +9184,8 @@ func (s *CreateOnCallTeamCreatedTeamRotationTimeSlotsItem) Decode(d *jx.Decoder)
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -7565,7 +9296,7 @@ func (s *CreateOnCallTeamCreatedTeamRotationsItem) Encode(e *jx.Encoder) {
 func (s *CreateOnCallTeamCreatedTeamRotationsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -7638,8 +9369,8 @@ func (s *CreateOnCallTeamCreatedTeamRotationsItem) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -7831,7 +9562,7 @@ func (s *CreateOnCallTeamCreatedTeamRotationsItemOnDutyParticipant) Encode(e *jx
 func (s *CreateOnCallTeamCreatedTeamRotationsItemOnDutyParticipant) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -7871,8 +9602,8 @@ func (s *CreateOnCallTeamCreatedTeamRotationsItemOnDutyParticipant) Decode(d *jx
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -8367,7 +10098,7 @@ func (s *CreateOnCallTeamCreatedTeamRotationsItemParticipantsItem) Encode(e *jx.
 func (s *CreateOnCallTeamCreatedTeamRotationsItemParticipantsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -8407,8 +10138,8 @@ func (s *CreateOnCallTeamCreatedTeamRotationsItemParticipantsItem) Decode(d *jx.
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -8903,7 +10634,7 @@ func (s *CreateOnCallTeamCreatedTeamRotationsItemTimeSlotsItem) Encode(e *jx.Enc
 func (s *CreateOnCallTeamCreatedTeamRotationsItemTimeSlotsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("day_of_week")
@@ -8938,8 +10669,8 @@ func (s *CreateOnCallTeamCreatedTeamRotationsItemTimeSlotsItem) Decode(d *jx.Dec
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -10250,7 +11981,7 @@ func (s *CreateOnCallTriggerCreatedTrigger) Encode(e *jx.Encoder) {
 func (s *CreateOnCallTriggerCreatedTrigger) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -10322,8 +12053,8 @@ func (s *CreateOnCallTriggerCreatedTrigger) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -10509,7 +12240,7 @@ func (s *CreateOnCallTriggerCreatedTriggerEscalationPoliciesItem) Encode(e *jx.E
 func (s *CreateOnCallTriggerCreatedTriggerEscalationPoliciesItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -10534,8 +12265,8 @@ func (s *CreateOnCallTriggerCreatedTriggerEscalationPoliciesItem) Decode(d *jx.D
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -11044,7 +12775,7 @@ func (s *CreateOnCallTriggerReqTrigger) encodeFields(e *jx.Encoder) {
 		e.FieldStart("escalation_policy_uuids")
 		e.ArrStart()
 		for _, elem := range s.EscalationPolicyUuids {
-			e.Str(elem)
+			json.EncodeUUID(e, elem)
 		}
 		e.ArrEnd()
 	}
@@ -11133,11 +12864,11 @@ func (s *CreateOnCallTriggerReqTrigger) Decode(d *jx.Decoder) error {
 		case "escalation_policy_uuids":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				s.EscalationPolicyUuids = make([]string, 0)
+				s.EscalationPolicyUuids = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
-					var elem string
-					v, err := d.Str()
-					elem = string(v)
+					var elem uuid.UUID
+					v, err := json.DecodeUUID(d)
+					elem = v
 					if err != nil {
 						return err
 					}
@@ -11522,17 +13253,10 @@ func (s *CreateOnCallTriggerUnprocessableEntity) encodeFields(e *jx.Encoder) {
 		}
 		e.ArrEnd()
 	}
-	{
-		if s.RotationIndex.Set {
-			e.FieldStart("rotation_index")
-			s.RotationIndex.Encode(e)
-		}
-	}
 }
 
-var jsonFieldsNameOfCreateOnCallTriggerUnprocessableEntity = [2]string{
+var jsonFieldsNameOfCreateOnCallTriggerUnprocessableEntity = [1]string{
 	0: "errors",
-	1: "rotation_index",
 }
 
 // Decode decodes CreateOnCallTriggerUnprocessableEntity from json.
@@ -11563,16 +13287,6 @@ func (s *CreateOnCallTriggerUnprocessableEntity) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"errors\"")
-			}
-		case "rotation_index":
-			if err := func() error {
-				s.RotationIndex.Reset()
-				if err := s.RotationIndex.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"rotation_index\"")
 			}
 		default:
 			return d.Skip()
@@ -11798,7 +13512,7 @@ func (s *CreateOnCallUserAbsenceCreatedAbsence) Encode(e *jx.Encoder) {
 func (s *CreateOnCallUserAbsenceCreatedAbsence) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("start_at")
@@ -11838,8 +13552,8 @@ func (s *CreateOnCallUserAbsenceCreatedAbsence) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -12556,17 +14270,10 @@ func (s *CreateOnCallUserAbsenceUnprocessableEntity) encodeFields(e *jx.Encoder)
 		}
 		e.ArrEnd()
 	}
-	{
-		if s.RotationIndex.Set {
-			e.FieldStart("rotation_index")
-			s.RotationIndex.Encode(e)
-		}
-	}
 }
 
-var jsonFieldsNameOfCreateOnCallUserAbsenceUnprocessableEntity = [2]string{
+var jsonFieldsNameOfCreateOnCallUserAbsenceUnprocessableEntity = [1]string{
 	0: "errors",
-	1: "rotation_index",
 }
 
 // Decode decodes CreateOnCallUserAbsenceUnprocessableEntity from json.
@@ -12597,16 +14304,6 @@ func (s *CreateOnCallUserAbsenceUnprocessableEntity) Decode(d *jx.Decoder) error
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"errors\"")
-			}
-		case "rotation_index":
-			if err := func() error {
-				s.RotationIndex.Reset()
-				if err := s.RotationIndex.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"rotation_index\"")
 			}
 		default:
 			return d.Skip()
@@ -13999,10 +15696,6 @@ func (s *CreatePostmortemTemplateReqPostmortemTemplate) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CreatePostmortemTemplateReqPostmortemTemplate) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("uuid")
-		json.EncodeUUID(e, s.UUID)
-	}
-	{
 		if s.Title.Set {
 			e.FieldStart("title")
 			s.Title.Encode(e)
@@ -14012,22 +15705,11 @@ func (s *CreatePostmortemTemplateReqPostmortemTemplate) encodeFields(e *jx.Encod
 		e.FieldStart("blob")
 		e.Str(s.Blob)
 	}
-	{
-		e.FieldStart("created_at")
-		json.EncodeDateTime(e, s.CreatedAt)
-	}
-	{
-		e.FieldStart("updated_at")
-		json.EncodeDateTime(e, s.UpdatedAt)
-	}
 }
 
-var jsonFieldsNameOfCreatePostmortemTemplateReqPostmortemTemplate = [5]string{
-	0: "uuid",
-	1: "title",
-	2: "blob",
-	3: "created_at",
-	4: "updated_at",
+var jsonFieldsNameOfCreatePostmortemTemplateReqPostmortemTemplate = [2]string{
+	0: "title",
+	1: "blob",
 }
 
 // Decode decodes CreatePostmortemTemplateReqPostmortemTemplate from json.
@@ -14039,18 +15721,6 @@ func (s *CreatePostmortemTemplateReqPostmortemTemplate) Decode(d *jx.Decoder) er
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "uuid":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := json.DecodeUUID(d)
-				s.UUID = v
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"uuid\"")
-			}
 		case "title":
 			if err := func() error {
 				s.Title.Reset()
@@ -14062,7 +15732,7 @@ func (s *CreatePostmortemTemplateReqPostmortemTemplate) Decode(d *jx.Decoder) er
 				return errors.Wrap(err, "decode field \"title\"")
 			}
 		case "blob":
-			requiredBitSet[0] |= 1 << 2
+			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
 				v, err := d.Str()
 				s.Blob = string(v)
@@ -14072,30 +15742,6 @@ func (s *CreatePostmortemTemplateReqPostmortemTemplate) Decode(d *jx.Decoder) er
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"blob\"")
-			}
-		case "created_at":
-			requiredBitSet[0] |= 1 << 3
-			if err := func() error {
-				v, err := json.DecodeDateTime(d)
-				s.CreatedAt = v
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"created_at\"")
-			}
-		case "updated_at":
-			requiredBitSet[0] |= 1 << 4
-			if err := func() error {
-				v, err := json.DecodeDateTime(d)
-				s.UpdatedAt = v
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"updated_at\"")
 			}
 		default:
 			return d.Skip()
@@ -14107,7 +15753,7 @@ func (s *CreatePostmortemTemplateReqPostmortemTemplate) Decode(d *jx.Decoder) er
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00011101,
+		0b00000010,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -14271,15 +15917,17 @@ func (s *CreatePostmortemTemplateUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CreatePostmortemTemplateUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfCreatePostmortemTemplateUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes CreatePostmortemTemplateUnprocessableEntity from json.
@@ -14287,18 +15935,29 @@ func (s *CreatePostmortemTemplateUnprocessableEntity) Decode(d *jx.Decoder) erro
 	if s == nil {
 		return errors.New("invalid: unable to decode CreatePostmortemTemplateUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -14306,6 +15965,38 @@ func (s *CreatePostmortemTemplateUnprocessableEntity) Decode(d *jx.Decoder) erro
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode CreatePostmortemTemplateUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreatePostmortemTemplateUnprocessableEntity) {
+					name = jsonFieldsNameOfCreatePostmortemTemplateUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -14442,15 +16133,17 @@ func (s *CreatePostmortemUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CreatePostmortemUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfCreatePostmortemUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes CreatePostmortemUnprocessableEntity from json.
@@ -14458,18 +16151,29 @@ func (s *CreatePostmortemUnprocessableEntity) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode CreatePostmortemUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -14477,6 +16181,38 @@ func (s *CreatePostmortemUnprocessableEntity) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode CreatePostmortemUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreatePostmortemUnprocessableEntity) {
+					name = jsonFieldsNameOfCreatePostmortemUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -15191,15 +16927,17 @@ func (s *CreateRunbookUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CreateRunbookUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfCreateRunbookUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes CreateRunbookUnprocessableEntity from json.
@@ -15207,18 +16945,29 @@ func (s *CreateRunbookUnprocessableEntity) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode CreateRunbookUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -15226,6 +16975,38 @@ func (s *CreateRunbookUnprocessableEntity) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode CreateRunbookUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateRunbookUnprocessableEntity) {
+					name = jsonFieldsNameOfCreateRunbookUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -16239,15 +18020,17 @@ func (s *CreateServiceLabelUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CreateServiceLabelUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfCreateServiceLabelUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes CreateServiceLabelUnprocessableEntity from json.
@@ -16255,18 +18038,29 @@ func (s *CreateServiceLabelUnprocessableEntity) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode CreateServiceLabelUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -16274,6 +18068,38 @@ func (s *CreateServiceLabelUnprocessableEntity) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode CreateServiceLabelUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateServiceLabelUnprocessableEntity) {
+					name = jsonFieldsNameOfCreateServiceLabelUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -17077,10 +18903,6 @@ func (s *CreateServiceRunbookRuleReqRunbookRule) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CreateServiceRunbookRuleReqRunbookRule) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("uuid")
-		json.EncodeUUID(e, s.UUID)
-	}
-	{
 		e.FieldStart("pattern")
 		e.Str(s.Pattern)
 	}
@@ -17096,24 +18918,13 @@ func (s *CreateServiceRunbookRuleReqRunbookRule) encodeFields(e *jx.Encoder) {
 		e.FieldStart("runbook_namespace")
 		e.Str(s.RunbookNamespace)
 	}
-	{
-		e.FieldStart("created_at")
-		json.EncodeDateTime(e, s.CreatedAt)
-	}
-	{
-		e.FieldStart("updated_at")
-		json.EncodeDateTime(e, s.UpdatedAt)
-	}
 }
 
-var jsonFieldsNameOfCreateServiceRunbookRuleReqRunbookRule = [7]string{
-	0: "uuid",
-	1: "pattern",
-	2: "target",
-	3: "priority",
-	4: "runbook_namespace",
-	5: "created_at",
-	6: "updated_at",
+var jsonFieldsNameOfCreateServiceRunbookRuleReqRunbookRule = [4]string{
+	0: "pattern",
+	1: "target",
+	2: "priority",
+	3: "runbook_namespace",
 }
 
 // Decode decodes CreateServiceRunbookRuleReqRunbookRule from json.
@@ -17125,20 +18936,8 @@ func (s *CreateServiceRunbookRuleReqRunbookRule) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "uuid":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := json.DecodeUUID(d)
-				s.UUID = v
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"uuid\"")
-			}
 		case "pattern":
-			requiredBitSet[0] |= 1 << 1
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.Pattern = string(v)
@@ -17150,7 +18949,7 @@ func (s *CreateServiceRunbookRuleReqRunbookRule) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"pattern\"")
 			}
 		case "target":
-			requiredBitSet[0] |= 1 << 2
+			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
 				if err := s.Target.Decode(d); err != nil {
 					return err
@@ -17160,7 +18959,7 @@ func (s *CreateServiceRunbookRuleReqRunbookRule) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"target\"")
 			}
 		case "priority":
-			requiredBitSet[0] |= 1 << 3
+			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
 				v, err := d.Int()
 				s.Priority = int(v)
@@ -17172,7 +18971,7 @@ func (s *CreateServiceRunbookRuleReqRunbookRule) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"priority\"")
 			}
 		case "runbook_namespace":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
 				v, err := d.Str()
 				s.RunbookNamespace = string(v)
@@ -17182,30 +18981,6 @@ func (s *CreateServiceRunbookRuleReqRunbookRule) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"runbook_namespace\"")
-			}
-		case "created_at":
-			requiredBitSet[0] |= 1 << 5
-			if err := func() error {
-				v, err := json.DecodeDateTime(d)
-				s.CreatedAt = v
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"created_at\"")
-			}
-		case "updated_at":
-			requiredBitSet[0] |= 1 << 6
-			if err := func() error {
-				v, err := json.DecodeDateTime(d)
-				s.UpdatedAt = v
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"updated_at\"")
 			}
 		default:
 			return d.Skip()
@@ -17217,7 +18992,7 @@ func (s *CreateServiceRunbookRuleReqRunbookRule) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b01111111,
+		0b00001111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -17421,15 +19196,17 @@ func (s *CreateServiceRunbookRuleUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CreateServiceRunbookRuleUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfCreateServiceRunbookRuleUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes CreateServiceRunbookRuleUnprocessableEntity from json.
@@ -17437,18 +19214,29 @@ func (s *CreateServiceRunbookRuleUnprocessableEntity) Decode(d *jx.Decoder) erro
 	if s == nil {
 		return errors.New("invalid: unable to decode CreateServiceRunbookRuleUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -17456,6 +19244,38 @@ func (s *CreateServiceRunbookRuleUnprocessableEntity) Decode(d *jx.Decoder) erro
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode CreateServiceRunbookRuleUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateServiceRunbookRuleUnprocessableEntity) {
+					name = jsonFieldsNameOfCreateServiceRunbookRuleUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -17592,15 +19412,17 @@ func (s *CreateServiceUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CreateServiceUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfCreateServiceUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes CreateServiceUnprocessableEntity from json.
@@ -17608,18 +19430,29 @@ func (s *CreateServiceUnprocessableEntity) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode CreateServiceUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -17627,6 +19460,38 @@ func (s *CreateServiceUnprocessableEntity) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode CreateServiceUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateServiceUnprocessableEntity) {
+					name = jsonFieldsNameOfCreateServiceUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -18126,15 +19991,17 @@ func (s *DeleteIncidentDescriptionTemplateUnprocessableEntity) Encode(e *jx.Enco
 // encodeFields encodes fields.
 func (s *DeleteIncidentDescriptionTemplateUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfDeleteIncidentDescriptionTemplateUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes DeleteIncidentDescriptionTemplateUnprocessableEntity from json.
@@ -18142,18 +20009,29 @@ func (s *DeleteIncidentDescriptionTemplateUnprocessableEntity) Decode(d *jx.Deco
 	if s == nil {
 		return errors.New("invalid: unable to decode DeleteIncidentDescriptionTemplateUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -18161,6 +20039,38 @@ func (s *DeleteIncidentDescriptionTemplateUnprocessableEntity) Decode(d *jx.Deco
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode DeleteIncidentDescriptionTemplateUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfDeleteIncidentDescriptionTemplateUnprocessableEntity) {
+					name = jsonFieldsNameOfDeleteIncidentDescriptionTemplateUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -18442,6 +20352,114 @@ func (s *DeleteIncidentDocumentTemplateUnauthorized) MarshalJSON() ([]byte, erro
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *DeleteIncidentDocumentTemplateUnauthorized) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *DeleteIncidentDocumentTemplateUnprocessableEntity) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *DeleteIncidentDocumentTemplateUnprocessableEntity) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfDeleteIncidentDocumentTemplateUnprocessableEntity = [1]string{
+	0: "errors",
+}
+
+// Decode decodes DeleteIncidentDocumentTemplateUnprocessableEntity from json.
+func (s *DeleteIncidentDocumentTemplateUnprocessableEntity) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode DeleteIncidentDocumentTemplateUnprocessableEntity to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"errors\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode DeleteIncidentDocumentTemplateUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfDeleteIncidentDocumentTemplateUnprocessableEntity) {
+					name = jsonFieldsNameOfDeleteIncidentDocumentTemplateUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *DeleteIncidentDocumentTemplateUnprocessableEntity) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *DeleteIncidentDocumentTemplateUnprocessableEntity) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -18997,17 +21015,10 @@ func (s *DeleteOnCallEscalationPolicyUnprocessableEntity) encodeFields(e *jx.Enc
 		}
 		e.ArrEnd()
 	}
-	{
-		if s.RotationIndex.Set {
-			e.FieldStart("rotation_index")
-			s.RotationIndex.Encode(e)
-		}
-	}
 }
 
-var jsonFieldsNameOfDeleteOnCallEscalationPolicyUnprocessableEntity = [2]string{
+var jsonFieldsNameOfDeleteOnCallEscalationPolicyUnprocessableEntity = [1]string{
 	0: "errors",
-	1: "rotation_index",
 }
 
 // Decode decodes DeleteOnCallEscalationPolicyUnprocessableEntity from json.
@@ -19038,16 +21049,6 @@ func (s *DeleteOnCallEscalationPolicyUnprocessableEntity) Decode(d *jx.Decoder) 
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"errors\"")
-			}
-		case "rotation_index":
-			if err := func() error {
-				s.RotationIndex.Reset()
-				if err := s.RotationIndex.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"rotation_index\"")
 			}
 		default:
 			return d.Skip()
@@ -19101,6 +21102,273 @@ func (s *DeleteOnCallEscalationPolicyUnprocessableEntity) MarshalJSON() ([]byte,
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *DeleteOnCallEscalationPolicyUnprocessableEntity) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *DeleteOnCallRotationOverrideNotFound) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *DeleteOnCallRotationOverrideNotFound) encodeFields(e *jx.Encoder) {
+	{
+		if s.Error.Set {
+			e.FieldStart("error")
+			s.Error.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfDeleteOnCallRotationOverrideNotFound = [1]string{
+	0: "error",
+}
+
+// Decode decodes DeleteOnCallRotationOverrideNotFound from json.
+func (s *DeleteOnCallRotationOverrideNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode DeleteOnCallRotationOverrideNotFound to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "error":
+			if err := func() error {
+				s.Error.Reset()
+				if err := s.Error.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"error\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode DeleteOnCallRotationOverrideNotFound")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *DeleteOnCallRotationOverrideNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *DeleteOnCallRotationOverrideNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *DeleteOnCallRotationOverridePaymentRequired) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *DeleteOnCallRotationOverridePaymentRequired) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("error")
+		e.Str(s.Error)
+	}
+}
+
+var jsonFieldsNameOfDeleteOnCallRotationOverridePaymentRequired = [1]string{
+	0: "error",
+}
+
+// Decode decodes DeleteOnCallRotationOverridePaymentRequired from json.
+func (s *DeleteOnCallRotationOverridePaymentRequired) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode DeleteOnCallRotationOverridePaymentRequired to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "error":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Error = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"error\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode DeleteOnCallRotationOverridePaymentRequired")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfDeleteOnCallRotationOverridePaymentRequired) {
+					name = jsonFieldsNameOfDeleteOnCallRotationOverridePaymentRequired[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *DeleteOnCallRotationOverridePaymentRequired) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *DeleteOnCallRotationOverridePaymentRequired) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *DeleteOnCallRotationOverrideUnauthorized) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *DeleteOnCallRotationOverrideUnauthorized) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfDeleteOnCallRotationOverrideUnauthorized = [1]string{
+	0: "errors",
+}
+
+// Decode decodes DeleteOnCallRotationOverrideUnauthorized from json.
+func (s *DeleteOnCallRotationOverrideUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode DeleteOnCallRotationOverrideUnauthorized to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"errors\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode DeleteOnCallRotationOverrideUnauthorized")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfDeleteOnCallRotationOverrideUnauthorized) {
+					name = jsonFieldsNameOfDeleteOnCallRotationOverrideUnauthorized[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *DeleteOnCallRotationOverrideUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *DeleteOnCallRotationOverrideUnauthorized) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19389,17 +21657,10 @@ func (s *DeleteOnCallTeamUnprocessableEntity) encodeFields(e *jx.Encoder) {
 		}
 		e.ArrEnd()
 	}
-	{
-		if s.RotationIndex.Set {
-			e.FieldStart("rotation_index")
-			s.RotationIndex.Encode(e)
-		}
-	}
 }
 
-var jsonFieldsNameOfDeleteOnCallTeamUnprocessableEntity = [2]string{
+var jsonFieldsNameOfDeleteOnCallTeamUnprocessableEntity = [1]string{
 	0: "errors",
-	1: "rotation_index",
 }
 
 // Decode decodes DeleteOnCallTeamUnprocessableEntity from json.
@@ -19430,16 +21691,6 @@ func (s *DeleteOnCallTeamUnprocessableEntity) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"errors\"")
-			}
-		case "rotation_index":
-			if err := func() error {
-				s.RotationIndex.Reset()
-				if err := s.RotationIndex.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"rotation_index\"")
 			}
 		default:
 			return d.Skip()
@@ -20842,15 +23093,17 @@ func (s *DeleteRunbookUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *DeleteRunbookUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfDeleteRunbookUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes DeleteRunbookUnprocessableEntity from json.
@@ -20858,18 +23111,29 @@ func (s *DeleteRunbookUnprocessableEntity) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode DeleteRunbookUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -20877,6 +23141,38 @@ func (s *DeleteRunbookUnprocessableEntity) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode DeleteRunbookUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfDeleteRunbookUnprocessableEntity) {
+					name = jsonFieldsNameOfDeleteRunbookUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -21163,6 +23459,69 @@ func (s *DeleteServiceLabelUnauthorized) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
+func (s *DeleteServiceNotFound) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *DeleteServiceNotFound) encodeFields(e *jx.Encoder) {
+	{
+		if s.Error.Set {
+			e.FieldStart("error")
+			s.Error.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfDeleteServiceNotFound = [1]string{
+	0: "error",
+}
+
+// Decode decodes DeleteServiceNotFound from json.
+func (s *DeleteServiceNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode DeleteServiceNotFound to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "error":
+			if err := func() error {
+				s.Error.Reset()
+				if err := s.Error.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"error\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode DeleteServiceNotFound")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *DeleteServiceNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *DeleteServiceNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *DeleteServiceNotificationSlackChannelNotFound) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -21430,6 +23789,102 @@ func (s *DeleteServiceNotificationSlackChannelUnauthorized) UnmarshalJSON(data [
 }
 
 // Encode implements json.Marshaler.
+func (s *DeleteServicePaymentRequired) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *DeleteServicePaymentRequired) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("error")
+		e.Str(s.Error)
+	}
+}
+
+var jsonFieldsNameOfDeleteServicePaymentRequired = [1]string{
+	0: "error",
+}
+
+// Decode decodes DeleteServicePaymentRequired from json.
+func (s *DeleteServicePaymentRequired) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode DeleteServicePaymentRequired to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "error":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Error = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"error\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode DeleteServicePaymentRequired")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfDeleteServicePaymentRequired) {
+					name = jsonFieldsNameOfDeleteServicePaymentRequired[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *DeleteServicePaymentRequired) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *DeleteServicePaymentRequired) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *DeleteServiceRunbookRuleNotFound) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -21692,6 +24147,114 @@ func (s *DeleteServiceRunbookRuleUnauthorized) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *DeleteServiceRunbookRuleUnauthorized) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *DeleteServiceUnauthorized) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *DeleteServiceUnauthorized) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfDeleteServiceUnauthorized = [1]string{
+	0: "errors",
+}
+
+// Decode decodes DeleteServiceUnauthorized from json.
+func (s *DeleteServiceUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode DeleteServiceUnauthorized to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"errors\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode DeleteServiceUnauthorized")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfDeleteServiceUnauthorized) {
+					name = jsonFieldsNameOfDeleteServiceUnauthorized[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *DeleteServiceUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *DeleteServiceUnauthorized) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -24478,7 +27041,7 @@ func (s *GetOnCallEscalationPolicyOKEscalationPolicy) Encode(e *jx.Encoder) {
 func (s *GetOnCallEscalationPolicyOKEscalationPolicy) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -24536,8 +27099,8 @@ func (s *GetOnCallEscalationPolicyOKEscalationPolicy) Decode(d *jx.Decoder) erro
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -24732,7 +27295,7 @@ func (s *GetOnCallEscalationPolicyOKEscalationPolicyStepsItem) Encode(e *jx.Enco
 func (s *GetOnCallEscalationPolicyOKEscalationPolicyStepsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -24772,8 +27335,8 @@ func (s *GetOnCallEscalationPolicyOKEscalationPolicyStepsItem) Decode(d *jx.Deco
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -24932,7 +27495,7 @@ func (s *GetOnCallEscalationPolicyOKEscalationPolicyStepsItemTeam) Encode(e *jx.
 func (s *GetOnCallEscalationPolicyOKEscalationPolicyStepsItemTeam) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -24962,8 +27525,8 @@ func (s *GetOnCallEscalationPolicyOKEscalationPolicyStepsItemTeam) Decode(d *jx.
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -25062,7 +27625,7 @@ func (s *GetOnCallEscalationPolicyOKEscalationPolicyTimeSlotsItem) Encode(e *jx.
 func (s *GetOnCallEscalationPolicyOKEscalationPolicyTimeSlotsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("day_of_week")
@@ -25097,8 +27660,8 @@ func (s *GetOnCallEscalationPolicyOKEscalationPolicyTimeSlotsItem) Decode(d *jx.
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -25988,7 +28551,7 @@ func (s *GetOnCallEscalationPolicyScheduleOKScheduleDaysItemEntriesItemEscalatio
 func (s *GetOnCallEscalationPolicyScheduleOKScheduleDaysItemEntriesItemEscalationPolicyStep) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -26028,8 +28591,8 @@ func (s *GetOnCallEscalationPolicyScheduleOKScheduleDaysItemEntriesItemEscalatio
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -26188,7 +28751,7 @@ func (s *GetOnCallEscalationPolicyScheduleOKScheduleDaysItemEntriesItemEscalatio
 func (s *GetOnCallEscalationPolicyScheduleOKScheduleDaysItemEntriesItemEscalationPolicyStepTeam) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -26218,8 +28781,8 @@ func (s *GetOnCallEscalationPolicyScheduleOKScheduleDaysItemEntriesItemEscalatio
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -26656,7 +29219,7 @@ func (s *GetOnCallEscalationPolicyScheduleOKScheduleDaysItemEntriesItemOverride)
 func (s *GetOnCallEscalationPolicyScheduleOKScheduleDaysItemEntriesItemOverride) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("user")
@@ -26701,8 +29264,8 @@ func (s *GetOnCallEscalationPolicyScheduleOKScheduleDaysItemEntriesItemOverride)
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -27845,7 +30408,7 @@ func (s *GetOnCallEscalationPolicyScheduleOKScheduleEscalationPolicy) Encode(e *
 func (s *GetOnCallEscalationPolicyScheduleOKScheduleEscalationPolicy) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -27875,8 +30438,8 @@ func (s *GetOnCallEscalationPolicyScheduleOKScheduleEscalationPolicy) Decode(d *
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -28277,6 +30840,1252 @@ func (s *GetOnCallEscalationPolicyUnauthorized) UnmarshalJSON(data []byte) error
 }
 
 // Encode implements json.Marshaler.
+func (s *GetOnCallRotationOverrideNotFound) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *GetOnCallRotationOverrideNotFound) encodeFields(e *jx.Encoder) {
+	{
+		if s.Error.Set {
+			e.FieldStart("error")
+			s.Error.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfGetOnCallRotationOverrideNotFound = [1]string{
+	0: "error",
+}
+
+// Decode decodes GetOnCallRotationOverrideNotFound from json.
+func (s *GetOnCallRotationOverrideNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetOnCallRotationOverrideNotFound to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "error":
+			if err := func() error {
+				s.Error.Reset()
+				if err := s.Error.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"error\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode GetOnCallRotationOverrideNotFound")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *GetOnCallRotationOverrideNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetOnCallRotationOverrideNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *GetOnCallRotationOverrideOK) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *GetOnCallRotationOverrideOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("override")
+		s.Override.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfGetOnCallRotationOverrideOK = [1]string{
+	0: "override",
+}
+
+// Decode decodes GetOnCallRotationOverrideOK from json.
+func (s *GetOnCallRotationOverrideOK) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetOnCallRotationOverrideOK to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "override":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Override.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"override\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode GetOnCallRotationOverrideOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfGetOnCallRotationOverrideOK) {
+					name = jsonFieldsNameOfGetOnCallRotationOverrideOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *GetOnCallRotationOverrideOK) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetOnCallRotationOverrideOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *GetOnCallRotationOverrideOKOverride) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *GetOnCallRotationOverrideOKOverride) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("uuid")
+		json.EncodeUUID(e, s.UUID)
+	}
+	{
+		e.FieldStart("user")
+		s.User.Encode(e)
+	}
+	{
+		e.FieldStart("replaced_user")
+		s.ReplacedUser.Encode(e)
+	}
+	{
+		e.FieldStart("start_at")
+		json.EncodeDateTime(e, s.StartAt)
+	}
+	{
+		e.FieldStart("end_at")
+		json.EncodeDateTime(e, s.EndAt)
+	}
+	{
+		e.FieldStart("reason")
+		s.Reason.Encode(e)
+	}
+	{
+		e.FieldStart("created_at")
+		json.EncodeDateTime(e, s.CreatedAt)
+	}
+	{
+		e.FieldStart("updated_at")
+		json.EncodeDateTime(e, s.UpdatedAt)
+	}
+}
+
+var jsonFieldsNameOfGetOnCallRotationOverrideOKOverride = [8]string{
+	0: "uuid",
+	1: "user",
+	2: "replaced_user",
+	3: "start_at",
+	4: "end_at",
+	5: "reason",
+	6: "created_at",
+	7: "updated_at",
+}
+
+// Decode decodes GetOnCallRotationOverrideOKOverride from json.
+func (s *GetOnCallRotationOverrideOKOverride) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetOnCallRotationOverrideOKOverride to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "uuid":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"uuid\"")
+			}
+		case "user":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.User.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"user\"")
+			}
+		case "replaced_user":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.ReplacedUser.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"replaced_user\"")
+			}
+		case "start_at":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.StartAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"start_at\"")
+			}
+		case "end_at":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.EndAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"end_at\"")
+			}
+		case "reason":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				if err := s.Reason.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"reason\"")
+			}
+		case "created_at":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.CreatedAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"created_at\"")
+			}
+		case "updated_at":
+			requiredBitSet[0] |= 1 << 7
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.UpdatedAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"updated_at\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode GetOnCallRotationOverrideOKOverride")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b11111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfGetOnCallRotationOverrideOKOverride) {
+					name = jsonFieldsNameOfGetOnCallRotationOverrideOKOverride[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *GetOnCallRotationOverrideOKOverride) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetOnCallRotationOverrideOKOverride) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *GetOnCallRotationOverrideOKOverrideReplacedUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *GetOnCallRotationOverrideOKOverrideReplacedUser) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sub")
+		e.Str(s.Sub)
+	}
+	{
+		e.FieldStart("nickname")
+		e.Str(s.Nickname)
+	}
+	{
+		e.FieldStart("picture")
+		e.Str(s.Picture)
+	}
+	{
+		e.FieldStart("status")
+		s.Status.Encode(e)
+	}
+	{
+		e.FieldStart("slack_user")
+		s.SlackUser.Encode(e)
+	}
+	{
+		e.FieldStart("phone_verified")
+		e.Bool(s.PhoneVerified)
+	}
+	{
+		e.FieldStart("created_at")
+		json.EncodeDateTime(e, s.CreatedAt)
+	}
+}
+
+var jsonFieldsNameOfGetOnCallRotationOverrideOKOverrideReplacedUser = [7]string{
+	0: "sub",
+	1: "nickname",
+	2: "picture",
+	3: "status",
+	4: "slack_user",
+	5: "phone_verified",
+	6: "created_at",
+}
+
+// Decode decodes GetOnCallRotationOverrideOKOverrideReplacedUser from json.
+func (s *GetOnCallRotationOverrideOKOverrideReplacedUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetOnCallRotationOverrideOKOverrideReplacedUser to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sub":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Sub = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sub\"")
+			}
+		case "nickname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Nickname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"nickname\"")
+			}
+		case "picture":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.Picture = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"picture\"")
+			}
+		case "status":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "slack_user":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.SlackUser.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"slack_user\"")
+			}
+		case "phone_verified":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Bool()
+				s.PhoneVerified = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"phone_verified\"")
+			}
+		case "created_at":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.CreatedAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"created_at\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode GetOnCallRotationOverrideOKOverrideReplacedUser")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b01111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfGetOnCallRotationOverrideOKOverrideReplacedUser) {
+					name = jsonFieldsNameOfGetOnCallRotationOverrideOKOverrideReplacedUser[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *GetOnCallRotationOverrideOKOverrideReplacedUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetOnCallRotationOverrideOKOverrideReplacedUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *GetOnCallRotationOverrideOKOverrideReplacedUserSlackUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *GetOnCallRotationOverrideOKOverrideReplacedUserSlackUser) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("key")
+		e.Str(s.Key)
+	}
+}
+
+var jsonFieldsNameOfGetOnCallRotationOverrideOKOverrideReplacedUserSlackUser = [1]string{
+	0: "key",
+}
+
+// Decode decodes GetOnCallRotationOverrideOKOverrideReplacedUserSlackUser from json.
+func (s *GetOnCallRotationOverrideOKOverrideReplacedUserSlackUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetOnCallRotationOverrideOKOverrideReplacedUserSlackUser to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "key":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Key = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"key\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode GetOnCallRotationOverrideOKOverrideReplacedUserSlackUser")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfGetOnCallRotationOverrideOKOverrideReplacedUserSlackUser) {
+					name = jsonFieldsNameOfGetOnCallRotationOverrideOKOverrideReplacedUserSlackUser[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *GetOnCallRotationOverrideOKOverrideReplacedUserSlackUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetOnCallRotationOverrideOKOverrideReplacedUserSlackUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetOnCallRotationOverrideOKOverrideReplacedUserStatus as json.
+func (s GetOnCallRotationOverrideOKOverrideReplacedUserStatus) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes GetOnCallRotationOverrideOKOverrideReplacedUserStatus from json.
+func (s *GetOnCallRotationOverrideOKOverrideReplacedUserStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetOnCallRotationOverrideOKOverrideReplacedUserStatus to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch GetOnCallRotationOverrideOKOverrideReplacedUserStatus(v) {
+	case GetOnCallRotationOverrideOKOverrideReplacedUserStatusActive:
+		*s = GetOnCallRotationOverrideOKOverrideReplacedUserStatusActive
+	case GetOnCallRotationOverrideOKOverrideReplacedUserStatusInactive:
+		*s = GetOnCallRotationOverrideOKOverrideReplacedUserStatusInactive
+	case GetOnCallRotationOverrideOKOverrideReplacedUserStatusInvited:
+		*s = GetOnCallRotationOverrideOKOverrideReplacedUserStatusInvited
+	case GetOnCallRotationOverrideOKOverrideReplacedUserStatusInvitationPending:
+		*s = GetOnCallRotationOverrideOKOverrideReplacedUserStatusInvitationPending
+	case GetOnCallRotationOverrideOKOverrideReplacedUserStatusInvitationFailed:
+		*s = GetOnCallRotationOverrideOKOverrideReplacedUserStatusInvitationFailed
+	case GetOnCallRotationOverrideOKOverrideReplacedUserStatusDeactivated:
+		*s = GetOnCallRotationOverrideOKOverrideReplacedUserStatusDeactivated
+	default:
+		*s = GetOnCallRotationOverrideOKOverrideReplacedUserStatus(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s GetOnCallRotationOverrideOKOverrideReplacedUserStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetOnCallRotationOverrideOKOverrideReplacedUserStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *GetOnCallRotationOverrideOKOverrideUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *GetOnCallRotationOverrideOKOverrideUser) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sub")
+		e.Str(s.Sub)
+	}
+	{
+		e.FieldStart("nickname")
+		e.Str(s.Nickname)
+	}
+	{
+		e.FieldStart("picture")
+		e.Str(s.Picture)
+	}
+	{
+		e.FieldStart("status")
+		s.Status.Encode(e)
+	}
+	{
+		e.FieldStart("slack_user")
+		s.SlackUser.Encode(e)
+	}
+	{
+		e.FieldStart("phone_verified")
+		e.Bool(s.PhoneVerified)
+	}
+	{
+		e.FieldStart("created_at")
+		json.EncodeDateTime(e, s.CreatedAt)
+	}
+}
+
+var jsonFieldsNameOfGetOnCallRotationOverrideOKOverrideUser = [7]string{
+	0: "sub",
+	1: "nickname",
+	2: "picture",
+	3: "status",
+	4: "slack_user",
+	5: "phone_verified",
+	6: "created_at",
+}
+
+// Decode decodes GetOnCallRotationOverrideOKOverrideUser from json.
+func (s *GetOnCallRotationOverrideOKOverrideUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetOnCallRotationOverrideOKOverrideUser to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sub":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Sub = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sub\"")
+			}
+		case "nickname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Nickname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"nickname\"")
+			}
+		case "picture":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.Picture = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"picture\"")
+			}
+		case "status":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "slack_user":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.SlackUser.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"slack_user\"")
+			}
+		case "phone_verified":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Bool()
+				s.PhoneVerified = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"phone_verified\"")
+			}
+		case "created_at":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.CreatedAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"created_at\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode GetOnCallRotationOverrideOKOverrideUser")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b01111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfGetOnCallRotationOverrideOKOverrideUser) {
+					name = jsonFieldsNameOfGetOnCallRotationOverrideOKOverrideUser[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *GetOnCallRotationOverrideOKOverrideUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetOnCallRotationOverrideOKOverrideUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *GetOnCallRotationOverrideOKOverrideUserSlackUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *GetOnCallRotationOverrideOKOverrideUserSlackUser) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("key")
+		e.Str(s.Key)
+	}
+}
+
+var jsonFieldsNameOfGetOnCallRotationOverrideOKOverrideUserSlackUser = [1]string{
+	0: "key",
+}
+
+// Decode decodes GetOnCallRotationOverrideOKOverrideUserSlackUser from json.
+func (s *GetOnCallRotationOverrideOKOverrideUserSlackUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetOnCallRotationOverrideOKOverrideUserSlackUser to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "key":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Key = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"key\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode GetOnCallRotationOverrideOKOverrideUserSlackUser")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfGetOnCallRotationOverrideOKOverrideUserSlackUser) {
+					name = jsonFieldsNameOfGetOnCallRotationOverrideOKOverrideUserSlackUser[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *GetOnCallRotationOverrideOKOverrideUserSlackUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetOnCallRotationOverrideOKOverrideUserSlackUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetOnCallRotationOverrideOKOverrideUserStatus as json.
+func (s GetOnCallRotationOverrideOKOverrideUserStatus) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes GetOnCallRotationOverrideOKOverrideUserStatus from json.
+func (s *GetOnCallRotationOverrideOKOverrideUserStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetOnCallRotationOverrideOKOverrideUserStatus to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch GetOnCallRotationOverrideOKOverrideUserStatus(v) {
+	case GetOnCallRotationOverrideOKOverrideUserStatusActive:
+		*s = GetOnCallRotationOverrideOKOverrideUserStatusActive
+	case GetOnCallRotationOverrideOKOverrideUserStatusInactive:
+		*s = GetOnCallRotationOverrideOKOverrideUserStatusInactive
+	case GetOnCallRotationOverrideOKOverrideUserStatusInvited:
+		*s = GetOnCallRotationOverrideOKOverrideUserStatusInvited
+	case GetOnCallRotationOverrideOKOverrideUserStatusInvitationPending:
+		*s = GetOnCallRotationOverrideOKOverrideUserStatusInvitationPending
+	case GetOnCallRotationOverrideOKOverrideUserStatusInvitationFailed:
+		*s = GetOnCallRotationOverrideOKOverrideUserStatusInvitationFailed
+	case GetOnCallRotationOverrideOKOverrideUserStatusDeactivated:
+		*s = GetOnCallRotationOverrideOKOverrideUserStatusDeactivated
+	default:
+		*s = GetOnCallRotationOverrideOKOverrideUserStatus(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s GetOnCallRotationOverrideOKOverrideUserStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetOnCallRotationOverrideOKOverrideUserStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *GetOnCallRotationOverridePaymentRequired) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *GetOnCallRotationOverridePaymentRequired) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("error")
+		e.Str(s.Error)
+	}
+}
+
+var jsonFieldsNameOfGetOnCallRotationOverridePaymentRequired = [1]string{
+	0: "error",
+}
+
+// Decode decodes GetOnCallRotationOverridePaymentRequired from json.
+func (s *GetOnCallRotationOverridePaymentRequired) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetOnCallRotationOverridePaymentRequired to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "error":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Error = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"error\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode GetOnCallRotationOverridePaymentRequired")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfGetOnCallRotationOverridePaymentRequired) {
+					name = jsonFieldsNameOfGetOnCallRotationOverridePaymentRequired[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *GetOnCallRotationOverridePaymentRequired) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetOnCallRotationOverridePaymentRequired) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *GetOnCallRotationOverrideUnauthorized) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *GetOnCallRotationOverrideUnauthorized) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfGetOnCallRotationOverrideUnauthorized = [1]string{
+	0: "errors",
+}
+
+// Decode decodes GetOnCallRotationOverrideUnauthorized from json.
+func (s *GetOnCallRotationOverrideUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetOnCallRotationOverrideUnauthorized to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"errors\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode GetOnCallRotationOverrideUnauthorized")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfGetOnCallRotationOverrideUnauthorized) {
+					name = jsonFieldsNameOfGetOnCallRotationOverrideUnauthorized[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *GetOnCallRotationOverrideUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetOnCallRotationOverrideUnauthorized) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *GetOnCallSessionNotFound) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -28444,7 +32253,7 @@ func (s *GetOnCallSessionOKSession) Encode(e *jx.Encoder) {
 func (s *GetOnCallSessionOKSession) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("status")
@@ -28533,8 +32342,8 @@ func (s *GetOnCallSessionOKSession) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -29092,7 +32901,7 @@ func (s *GetOnCallSessionOKSessionActivitiesItem) Encode(e *jx.Encoder) {
 func (s *GetOnCallSessionOKSessionActivitiesItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("activity_type")
@@ -29142,8 +32951,8 @@ func (s *GetOnCallSessionOKSessionActivitiesItem) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -29428,7 +33237,7 @@ func (s *GetOnCallSessionOKSessionActivitiesItemTeam) Encode(e *jx.Encoder) {
 func (s *GetOnCallSessionOKSessionActivitiesItemTeam) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -29453,8 +33262,8 @@ func (s *GetOnCallSessionOKSessionActivitiesItemTeam) Decode(d *jx.Decoder) erro
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -30217,7 +34026,7 @@ func (s *GetOnCallSessionOKSessionEscalationPolicy) Encode(e *jx.Encoder) {
 func (s *GetOnCallSessionOKSessionEscalationPolicy) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -30242,8 +34051,8 @@ func (s *GetOnCallSessionOKSessionEscalationPolicy) Decode(d *jx.Decoder) error 
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -30330,7 +34139,7 @@ func (s *GetOnCallSessionOKSessionIncident) Encode(e *jx.Encoder) {
 func (s *GetOnCallSessionOKSessionIncident) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 }
 
@@ -30350,8 +34159,8 @@ func (s *GetOnCallSessionOKSessionIncident) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -30852,7 +34661,7 @@ func (s *GetOnCallSessionOKSessionTrigger) Encode(e *jx.Encoder) {
 func (s *GetOnCallSessionOKSessionTrigger) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -30877,8 +34686,8 @@ func (s *GetOnCallSessionOKSessionTrigger) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -31326,7 +35135,7 @@ func (s *GetOnCallTeamOKTeam) Encode(e *jx.Encoder) {
 func (s *GetOnCallTeamOKTeam) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -31375,8 +35184,8 @@ func (s *GetOnCallTeamOKTeam) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -31513,7 +35322,7 @@ func (s *GetOnCallTeamOKTeamOnDutyParticipant) Encode(e *jx.Encoder) {
 func (s *GetOnCallTeamOKTeamOnDutyParticipant) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -31553,8 +35362,8 @@ func (s *GetOnCallTeamOKTeamOnDutyParticipant) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -32049,7 +35858,7 @@ func (s *GetOnCallTeamOKTeamRotation) Encode(e *jx.Encoder) {
 func (s *GetOnCallTeamOKTeamRotation) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -32122,8 +35931,8 @@ func (s *GetOnCallTeamOKTeamRotation) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -32315,7 +36124,7 @@ func (s *GetOnCallTeamOKTeamRotationOnDutyParticipant) Encode(e *jx.Encoder) {
 func (s *GetOnCallTeamOKTeamRotationOnDutyParticipant) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -32355,8 +36164,8 @@ func (s *GetOnCallTeamOKTeamRotationOnDutyParticipant) Decode(d *jx.Decoder) err
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -32851,7 +36660,7 @@ func (s *GetOnCallTeamOKTeamRotationParticipantsItem) Encode(e *jx.Encoder) {
 func (s *GetOnCallTeamOKTeamRotationParticipantsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -32891,8 +36700,8 @@ func (s *GetOnCallTeamOKTeamRotationParticipantsItem) Decode(d *jx.Decoder) erro
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -33387,7 +37196,7 @@ func (s *GetOnCallTeamOKTeamRotationTimeSlotsItem) Encode(e *jx.Encoder) {
 func (s *GetOnCallTeamOKTeamRotationTimeSlotsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("day_of_week")
@@ -33422,8 +37231,8 @@ func (s *GetOnCallTeamOKTeamRotationTimeSlotsItem) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -33534,7 +37343,7 @@ func (s *GetOnCallTeamOKTeamRotationsItem) Encode(e *jx.Encoder) {
 func (s *GetOnCallTeamOKTeamRotationsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -33607,8 +37416,8 @@ func (s *GetOnCallTeamOKTeamRotationsItem) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -33800,7 +37609,7 @@ func (s *GetOnCallTeamOKTeamRotationsItemOnDutyParticipant) Encode(e *jx.Encoder
 func (s *GetOnCallTeamOKTeamRotationsItemOnDutyParticipant) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -33840,8 +37649,8 @@ func (s *GetOnCallTeamOKTeamRotationsItemOnDutyParticipant) Decode(d *jx.Decoder
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -34336,7 +38145,7 @@ func (s *GetOnCallTeamOKTeamRotationsItemParticipantsItem) Encode(e *jx.Encoder)
 func (s *GetOnCallTeamOKTeamRotationsItemParticipantsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -34376,8 +38185,8 @@ func (s *GetOnCallTeamOKTeamRotationsItemParticipantsItem) Decode(d *jx.Decoder)
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -34872,7 +38681,7 @@ func (s *GetOnCallTeamOKTeamRotationsItemTimeSlotsItem) Encode(e *jx.Encoder) {
 func (s *GetOnCallTeamOKTeamRotationsItemTimeSlotsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("day_of_week")
@@ -34907,8 +38716,8 @@ func (s *GetOnCallTeamOKTeamRotationsItemTimeSlotsItem) Decode(d *jx.Decoder) er
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -35380,7 +39189,7 @@ func (s *GetOnCallTriggerOKTrigger) Encode(e *jx.Encoder) {
 func (s *GetOnCallTriggerOKTrigger) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -35452,8 +39261,8 @@ func (s *GetOnCallTriggerOKTrigger) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -35639,7 +39448,7 @@ func (s *GetOnCallTriggerOKTriggerEscalationPoliciesItem) Encode(e *jx.Encoder) 
 func (s *GetOnCallTriggerOKTriggerEscalationPoliciesItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -35664,8 +39473,8 @@ func (s *GetOnCallTriggerOKTriggerEscalationPoliciesItem) Decode(d *jx.Decoder) 
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -36335,7 +40144,7 @@ func (s *GetOnCallUserAbsenceOKAbsence) Encode(e *jx.Encoder) {
 func (s *GetOnCallUserAbsenceOKAbsence) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("start_at")
@@ -36375,8 +40184,8 @@ func (s *GetOnCallUserAbsenceOKAbsence) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -44895,7 +48704,7 @@ func (s *ListOnCallEscalationPoliciesOKEscalationPoliciesItem) Encode(e *jx.Enco
 func (s *ListOnCallEscalationPoliciesOKEscalationPoliciesItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -44953,8 +48762,8 @@ func (s *ListOnCallEscalationPoliciesOKEscalationPoliciesItem) Decode(d *jx.Deco
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -45149,7 +48958,7 @@ func (s *ListOnCallEscalationPoliciesOKEscalationPoliciesItemStepsItem) Encode(e
 func (s *ListOnCallEscalationPoliciesOKEscalationPoliciesItemStepsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -45189,8 +48998,8 @@ func (s *ListOnCallEscalationPoliciesOKEscalationPoliciesItemStepsItem) Decode(d
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -45349,7 +49158,7 @@ func (s *ListOnCallEscalationPoliciesOKEscalationPoliciesItemStepsItemTeam) Enco
 func (s *ListOnCallEscalationPoliciesOKEscalationPoliciesItemStepsItemTeam) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -45379,8 +49188,8 @@ func (s *ListOnCallEscalationPoliciesOKEscalationPoliciesItemStepsItemTeam) Deco
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -45479,7 +49288,7 @@ func (s *ListOnCallEscalationPoliciesOKEscalationPoliciesItemTimeSlotsItem) Enco
 func (s *ListOnCallEscalationPoliciesOKEscalationPoliciesItemTimeSlotsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("day_of_week")
@@ -45514,8 +49323,8 @@ func (s *ListOnCallEscalationPoliciesOKEscalationPoliciesItemTimeSlotsItem) Deco
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -45980,6 +49789,1439 @@ func (s *ListOnCallEscalationPoliciesUnauthorized) UnmarshalJSON(data []byte) er
 }
 
 // Encode implements json.Marshaler.
+func (s *ListOnCallRotationOverridesNotFound) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ListOnCallRotationOverridesNotFound) encodeFields(e *jx.Encoder) {
+	{
+		if s.Error.Set {
+			e.FieldStart("error")
+			s.Error.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfListOnCallRotationOverridesNotFound = [1]string{
+	0: "error",
+}
+
+// Decode decodes ListOnCallRotationOverridesNotFound from json.
+func (s *ListOnCallRotationOverridesNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ListOnCallRotationOverridesNotFound to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "error":
+			if err := func() error {
+				s.Error.Reset()
+				if err := s.Error.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"error\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ListOnCallRotationOverridesNotFound")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ListOnCallRotationOverridesNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ListOnCallRotationOverridesNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ListOnCallRotationOverridesOK) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ListOnCallRotationOverridesOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("overrides")
+		e.ArrStart()
+		for _, elem := range s.Overrides {
+			elem.Encode(e)
+		}
+		e.ArrEnd()
+	}
+	{
+		e.FieldStart("response_metadata")
+		s.ResponseMetadata.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfListOnCallRotationOverridesOK = [2]string{
+	0: "overrides",
+	1: "response_metadata",
+}
+
+// Decode decodes ListOnCallRotationOverridesOK from json.
+func (s *ListOnCallRotationOverridesOK) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ListOnCallRotationOverridesOK to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "overrides":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				s.Overrides = make([]ListOnCallRotationOverridesOKOverridesItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem ListOnCallRotationOverridesOKOverridesItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.Overrides = append(s.Overrides, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"overrides\"")
+			}
+		case "response_metadata":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.ResponseMetadata.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"response_metadata\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ListOnCallRotationOverridesOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfListOnCallRotationOverridesOK) {
+					name = jsonFieldsNameOfListOnCallRotationOverridesOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ListOnCallRotationOverridesOK) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ListOnCallRotationOverridesOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ListOnCallRotationOverridesOKOverridesItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ListOnCallRotationOverridesOKOverridesItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("uuid")
+		json.EncodeUUID(e, s.UUID)
+	}
+	{
+		e.FieldStart("user")
+		s.User.Encode(e)
+	}
+	{
+		e.FieldStart("replaced_user")
+		s.ReplacedUser.Encode(e)
+	}
+	{
+		e.FieldStart("start_at")
+		json.EncodeDateTime(e, s.StartAt)
+	}
+	{
+		e.FieldStart("end_at")
+		json.EncodeDateTime(e, s.EndAt)
+	}
+	{
+		e.FieldStart("reason")
+		s.Reason.Encode(e)
+	}
+	{
+		e.FieldStart("created_at")
+		json.EncodeDateTime(e, s.CreatedAt)
+	}
+	{
+		e.FieldStart("updated_at")
+		json.EncodeDateTime(e, s.UpdatedAt)
+	}
+}
+
+var jsonFieldsNameOfListOnCallRotationOverridesOKOverridesItem = [8]string{
+	0: "uuid",
+	1: "user",
+	2: "replaced_user",
+	3: "start_at",
+	4: "end_at",
+	5: "reason",
+	6: "created_at",
+	7: "updated_at",
+}
+
+// Decode decodes ListOnCallRotationOverridesOKOverridesItem from json.
+func (s *ListOnCallRotationOverridesOKOverridesItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ListOnCallRotationOverridesOKOverridesItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "uuid":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"uuid\"")
+			}
+		case "user":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.User.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"user\"")
+			}
+		case "replaced_user":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.ReplacedUser.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"replaced_user\"")
+			}
+		case "start_at":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.StartAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"start_at\"")
+			}
+		case "end_at":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.EndAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"end_at\"")
+			}
+		case "reason":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				if err := s.Reason.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"reason\"")
+			}
+		case "created_at":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.CreatedAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"created_at\"")
+			}
+		case "updated_at":
+			requiredBitSet[0] |= 1 << 7
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.UpdatedAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"updated_at\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ListOnCallRotationOverridesOKOverridesItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b11111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfListOnCallRotationOverridesOKOverridesItem) {
+					name = jsonFieldsNameOfListOnCallRotationOverridesOKOverridesItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ListOnCallRotationOverridesOKOverridesItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ListOnCallRotationOverridesOKOverridesItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ListOnCallRotationOverridesOKOverridesItemReplacedUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ListOnCallRotationOverridesOKOverridesItemReplacedUser) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sub")
+		e.Str(s.Sub)
+	}
+	{
+		e.FieldStart("nickname")
+		e.Str(s.Nickname)
+	}
+	{
+		e.FieldStart("picture")
+		e.Str(s.Picture)
+	}
+	{
+		e.FieldStart("status")
+		s.Status.Encode(e)
+	}
+	{
+		e.FieldStart("slack_user")
+		s.SlackUser.Encode(e)
+	}
+	{
+		e.FieldStart("phone_verified")
+		e.Bool(s.PhoneVerified)
+	}
+	{
+		e.FieldStart("created_at")
+		json.EncodeDateTime(e, s.CreatedAt)
+	}
+}
+
+var jsonFieldsNameOfListOnCallRotationOverridesOKOverridesItemReplacedUser = [7]string{
+	0: "sub",
+	1: "nickname",
+	2: "picture",
+	3: "status",
+	4: "slack_user",
+	5: "phone_verified",
+	6: "created_at",
+}
+
+// Decode decodes ListOnCallRotationOverridesOKOverridesItemReplacedUser from json.
+func (s *ListOnCallRotationOverridesOKOverridesItemReplacedUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ListOnCallRotationOverridesOKOverridesItemReplacedUser to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sub":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Sub = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sub\"")
+			}
+		case "nickname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Nickname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"nickname\"")
+			}
+		case "picture":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.Picture = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"picture\"")
+			}
+		case "status":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "slack_user":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.SlackUser.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"slack_user\"")
+			}
+		case "phone_verified":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Bool()
+				s.PhoneVerified = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"phone_verified\"")
+			}
+		case "created_at":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.CreatedAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"created_at\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ListOnCallRotationOverridesOKOverridesItemReplacedUser")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b01111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfListOnCallRotationOverridesOKOverridesItemReplacedUser) {
+					name = jsonFieldsNameOfListOnCallRotationOverridesOKOverridesItemReplacedUser[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ListOnCallRotationOverridesOKOverridesItemReplacedUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ListOnCallRotationOverridesOKOverridesItemReplacedUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("key")
+		e.Str(s.Key)
+	}
+}
+
+var jsonFieldsNameOfListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser = [1]string{
+	0: "key",
+}
+
+// Decode decodes ListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser from json.
+func (s *ListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "key":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Key = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"key\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser) {
+					name = jsonFieldsNameOfListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ListOnCallRotationOverridesOKOverridesItemReplacedUserStatus as json.
+func (s ListOnCallRotationOverridesOKOverridesItemReplacedUserStatus) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes ListOnCallRotationOverridesOKOverridesItemReplacedUserStatus from json.
+func (s *ListOnCallRotationOverridesOKOverridesItemReplacedUserStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ListOnCallRotationOverridesOKOverridesItemReplacedUserStatus to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch ListOnCallRotationOverridesOKOverridesItemReplacedUserStatus(v) {
+	case ListOnCallRotationOverridesOKOverridesItemReplacedUserStatusActive:
+		*s = ListOnCallRotationOverridesOKOverridesItemReplacedUserStatusActive
+	case ListOnCallRotationOverridesOKOverridesItemReplacedUserStatusInactive:
+		*s = ListOnCallRotationOverridesOKOverridesItemReplacedUserStatusInactive
+	case ListOnCallRotationOverridesOKOverridesItemReplacedUserStatusInvited:
+		*s = ListOnCallRotationOverridesOKOverridesItemReplacedUserStatusInvited
+	case ListOnCallRotationOverridesOKOverridesItemReplacedUserStatusInvitationPending:
+		*s = ListOnCallRotationOverridesOKOverridesItemReplacedUserStatusInvitationPending
+	case ListOnCallRotationOverridesOKOverridesItemReplacedUserStatusInvitationFailed:
+		*s = ListOnCallRotationOverridesOKOverridesItemReplacedUserStatusInvitationFailed
+	case ListOnCallRotationOverridesOKOverridesItemReplacedUserStatusDeactivated:
+		*s = ListOnCallRotationOverridesOKOverridesItemReplacedUserStatusDeactivated
+	default:
+		*s = ListOnCallRotationOverridesOKOverridesItemReplacedUserStatus(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s ListOnCallRotationOverridesOKOverridesItemReplacedUserStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ListOnCallRotationOverridesOKOverridesItemReplacedUserStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ListOnCallRotationOverridesOKOverridesItemUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ListOnCallRotationOverridesOKOverridesItemUser) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sub")
+		e.Str(s.Sub)
+	}
+	{
+		e.FieldStart("nickname")
+		e.Str(s.Nickname)
+	}
+	{
+		e.FieldStart("picture")
+		e.Str(s.Picture)
+	}
+	{
+		e.FieldStart("status")
+		s.Status.Encode(e)
+	}
+	{
+		e.FieldStart("slack_user")
+		s.SlackUser.Encode(e)
+	}
+	{
+		e.FieldStart("phone_verified")
+		e.Bool(s.PhoneVerified)
+	}
+	{
+		e.FieldStart("created_at")
+		json.EncodeDateTime(e, s.CreatedAt)
+	}
+}
+
+var jsonFieldsNameOfListOnCallRotationOverridesOKOverridesItemUser = [7]string{
+	0: "sub",
+	1: "nickname",
+	2: "picture",
+	3: "status",
+	4: "slack_user",
+	5: "phone_verified",
+	6: "created_at",
+}
+
+// Decode decodes ListOnCallRotationOverridesOKOverridesItemUser from json.
+func (s *ListOnCallRotationOverridesOKOverridesItemUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ListOnCallRotationOverridesOKOverridesItemUser to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sub":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Sub = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sub\"")
+			}
+		case "nickname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Nickname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"nickname\"")
+			}
+		case "picture":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.Picture = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"picture\"")
+			}
+		case "status":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "slack_user":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.SlackUser.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"slack_user\"")
+			}
+		case "phone_verified":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Bool()
+				s.PhoneVerified = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"phone_verified\"")
+			}
+		case "created_at":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.CreatedAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"created_at\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ListOnCallRotationOverridesOKOverridesItemUser")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b01111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfListOnCallRotationOverridesOKOverridesItemUser) {
+					name = jsonFieldsNameOfListOnCallRotationOverridesOKOverridesItemUser[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ListOnCallRotationOverridesOKOverridesItemUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ListOnCallRotationOverridesOKOverridesItemUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ListOnCallRotationOverridesOKOverridesItemUserSlackUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ListOnCallRotationOverridesOKOverridesItemUserSlackUser) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("key")
+		e.Str(s.Key)
+	}
+}
+
+var jsonFieldsNameOfListOnCallRotationOverridesOKOverridesItemUserSlackUser = [1]string{
+	0: "key",
+}
+
+// Decode decodes ListOnCallRotationOverridesOKOverridesItemUserSlackUser from json.
+func (s *ListOnCallRotationOverridesOKOverridesItemUserSlackUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ListOnCallRotationOverridesOKOverridesItemUserSlackUser to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "key":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Key = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"key\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ListOnCallRotationOverridesOKOverridesItemUserSlackUser")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfListOnCallRotationOverridesOKOverridesItemUserSlackUser) {
+					name = jsonFieldsNameOfListOnCallRotationOverridesOKOverridesItemUserSlackUser[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ListOnCallRotationOverridesOKOverridesItemUserSlackUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ListOnCallRotationOverridesOKOverridesItemUserSlackUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ListOnCallRotationOverridesOKOverridesItemUserStatus as json.
+func (s ListOnCallRotationOverridesOKOverridesItemUserStatus) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes ListOnCallRotationOverridesOKOverridesItemUserStatus from json.
+func (s *ListOnCallRotationOverridesOKOverridesItemUserStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ListOnCallRotationOverridesOKOverridesItemUserStatus to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch ListOnCallRotationOverridesOKOverridesItemUserStatus(v) {
+	case ListOnCallRotationOverridesOKOverridesItemUserStatusActive:
+		*s = ListOnCallRotationOverridesOKOverridesItemUserStatusActive
+	case ListOnCallRotationOverridesOKOverridesItemUserStatusInactive:
+		*s = ListOnCallRotationOverridesOKOverridesItemUserStatusInactive
+	case ListOnCallRotationOverridesOKOverridesItemUserStatusInvited:
+		*s = ListOnCallRotationOverridesOKOverridesItemUserStatusInvited
+	case ListOnCallRotationOverridesOKOverridesItemUserStatusInvitationPending:
+		*s = ListOnCallRotationOverridesOKOverridesItemUserStatusInvitationPending
+	case ListOnCallRotationOverridesOKOverridesItemUserStatusInvitationFailed:
+		*s = ListOnCallRotationOverridesOKOverridesItemUserStatusInvitationFailed
+	case ListOnCallRotationOverridesOKOverridesItemUserStatusDeactivated:
+		*s = ListOnCallRotationOverridesOKOverridesItemUserStatusDeactivated
+	default:
+		*s = ListOnCallRotationOverridesOKOverridesItemUserStatus(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s ListOnCallRotationOverridesOKOverridesItemUserStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ListOnCallRotationOverridesOKOverridesItemUserStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ListOnCallRotationOverridesOKResponseMetadata) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ListOnCallRotationOverridesOKResponseMetadata) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("current_page")
+		e.Int(s.CurrentPage)
+	}
+	{
+		e.FieldStart("next_page")
+		s.NextPage.Encode(e)
+	}
+	{
+		e.FieldStart("prev_page")
+		s.PrevPage.Encode(e)
+	}
+	{
+		e.FieldStart("total_pages")
+		e.Int(s.TotalPages)
+	}
+	{
+		e.FieldStart("total_count")
+		e.Int(s.TotalCount)
+	}
+}
+
+var jsonFieldsNameOfListOnCallRotationOverridesOKResponseMetadata = [5]string{
+	0: "current_page",
+	1: "next_page",
+	2: "prev_page",
+	3: "total_pages",
+	4: "total_count",
+}
+
+// Decode decodes ListOnCallRotationOverridesOKResponseMetadata from json.
+func (s *ListOnCallRotationOverridesOKResponseMetadata) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ListOnCallRotationOverridesOKResponseMetadata to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "current_page":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Int()
+				s.CurrentPage = int(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"current_page\"")
+			}
+		case "next_page":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.NextPage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"next_page\"")
+			}
+		case "prev_page":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.PrevPage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"prev_page\"")
+			}
+		case "total_pages":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Int()
+				s.TotalPages = int(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"total_pages\"")
+			}
+		case "total_count":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				v, err := d.Int()
+				s.TotalCount = int(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"total_count\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ListOnCallRotationOverridesOKResponseMetadata")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00011111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfListOnCallRotationOverridesOKResponseMetadata) {
+					name = jsonFieldsNameOfListOnCallRotationOverridesOKResponseMetadata[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ListOnCallRotationOverridesOKResponseMetadata) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ListOnCallRotationOverridesOKResponseMetadata) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ListOnCallRotationOverridesPaymentRequired) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ListOnCallRotationOverridesPaymentRequired) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("error")
+		e.Str(s.Error)
+	}
+}
+
+var jsonFieldsNameOfListOnCallRotationOverridesPaymentRequired = [1]string{
+	0: "error",
+}
+
+// Decode decodes ListOnCallRotationOverridesPaymentRequired from json.
+func (s *ListOnCallRotationOverridesPaymentRequired) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ListOnCallRotationOverridesPaymentRequired to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "error":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Error = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"error\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ListOnCallRotationOverridesPaymentRequired")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfListOnCallRotationOverridesPaymentRequired) {
+					name = jsonFieldsNameOfListOnCallRotationOverridesPaymentRequired[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ListOnCallRotationOverridesPaymentRequired) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ListOnCallRotationOverridesPaymentRequired) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ListOnCallRotationOverridesUnauthorized) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ListOnCallRotationOverridesUnauthorized) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfListOnCallRotationOverridesUnauthorized = [1]string{
+	0: "errors",
+}
+
+// Decode decodes ListOnCallRotationOverridesUnauthorized from json.
+func (s *ListOnCallRotationOverridesUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ListOnCallRotationOverridesUnauthorized to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"errors\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ListOnCallRotationOverridesUnauthorized")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfListOnCallRotationOverridesUnauthorized) {
+					name = jsonFieldsNameOfListOnCallRotationOverridesUnauthorized[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ListOnCallRotationOverridesUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ListOnCallRotationOverridesUnauthorized) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *ListOnCallSessionsBadRequest) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -46334,7 +51576,7 @@ func (s *ListOnCallSessionsOKSessionsItem) Encode(e *jx.Encoder) {
 func (s *ListOnCallSessionsOKSessionsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("status")
@@ -46414,8 +51656,8 @@ func (s *ListOnCallSessionsOKSessionsItem) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -47293,7 +52535,7 @@ func (s *ListOnCallSessionsOKSessionsItemEscalationPolicy) Encode(e *jx.Encoder)
 func (s *ListOnCallSessionsOKSessionsItemEscalationPolicy) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -47318,8 +52560,8 @@ func (s *ListOnCallSessionsOKSessionsItemEscalationPolicy) Decode(d *jx.Decoder)
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -47406,7 +52648,7 @@ func (s *ListOnCallSessionsOKSessionsItemIncident) Encode(e *jx.Encoder) {
 func (s *ListOnCallSessionsOKSessionsItemIncident) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 }
 
@@ -47426,8 +52668,8 @@ func (s *ListOnCallSessionsOKSessionsItemIncident) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -47928,7 +53170,7 @@ func (s *ListOnCallSessionsOKSessionsItemTrigger) Encode(e *jx.Encoder) {
 func (s *ListOnCallSessionsOKSessionsItemTrigger) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -47953,8 +53195,8 @@ func (s *ListOnCallSessionsOKSessionsItemTrigger) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -48526,7 +53768,7 @@ func (s *ListOnCallTeamsOKTeamsItem) Encode(e *jx.Encoder) {
 func (s *ListOnCallTeamsOKTeamsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -48575,8 +53817,8 @@ func (s *ListOnCallTeamsOKTeamsItem) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -48713,7 +53955,7 @@ func (s *ListOnCallTeamsOKTeamsItemOnDutyParticipant) Encode(e *jx.Encoder) {
 func (s *ListOnCallTeamsOKTeamsItemOnDutyParticipant) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -48753,8 +53995,8 @@ func (s *ListOnCallTeamsOKTeamsItemOnDutyParticipant) Decode(d *jx.Decoder) erro
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -49249,7 +54491,7 @@ func (s *ListOnCallTeamsOKTeamsItemRotation) Encode(e *jx.Encoder) {
 func (s *ListOnCallTeamsOKTeamsItemRotation) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -49322,8 +54564,8 @@ func (s *ListOnCallTeamsOKTeamsItemRotation) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -49515,7 +54757,7 @@ func (s *ListOnCallTeamsOKTeamsItemRotationOnDutyParticipant) Encode(e *jx.Encod
 func (s *ListOnCallTeamsOKTeamsItemRotationOnDutyParticipant) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -49555,8 +54797,8 @@ func (s *ListOnCallTeamsOKTeamsItemRotationOnDutyParticipant) Decode(d *jx.Decod
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -50051,7 +55293,7 @@ func (s *ListOnCallTeamsOKTeamsItemRotationParticipantsItem) Encode(e *jx.Encode
 func (s *ListOnCallTeamsOKTeamsItemRotationParticipantsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -50091,8 +55333,8 @@ func (s *ListOnCallTeamsOKTeamsItemRotationParticipantsItem) Decode(d *jx.Decode
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -50587,7 +55829,7 @@ func (s *ListOnCallTeamsOKTeamsItemRotationTimeSlotsItem) Encode(e *jx.Encoder) 
 func (s *ListOnCallTeamsOKTeamsItemRotationTimeSlotsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("day_of_week")
@@ -50622,8 +55864,8 @@ func (s *ListOnCallTeamsOKTeamsItemRotationTimeSlotsItem) Decode(d *jx.Decoder) 
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -50734,7 +55976,7 @@ func (s *ListOnCallTeamsOKTeamsItemRotationsItem) Encode(e *jx.Encoder) {
 func (s *ListOnCallTeamsOKTeamsItemRotationsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -50807,8 +56049,8 @@ func (s *ListOnCallTeamsOKTeamsItemRotationsItem) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -51000,7 +56242,7 @@ func (s *ListOnCallTeamsOKTeamsItemRotationsItemOnDutyParticipant) Encode(e *jx.
 func (s *ListOnCallTeamsOKTeamsItemRotationsItemOnDutyParticipant) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -51040,8 +56282,8 @@ func (s *ListOnCallTeamsOKTeamsItemRotationsItemOnDutyParticipant) Decode(d *jx.
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -51536,7 +56778,7 @@ func (s *ListOnCallTeamsOKTeamsItemRotationsItemParticipantsItem) Encode(e *jx.E
 func (s *ListOnCallTeamsOKTeamsItemRotationsItemParticipantsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -51576,8 +56818,8 @@ func (s *ListOnCallTeamsOKTeamsItemRotationsItemParticipantsItem) Decode(d *jx.D
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -52072,7 +57314,7 @@ func (s *ListOnCallTeamsOKTeamsItemRotationsItemTimeSlotsItem) Encode(e *jx.Enco
 func (s *ListOnCallTeamsOKTeamsItemRotationsItemTimeSlotsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("day_of_week")
@@ -52107,8 +57349,8 @@ func (s *ListOnCallTeamsOKTeamsItemRotationsItemTimeSlotsItem) Decode(d *jx.Deco
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -52704,7 +57946,7 @@ func (s *ListOnCallTriggersOKTriggersItem) Encode(e *jx.Encoder) {
 func (s *ListOnCallTriggersOKTriggersItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -52776,8 +58018,8 @@ func (s *ListOnCallTriggersOKTriggersItem) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -52963,7 +58205,7 @@ func (s *ListOnCallTriggersOKTriggersItemEscalationPoliciesItem) Encode(e *jx.En
 func (s *ListOnCallTriggersOKTriggersItemEscalationPoliciesItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -52988,8 +58230,8 @@ func (s *ListOnCallTriggersOKTriggersItemEscalationPoliciesItem) Decode(d *jx.De
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -53686,7 +58928,7 @@ func (s *ListOnCallUserAbsencesOKAbsencesItem) Encode(e *jx.Encoder) {
 func (s *ListOnCallUserAbsencesOKAbsencesItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("start_at")
@@ -53726,8 +58968,8 @@ func (s *ListOnCallUserAbsencesOKAbsencesItem) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -60403,6 +65645,138 @@ func (s *NilCreateIncidentActionItemCreatedActionItemAssigneeSlackUser) Unmarsha
 	return s.Decode(d)
 }
 
+// Encode encodes CreateOnCallRotationOverrideCreatedOverrideReplacedUser as json.
+func (o NilCreateOnCallRotationOverrideCreatedOverrideReplacedUser) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes CreateOnCallRotationOverrideCreatedOverrideReplacedUser from json.
+func (o *NilCreateOnCallRotationOverrideCreatedOverrideReplacedUser) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilCreateOnCallRotationOverrideCreatedOverrideReplacedUser to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v CreateOnCallRotationOverrideCreatedOverrideReplacedUser
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilCreateOnCallRotationOverrideCreatedOverrideReplacedUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilCreateOnCallRotationOverrideCreatedOverrideReplacedUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser as json.
+func (o NilCreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes CreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser from json.
+func (o *NilCreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilCreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v CreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilCreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilCreateOnCallRotationOverrideCreatedOverrideReplacedUserSlackUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CreateOnCallRotationOverrideCreatedOverrideUserSlackUser as json.
+func (o NilCreateOnCallRotationOverrideCreatedOverrideUserSlackUser) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes CreateOnCallRotationOverrideCreatedOverrideUserSlackUser from json.
+func (o *NilCreateOnCallRotationOverrideCreatedOverrideUserSlackUser) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilCreateOnCallRotationOverrideCreatedOverrideUserSlackUser to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v CreateOnCallRotationOverrideCreatedOverrideUserSlackUser
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilCreateOnCallRotationOverrideCreatedOverrideUserSlackUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilCreateOnCallRotationOverrideCreatedOverrideUserSlackUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes CreateOnCallTeamCreatedTeamOnDutyParticipant as json.
 func (o NilCreateOnCallTeamCreatedTeamOnDutyParticipant) Encode(e *jx.Encoder) {
 	if o.Null {
@@ -61237,6 +66611,138 @@ func (s NilGetOnCallEscalationPolicyScheduleOKScheduleDaysItemEntriesItemSimulta
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *NilGetOnCallEscalationPolicyScheduleOKScheduleDaysItemEntriesItemSimultaneousCallUsersItemSlackUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetOnCallRotationOverrideOKOverrideReplacedUser as json.
+func (o NilGetOnCallRotationOverrideOKOverrideReplacedUser) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes GetOnCallRotationOverrideOKOverrideReplacedUser from json.
+func (o *NilGetOnCallRotationOverrideOKOverrideReplacedUser) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilGetOnCallRotationOverrideOKOverrideReplacedUser to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v GetOnCallRotationOverrideOKOverrideReplacedUser
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilGetOnCallRotationOverrideOKOverrideReplacedUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilGetOnCallRotationOverrideOKOverrideReplacedUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetOnCallRotationOverrideOKOverrideReplacedUserSlackUser as json.
+func (o NilGetOnCallRotationOverrideOKOverrideReplacedUserSlackUser) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes GetOnCallRotationOverrideOKOverrideReplacedUserSlackUser from json.
+func (o *NilGetOnCallRotationOverrideOKOverrideReplacedUserSlackUser) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilGetOnCallRotationOverrideOKOverrideReplacedUserSlackUser to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v GetOnCallRotationOverrideOKOverrideReplacedUserSlackUser
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilGetOnCallRotationOverrideOKOverrideReplacedUserSlackUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilGetOnCallRotationOverrideOKOverrideReplacedUserSlackUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetOnCallRotationOverrideOKOverrideUserSlackUser as json.
+func (o NilGetOnCallRotationOverrideOKOverrideUserSlackUser) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes GetOnCallRotationOverrideOKOverrideUserSlackUser from json.
+func (o *NilGetOnCallRotationOverrideOKOverrideUserSlackUser) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilGetOnCallRotationOverrideOKOverrideUserSlackUser to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v GetOnCallRotationOverrideOKOverrideUserSlackUser
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilGetOnCallRotationOverrideOKOverrideUserSlackUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilGetOnCallRotationOverrideOKOverrideUserSlackUser) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -62431,6 +67937,138 @@ func (s *NilListIncidentActionItemsOKActionItemsItemAssigneeSlackUser) Unmarshal
 	return s.Decode(d)
 }
 
+// Encode encodes ListOnCallRotationOverridesOKOverridesItemReplacedUser as json.
+func (o NilListOnCallRotationOverridesOKOverridesItemReplacedUser) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes ListOnCallRotationOverridesOKOverridesItemReplacedUser from json.
+func (o *NilListOnCallRotationOverridesOKOverridesItemReplacedUser) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilListOnCallRotationOverridesOKOverridesItemReplacedUser to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v ListOnCallRotationOverridesOKOverridesItemReplacedUser
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilListOnCallRotationOverridesOKOverridesItemReplacedUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilListOnCallRotationOverridesOKOverridesItemReplacedUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser as json.
+func (o NilListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes ListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser from json.
+func (o *NilListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v ListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilListOnCallRotationOverridesOKOverridesItemReplacedUserSlackUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ListOnCallRotationOverridesOKOverridesItemUserSlackUser as json.
+func (o NilListOnCallRotationOverridesOKOverridesItemUserSlackUser) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes ListOnCallRotationOverridesOKOverridesItemUserSlackUser from json.
+func (o *NilListOnCallRotationOverridesOKOverridesItemUserSlackUser) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilListOnCallRotationOverridesOKOverridesItemUserSlackUser to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v ListOnCallRotationOverridesOKOverridesItemUserSlackUser
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilListOnCallRotationOverridesOKOverridesItemUserSlackUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilListOnCallRotationOverridesOKOverridesItemUserSlackUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes ListOnCallSessionsOKSessionsItemAckedBy as json.
 func (o NilListOnCallSessionsOKSessionsItemAckedBy) Encode(e *jx.Encoder) {
 	if o.Null {
@@ -63397,6 +69035,138 @@ func (s NilUpdateIncidentCommanderOKCommander) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *NilUpdateIncidentCommanderOKCommander) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes UpdateOnCallRotationOverrideOKOverrideReplacedUser as json.
+func (o NilUpdateOnCallRotationOverrideOKOverrideReplacedUser) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes UpdateOnCallRotationOverrideOKOverrideReplacedUser from json.
+func (o *NilUpdateOnCallRotationOverrideOKOverrideReplacedUser) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilUpdateOnCallRotationOverrideOKOverrideReplacedUser to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v UpdateOnCallRotationOverrideOKOverrideReplacedUser
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilUpdateOnCallRotationOverrideOKOverrideReplacedUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilUpdateOnCallRotationOverrideOKOverrideReplacedUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes UpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser as json.
+func (o NilUpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes UpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser from json.
+func (o *NilUpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilUpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v UpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilUpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilUpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes UpdateOnCallRotationOverrideOKOverrideUserSlackUser as json.
+func (o NilUpdateOnCallRotationOverrideOKOverrideUserSlackUser) Encode(e *jx.Encoder) {
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes UpdateOnCallRotationOverrideOKOverrideUserSlackUser from json.
+func (o *NilUpdateOnCallRotationOverrideOKOverrideUserSlackUser) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode NilUpdateOnCallRotationOverrideOKOverrideUserSlackUser to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v UpdateOnCallRotationOverrideOKOverrideUserSlackUser
+		o.Value = v
+		o.Null = true
+		return nil
+	}
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s NilUpdateOnCallRotationOverrideOKOverrideUserSlackUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *NilUpdateOnCallRotationOverrideOKOverrideUserSlackUser) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -64386,6 +70156,41 @@ func (s *OptString) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode encodes uuid.UUID as json.
+func (o OptUUID) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	json.EncodeUUID(e, o.Value)
+}
+
+// Decode decodes uuid.UUID from json.
+func (o *OptUUID) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptUUID to nil")
+	}
+	o.Set = true
+	v, err := json.DecodeUUID(d)
+	if err != nil {
+		return err
+	}
+	o.Value = v
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptUUID) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptUUID) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes UpdateIncidentActionItemReqActionItemStatus as json.
 func (o OptUpdateIncidentActionItemReqActionItemStatus) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -65214,15 +71019,17 @@ func (s *PutServiceNotificationSlackChannelUnprocessableEntity) Encode(e *jx.Enc
 // encodeFields encodes fields.
 func (s *PutServiceNotificationSlackChannelUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfPutServiceNotificationSlackChannelUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes PutServiceNotificationSlackChannelUnprocessableEntity from json.
@@ -65230,18 +71037,29 @@ func (s *PutServiceNotificationSlackChannelUnprocessableEntity) Decode(d *jx.Dec
 	if s == nil {
 		return errors.New("invalid: unable to decode PutServiceNotificationSlackChannelUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -65249,6 +71067,38 @@ func (s *PutServiceNotificationSlackChannelUnprocessableEntity) Decode(d *jx.Dec
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode PutServiceNotificationSlackChannelUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfPutServiceNotificationSlackChannelUnprocessableEntity) {
+					name = jsonFieldsNameOfPutServiceNotificationSlackChannelUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -66445,15 +72295,17 @@ func (s *UpdateIncidentActionItemUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *UpdateIncidentActionItemUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfUpdateIncidentActionItemUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes UpdateIncidentActionItemUnprocessableEntity from json.
@@ -66461,18 +72313,29 @@ func (s *UpdateIncidentActionItemUnprocessableEntity) Decode(d *jx.Decoder) erro
 	if s == nil {
 		return errors.New("invalid: unable to decode UpdateIncidentActionItemUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -66480,6 +72343,38 @@ func (s *UpdateIncidentActionItemUnprocessableEntity) Decode(d *jx.Decoder) erro
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode UpdateIncidentActionItemUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateIncidentActionItemUnprocessableEntity) {
+					name = jsonFieldsNameOfUpdateIncidentActionItemUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -67216,15 +73111,17 @@ func (s *UpdateIncidentCommanderUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *UpdateIncidentCommanderUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfUpdateIncidentCommanderUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes UpdateIncidentCommanderUnprocessableEntity from json.
@@ -67232,18 +73129,29 @@ func (s *UpdateIncidentCommanderUnprocessableEntity) Decode(d *jx.Decoder) error
 	if s == nil {
 		return errors.New("invalid: unable to decode UpdateIncidentCommanderUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -67251,6 +73159,38 @@ func (s *UpdateIncidentCommanderUnprocessableEntity) Decode(d *jx.Decoder) error
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode UpdateIncidentCommanderUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateIncidentCommanderUnprocessableEntity) {
+					name = jsonFieldsNameOfUpdateIncidentCommanderUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -67736,15 +73676,17 @@ func (s *UpdateIncidentDescriptionTemplateUnprocessableEntity) Encode(e *jx.Enco
 // encodeFields encodes fields.
 func (s *UpdateIncidentDescriptionTemplateUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfUpdateIncidentDescriptionTemplateUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes UpdateIncidentDescriptionTemplateUnprocessableEntity from json.
@@ -67752,18 +73694,29 @@ func (s *UpdateIncidentDescriptionTemplateUnprocessableEntity) Decode(d *jx.Deco
 	if s == nil {
 		return errors.New("invalid: unable to decode UpdateIncidentDescriptionTemplateUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -67771,6 +73724,38 @@ func (s *UpdateIncidentDescriptionTemplateUnprocessableEntity) Decode(d *jx.Deco
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode UpdateIncidentDescriptionTemplateUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateIncidentDescriptionTemplateUnprocessableEntity) {
+					name = jsonFieldsNameOfUpdateIncidentDescriptionTemplateUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -68319,15 +74304,17 @@ func (s *UpdateIncidentDocumentTemplateUnprocessableEntity) Encode(e *jx.Encoder
 // encodeFields encodes fields.
 func (s *UpdateIncidentDocumentTemplateUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfUpdateIncidentDocumentTemplateUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes UpdateIncidentDocumentTemplateUnprocessableEntity from json.
@@ -68335,18 +74322,29 @@ func (s *UpdateIncidentDocumentTemplateUnprocessableEntity) Decode(d *jx.Decoder
 	if s == nil {
 		return errors.New("invalid: unable to decode UpdateIncidentDocumentTemplateUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -68354,6 +74352,38 @@ func (s *UpdateIncidentDocumentTemplateUnprocessableEntity) Decode(d *jx.Decoder
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode UpdateIncidentDocumentTemplateUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateIncidentDocumentTemplateUnprocessableEntity) {
+					name = jsonFieldsNameOfUpdateIncidentDocumentTemplateUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -70811,15 +76841,17 @@ func (s *UpdateIncidentRespondersUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *UpdateIncidentRespondersUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfUpdateIncidentRespondersUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes UpdateIncidentRespondersUnprocessableEntity from json.
@@ -70827,18 +76859,29 @@ func (s *UpdateIncidentRespondersUnprocessableEntity) Decode(d *jx.Decoder) erro
 	if s == nil {
 		return errors.New("invalid: unable to decode UpdateIncidentRespondersUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -70846,6 +76889,38 @@ func (s *UpdateIncidentRespondersUnprocessableEntity) Decode(d *jx.Decoder) erro
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode UpdateIncidentRespondersUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateIncidentRespondersUnprocessableEntity) {
+					name = jsonFieldsNameOfUpdateIncidentRespondersUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -71490,15 +77565,17 @@ func (s *UpdateIncidentServiceUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *UpdateIncidentServiceUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfUpdateIncidentServiceUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes UpdateIncidentServiceUnprocessableEntity from json.
@@ -71506,18 +77583,29 @@ func (s *UpdateIncidentServiceUnprocessableEntity) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode UpdateIncidentServiceUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -71525,6 +77613,38 @@ func (s *UpdateIncidentServiceUnprocessableEntity) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode UpdateIncidentServiceUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateIncidentServiceUnprocessableEntity) {
+					name = jsonFieldsNameOfUpdateIncidentServiceUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -72827,15 +78947,17 @@ func (s *UpdateIncidentUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *UpdateIncidentUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfUpdateIncidentUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes UpdateIncidentUnprocessableEntity from json.
@@ -72843,18 +78965,29 @@ func (s *UpdateIncidentUnprocessableEntity) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode UpdateIncidentUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -72862,6 +78995,38 @@ func (s *UpdateIncidentUnprocessableEntity) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode UpdateIncidentUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateIncidentUnprocessableEntity) {
+					name = jsonFieldsNameOfUpdateIncidentUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -73111,7 +79276,7 @@ func (s *UpdateOnCallEscalationPolicyOKEscalationPolicy) Encode(e *jx.Encoder) {
 func (s *UpdateOnCallEscalationPolicyOKEscalationPolicy) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -73169,8 +79334,8 @@ func (s *UpdateOnCallEscalationPolicyOKEscalationPolicy) Decode(d *jx.Decoder) e
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -73365,7 +79530,7 @@ func (s *UpdateOnCallEscalationPolicyOKEscalationPolicyStepsItem) Encode(e *jx.E
 func (s *UpdateOnCallEscalationPolicyOKEscalationPolicyStepsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -73405,8 +79570,8 @@ func (s *UpdateOnCallEscalationPolicyOKEscalationPolicyStepsItem) Decode(d *jx.D
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -73565,7 +79730,7 @@ func (s *UpdateOnCallEscalationPolicyOKEscalationPolicyStepsItemTeam) Encode(e *
 func (s *UpdateOnCallEscalationPolicyOKEscalationPolicyStepsItemTeam) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -73595,8 +79760,8 @@ func (s *UpdateOnCallEscalationPolicyOKEscalationPolicyStepsItemTeam) Decode(d *
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -73695,7 +79860,7 @@ func (s *UpdateOnCallEscalationPolicyOKEscalationPolicyTimeSlotsItem) Encode(e *
 func (s *UpdateOnCallEscalationPolicyOKEscalationPolicyTimeSlotsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("day_of_week")
@@ -73730,8 +79895,8 @@ func (s *UpdateOnCallEscalationPolicyOKEscalationPolicyTimeSlotsItem) Decode(d *
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -74242,7 +80407,7 @@ func (s *UpdateOnCallEscalationPolicyReqEscalationPolicyStepsItem) Encode(e *jx.
 func (s *UpdateOnCallEscalationPolicyReqEscalationPolicyStepsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("team_uuid")
-		e.Str(s.TeamUUID)
+		json.EncodeUUID(e, s.TeamUUID)
 	}
 	{
 		if s.StepType.Set {
@@ -74276,8 +80441,8 @@ func (s *UpdateOnCallEscalationPolicyReqEscalationPolicyStepsItem) Decode(d *jx.
 		case "team_uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.TeamUUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.TeamUUID = v
 				if err != nil {
 					return err
 				}
@@ -74656,17 +80821,10 @@ func (s *UpdateOnCallEscalationPolicyUnprocessableEntity) encodeFields(e *jx.Enc
 		}
 		e.ArrEnd()
 	}
-	{
-		if s.RotationIndex.Set {
-			e.FieldStart("rotation_index")
-			s.RotationIndex.Encode(e)
-		}
-	}
 }
 
-var jsonFieldsNameOfUpdateOnCallEscalationPolicyUnprocessableEntity = [2]string{
+var jsonFieldsNameOfUpdateOnCallEscalationPolicyUnprocessableEntity = [1]string{
 	0: "errors",
-	1: "rotation_index",
 }
 
 // Decode decodes UpdateOnCallEscalationPolicyUnprocessableEntity from json.
@@ -74697,16 +80855,6 @@ func (s *UpdateOnCallEscalationPolicyUnprocessableEntity) Decode(d *jx.Decoder) 
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"errors\"")
-			}
-		case "rotation_index":
-			if err := func() error {
-				s.RotationIndex.Reset()
-				if err := s.RotationIndex.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"rotation_index\"")
 			}
 		default:
 			return d.Skip()
@@ -74760,6 +80908,1631 @@ func (s *UpdateOnCallEscalationPolicyUnprocessableEntity) MarshalJSON() ([]byte,
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *UpdateOnCallEscalationPolicyUnprocessableEntity) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UpdateOnCallRotationOverrideBadRequest) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UpdateOnCallRotationOverrideBadRequest) encodeFields(e *jx.Encoder) {
+	{
+		if s.Error.Set {
+			e.FieldStart("error")
+			s.Error.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfUpdateOnCallRotationOverrideBadRequest = [1]string{
+	0: "error",
+}
+
+// Decode decodes UpdateOnCallRotationOverrideBadRequest from json.
+func (s *UpdateOnCallRotationOverrideBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateOnCallRotationOverrideBadRequest to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "error":
+			if err := func() error {
+				s.Error.Reset()
+				if err := s.Error.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"error\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UpdateOnCallRotationOverrideBadRequest")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateOnCallRotationOverrideBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateOnCallRotationOverrideBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UpdateOnCallRotationOverrideNotFound) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UpdateOnCallRotationOverrideNotFound) encodeFields(e *jx.Encoder) {
+	{
+		if s.Error.Set {
+			e.FieldStart("error")
+			s.Error.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfUpdateOnCallRotationOverrideNotFound = [1]string{
+	0: "error",
+}
+
+// Decode decodes UpdateOnCallRotationOverrideNotFound from json.
+func (s *UpdateOnCallRotationOverrideNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateOnCallRotationOverrideNotFound to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "error":
+			if err := func() error {
+				s.Error.Reset()
+				if err := s.Error.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"error\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UpdateOnCallRotationOverrideNotFound")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateOnCallRotationOverrideNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateOnCallRotationOverrideNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UpdateOnCallRotationOverrideOK) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UpdateOnCallRotationOverrideOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("override")
+		s.Override.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfUpdateOnCallRotationOverrideOK = [1]string{
+	0: "override",
+}
+
+// Decode decodes UpdateOnCallRotationOverrideOK from json.
+func (s *UpdateOnCallRotationOverrideOK) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateOnCallRotationOverrideOK to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "override":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Override.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"override\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UpdateOnCallRotationOverrideOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateOnCallRotationOverrideOK) {
+					name = jsonFieldsNameOfUpdateOnCallRotationOverrideOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateOnCallRotationOverrideOK) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateOnCallRotationOverrideOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UpdateOnCallRotationOverrideOKOverride) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UpdateOnCallRotationOverrideOKOverride) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("uuid")
+		json.EncodeUUID(e, s.UUID)
+	}
+	{
+		e.FieldStart("user")
+		s.User.Encode(e)
+	}
+	{
+		e.FieldStart("replaced_user")
+		s.ReplacedUser.Encode(e)
+	}
+	{
+		e.FieldStart("start_at")
+		json.EncodeDateTime(e, s.StartAt)
+	}
+	{
+		e.FieldStart("end_at")
+		json.EncodeDateTime(e, s.EndAt)
+	}
+	{
+		e.FieldStart("reason")
+		s.Reason.Encode(e)
+	}
+	{
+		e.FieldStart("created_at")
+		json.EncodeDateTime(e, s.CreatedAt)
+	}
+	{
+		e.FieldStart("updated_at")
+		json.EncodeDateTime(e, s.UpdatedAt)
+	}
+}
+
+var jsonFieldsNameOfUpdateOnCallRotationOverrideOKOverride = [8]string{
+	0: "uuid",
+	1: "user",
+	2: "replaced_user",
+	3: "start_at",
+	4: "end_at",
+	5: "reason",
+	6: "created_at",
+	7: "updated_at",
+}
+
+// Decode decodes UpdateOnCallRotationOverrideOKOverride from json.
+func (s *UpdateOnCallRotationOverrideOKOverride) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateOnCallRotationOverrideOKOverride to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "uuid":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"uuid\"")
+			}
+		case "user":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.User.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"user\"")
+			}
+		case "replaced_user":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.ReplacedUser.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"replaced_user\"")
+			}
+		case "start_at":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.StartAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"start_at\"")
+			}
+		case "end_at":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.EndAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"end_at\"")
+			}
+		case "reason":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				if err := s.Reason.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"reason\"")
+			}
+		case "created_at":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.CreatedAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"created_at\"")
+			}
+		case "updated_at":
+			requiredBitSet[0] |= 1 << 7
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.UpdatedAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"updated_at\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UpdateOnCallRotationOverrideOKOverride")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b11111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateOnCallRotationOverrideOKOverride) {
+					name = jsonFieldsNameOfUpdateOnCallRotationOverrideOKOverride[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateOnCallRotationOverrideOKOverride) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateOnCallRotationOverrideOKOverride) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UpdateOnCallRotationOverrideOKOverrideReplacedUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UpdateOnCallRotationOverrideOKOverrideReplacedUser) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sub")
+		e.Str(s.Sub)
+	}
+	{
+		e.FieldStart("nickname")
+		e.Str(s.Nickname)
+	}
+	{
+		e.FieldStart("picture")
+		e.Str(s.Picture)
+	}
+	{
+		e.FieldStart("status")
+		s.Status.Encode(e)
+	}
+	{
+		e.FieldStart("slack_user")
+		s.SlackUser.Encode(e)
+	}
+	{
+		e.FieldStart("phone_verified")
+		e.Bool(s.PhoneVerified)
+	}
+	{
+		e.FieldStart("created_at")
+		json.EncodeDateTime(e, s.CreatedAt)
+	}
+}
+
+var jsonFieldsNameOfUpdateOnCallRotationOverrideOKOverrideReplacedUser = [7]string{
+	0: "sub",
+	1: "nickname",
+	2: "picture",
+	3: "status",
+	4: "slack_user",
+	5: "phone_verified",
+	6: "created_at",
+}
+
+// Decode decodes UpdateOnCallRotationOverrideOKOverrideReplacedUser from json.
+func (s *UpdateOnCallRotationOverrideOKOverrideReplacedUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateOnCallRotationOverrideOKOverrideReplacedUser to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sub":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Sub = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sub\"")
+			}
+		case "nickname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Nickname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"nickname\"")
+			}
+		case "picture":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.Picture = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"picture\"")
+			}
+		case "status":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "slack_user":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.SlackUser.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"slack_user\"")
+			}
+		case "phone_verified":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Bool()
+				s.PhoneVerified = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"phone_verified\"")
+			}
+		case "created_at":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.CreatedAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"created_at\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UpdateOnCallRotationOverrideOKOverrideReplacedUser")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b01111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateOnCallRotationOverrideOKOverrideReplacedUser) {
+					name = jsonFieldsNameOfUpdateOnCallRotationOverrideOKOverrideReplacedUser[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateOnCallRotationOverrideOKOverrideReplacedUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateOnCallRotationOverrideOKOverrideReplacedUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("key")
+		e.Str(s.Key)
+	}
+}
+
+var jsonFieldsNameOfUpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser = [1]string{
+	0: "key",
+}
+
+// Decode decodes UpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser from json.
+func (s *UpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "key":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Key = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"key\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser) {
+					name = jsonFieldsNameOfUpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateOnCallRotationOverrideOKOverrideReplacedUserSlackUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes UpdateOnCallRotationOverrideOKOverrideReplacedUserStatus as json.
+func (s UpdateOnCallRotationOverrideOKOverrideReplacedUserStatus) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes UpdateOnCallRotationOverrideOKOverrideReplacedUserStatus from json.
+func (s *UpdateOnCallRotationOverrideOKOverrideReplacedUserStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateOnCallRotationOverrideOKOverrideReplacedUserStatus to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch UpdateOnCallRotationOverrideOKOverrideReplacedUserStatus(v) {
+	case UpdateOnCallRotationOverrideOKOverrideReplacedUserStatusActive:
+		*s = UpdateOnCallRotationOverrideOKOverrideReplacedUserStatusActive
+	case UpdateOnCallRotationOverrideOKOverrideReplacedUserStatusInactive:
+		*s = UpdateOnCallRotationOverrideOKOverrideReplacedUserStatusInactive
+	case UpdateOnCallRotationOverrideOKOverrideReplacedUserStatusInvited:
+		*s = UpdateOnCallRotationOverrideOKOverrideReplacedUserStatusInvited
+	case UpdateOnCallRotationOverrideOKOverrideReplacedUserStatusInvitationPending:
+		*s = UpdateOnCallRotationOverrideOKOverrideReplacedUserStatusInvitationPending
+	case UpdateOnCallRotationOverrideOKOverrideReplacedUserStatusInvitationFailed:
+		*s = UpdateOnCallRotationOverrideOKOverrideReplacedUserStatusInvitationFailed
+	case UpdateOnCallRotationOverrideOKOverrideReplacedUserStatusDeactivated:
+		*s = UpdateOnCallRotationOverrideOKOverrideReplacedUserStatusDeactivated
+	default:
+		*s = UpdateOnCallRotationOverrideOKOverrideReplacedUserStatus(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s UpdateOnCallRotationOverrideOKOverrideReplacedUserStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateOnCallRotationOverrideOKOverrideReplacedUserStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UpdateOnCallRotationOverrideOKOverrideUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UpdateOnCallRotationOverrideOKOverrideUser) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sub")
+		e.Str(s.Sub)
+	}
+	{
+		e.FieldStart("nickname")
+		e.Str(s.Nickname)
+	}
+	{
+		e.FieldStart("picture")
+		e.Str(s.Picture)
+	}
+	{
+		e.FieldStart("status")
+		s.Status.Encode(e)
+	}
+	{
+		e.FieldStart("slack_user")
+		s.SlackUser.Encode(e)
+	}
+	{
+		e.FieldStart("phone_verified")
+		e.Bool(s.PhoneVerified)
+	}
+	{
+		e.FieldStart("created_at")
+		json.EncodeDateTime(e, s.CreatedAt)
+	}
+}
+
+var jsonFieldsNameOfUpdateOnCallRotationOverrideOKOverrideUser = [7]string{
+	0: "sub",
+	1: "nickname",
+	2: "picture",
+	3: "status",
+	4: "slack_user",
+	5: "phone_verified",
+	6: "created_at",
+}
+
+// Decode decodes UpdateOnCallRotationOverrideOKOverrideUser from json.
+func (s *UpdateOnCallRotationOverrideOKOverrideUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateOnCallRotationOverrideOKOverrideUser to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sub":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Sub = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sub\"")
+			}
+		case "nickname":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Nickname = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"nickname\"")
+			}
+		case "picture":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.Picture = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"picture\"")
+			}
+		case "status":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "slack_user":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				if err := s.SlackUser.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"slack_user\"")
+			}
+		case "phone_verified":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Bool()
+				s.PhoneVerified = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"phone_verified\"")
+			}
+		case "created_at":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.CreatedAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"created_at\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UpdateOnCallRotationOverrideOKOverrideUser")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b01111111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateOnCallRotationOverrideOKOverrideUser) {
+					name = jsonFieldsNameOfUpdateOnCallRotationOverrideOKOverrideUser[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateOnCallRotationOverrideOKOverrideUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateOnCallRotationOverrideOKOverrideUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UpdateOnCallRotationOverrideOKOverrideUserSlackUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UpdateOnCallRotationOverrideOKOverrideUserSlackUser) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("key")
+		e.Str(s.Key)
+	}
+}
+
+var jsonFieldsNameOfUpdateOnCallRotationOverrideOKOverrideUserSlackUser = [1]string{
+	0: "key",
+}
+
+// Decode decodes UpdateOnCallRotationOverrideOKOverrideUserSlackUser from json.
+func (s *UpdateOnCallRotationOverrideOKOverrideUserSlackUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateOnCallRotationOverrideOKOverrideUserSlackUser to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "key":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Key = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"key\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UpdateOnCallRotationOverrideOKOverrideUserSlackUser")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateOnCallRotationOverrideOKOverrideUserSlackUser) {
+					name = jsonFieldsNameOfUpdateOnCallRotationOverrideOKOverrideUserSlackUser[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateOnCallRotationOverrideOKOverrideUserSlackUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateOnCallRotationOverrideOKOverrideUserSlackUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes UpdateOnCallRotationOverrideOKOverrideUserStatus as json.
+func (s UpdateOnCallRotationOverrideOKOverrideUserStatus) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes UpdateOnCallRotationOverrideOKOverrideUserStatus from json.
+func (s *UpdateOnCallRotationOverrideOKOverrideUserStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateOnCallRotationOverrideOKOverrideUserStatus to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch UpdateOnCallRotationOverrideOKOverrideUserStatus(v) {
+	case UpdateOnCallRotationOverrideOKOverrideUserStatusActive:
+		*s = UpdateOnCallRotationOverrideOKOverrideUserStatusActive
+	case UpdateOnCallRotationOverrideOKOverrideUserStatusInactive:
+		*s = UpdateOnCallRotationOverrideOKOverrideUserStatusInactive
+	case UpdateOnCallRotationOverrideOKOverrideUserStatusInvited:
+		*s = UpdateOnCallRotationOverrideOKOverrideUserStatusInvited
+	case UpdateOnCallRotationOverrideOKOverrideUserStatusInvitationPending:
+		*s = UpdateOnCallRotationOverrideOKOverrideUserStatusInvitationPending
+	case UpdateOnCallRotationOverrideOKOverrideUserStatusInvitationFailed:
+		*s = UpdateOnCallRotationOverrideOKOverrideUserStatusInvitationFailed
+	case UpdateOnCallRotationOverrideOKOverrideUserStatusDeactivated:
+		*s = UpdateOnCallRotationOverrideOKOverrideUserStatusDeactivated
+	default:
+		*s = UpdateOnCallRotationOverrideOKOverrideUserStatus(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s UpdateOnCallRotationOverrideOKOverrideUserStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateOnCallRotationOverrideOKOverrideUserStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UpdateOnCallRotationOverridePaymentRequired) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UpdateOnCallRotationOverridePaymentRequired) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("error")
+		e.Str(s.Error)
+	}
+}
+
+var jsonFieldsNameOfUpdateOnCallRotationOverridePaymentRequired = [1]string{
+	0: "error",
+}
+
+// Decode decodes UpdateOnCallRotationOverridePaymentRequired from json.
+func (s *UpdateOnCallRotationOverridePaymentRequired) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateOnCallRotationOverridePaymentRequired to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "error":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Error = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"error\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UpdateOnCallRotationOverridePaymentRequired")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateOnCallRotationOverridePaymentRequired) {
+					name = jsonFieldsNameOfUpdateOnCallRotationOverridePaymentRequired[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateOnCallRotationOverridePaymentRequired) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateOnCallRotationOverridePaymentRequired) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UpdateOnCallRotationOverrideReq) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UpdateOnCallRotationOverrideReq) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("override")
+		s.Override.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfUpdateOnCallRotationOverrideReq = [1]string{
+	0: "override",
+}
+
+// Decode decodes UpdateOnCallRotationOverrideReq from json.
+func (s *UpdateOnCallRotationOverrideReq) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateOnCallRotationOverrideReq to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "override":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Override.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"override\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UpdateOnCallRotationOverrideReq")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateOnCallRotationOverrideReq) {
+					name = jsonFieldsNameOfUpdateOnCallRotationOverrideReq[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateOnCallRotationOverrideReq) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateOnCallRotationOverrideReq) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UpdateOnCallRotationOverrideReqOverride) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UpdateOnCallRotationOverrideReqOverride) encodeFields(e *jx.Encoder) {
+	{
+		if s.UserSub.Set {
+			e.FieldStart("user_sub")
+			s.UserSub.Encode(e)
+		}
+	}
+	{
+		if s.StartAt.Set {
+			e.FieldStart("start_at")
+			s.StartAt.Encode(e)
+		}
+	}
+	{
+		if s.EndAt.Set {
+			e.FieldStart("end_at")
+			s.EndAt.Encode(e)
+		}
+	}
+	{
+		if s.Reason.Set {
+			e.FieldStart("reason")
+			s.Reason.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfUpdateOnCallRotationOverrideReqOverride = [4]string{
+	0: "user_sub",
+	1: "start_at",
+	2: "end_at",
+	3: "reason",
+}
+
+// Decode decodes UpdateOnCallRotationOverrideReqOverride from json.
+func (s *UpdateOnCallRotationOverrideReqOverride) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateOnCallRotationOverrideReqOverride to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "user_sub":
+			if err := func() error {
+				s.UserSub.Reset()
+				if err := s.UserSub.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"user_sub\"")
+			}
+		case "start_at":
+			if err := func() error {
+				s.StartAt.Reset()
+				if err := s.StartAt.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"start_at\"")
+			}
+		case "end_at":
+			if err := func() error {
+				s.EndAt.Reset()
+				if err := s.EndAt.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"end_at\"")
+			}
+		case "reason":
+			if err := func() error {
+				s.Reason.Reset()
+				if err := s.Reason.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"reason\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UpdateOnCallRotationOverrideReqOverride")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateOnCallRotationOverrideReqOverride) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateOnCallRotationOverrideReqOverride) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UpdateOnCallRotationOverrideUnauthorized) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UpdateOnCallRotationOverrideUnauthorized) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfUpdateOnCallRotationOverrideUnauthorized = [1]string{
+	0: "errors",
+}
+
+// Decode decodes UpdateOnCallRotationOverrideUnauthorized from json.
+func (s *UpdateOnCallRotationOverrideUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateOnCallRotationOverrideUnauthorized to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"errors\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UpdateOnCallRotationOverrideUnauthorized")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateOnCallRotationOverrideUnauthorized) {
+					name = jsonFieldsNameOfUpdateOnCallRotationOverrideUnauthorized[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateOnCallRotationOverrideUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateOnCallRotationOverrideUnauthorized) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UpdateOnCallRotationOverrideUnprocessableEntity) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UpdateOnCallRotationOverrideUnprocessableEntity) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfUpdateOnCallRotationOverrideUnprocessableEntity = [1]string{
+	0: "errors",
+}
+
+// Decode decodes UpdateOnCallRotationOverrideUnprocessableEntity from json.
+func (s *UpdateOnCallRotationOverrideUnprocessableEntity) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateOnCallRotationOverrideUnprocessableEntity to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"errors\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UpdateOnCallRotationOverrideUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateOnCallRotationOverrideUnprocessableEntity) {
+					name = jsonFieldsNameOfUpdateOnCallRotationOverrideUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateOnCallRotationOverrideUnprocessableEntity) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateOnCallRotationOverrideUnprocessableEntity) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -74995,7 +82768,7 @@ func (s *UpdateOnCallTeamOKTeam) Encode(e *jx.Encoder) {
 func (s *UpdateOnCallTeamOKTeam) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -75044,8 +82817,8 @@ func (s *UpdateOnCallTeamOKTeam) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -75182,7 +82955,7 @@ func (s *UpdateOnCallTeamOKTeamOnDutyParticipant) Encode(e *jx.Encoder) {
 func (s *UpdateOnCallTeamOKTeamOnDutyParticipant) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -75222,8 +82995,8 @@ func (s *UpdateOnCallTeamOKTeamOnDutyParticipant) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -75718,7 +83491,7 @@ func (s *UpdateOnCallTeamOKTeamRotation) Encode(e *jx.Encoder) {
 func (s *UpdateOnCallTeamOKTeamRotation) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -75791,8 +83564,8 @@ func (s *UpdateOnCallTeamOKTeamRotation) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -75984,7 +83757,7 @@ func (s *UpdateOnCallTeamOKTeamRotationOnDutyParticipant) Encode(e *jx.Encoder) 
 func (s *UpdateOnCallTeamOKTeamRotationOnDutyParticipant) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -76024,8 +83797,8 @@ func (s *UpdateOnCallTeamOKTeamRotationOnDutyParticipant) Decode(d *jx.Decoder) 
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -76520,7 +84293,7 @@ func (s *UpdateOnCallTeamOKTeamRotationParticipantsItem) Encode(e *jx.Encoder) {
 func (s *UpdateOnCallTeamOKTeamRotationParticipantsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -76560,8 +84333,8 @@ func (s *UpdateOnCallTeamOKTeamRotationParticipantsItem) Decode(d *jx.Decoder) e
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -77056,7 +84829,7 @@ func (s *UpdateOnCallTeamOKTeamRotationTimeSlotsItem) Encode(e *jx.Encoder) {
 func (s *UpdateOnCallTeamOKTeamRotationTimeSlotsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("day_of_week")
@@ -77091,8 +84864,8 @@ func (s *UpdateOnCallTeamOKTeamRotationTimeSlotsItem) Decode(d *jx.Decoder) erro
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -77203,7 +84976,7 @@ func (s *UpdateOnCallTeamOKTeamRotationsItem) Encode(e *jx.Encoder) {
 func (s *UpdateOnCallTeamOKTeamRotationsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -77276,8 +85049,8 @@ func (s *UpdateOnCallTeamOKTeamRotationsItem) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -77469,7 +85242,7 @@ func (s *UpdateOnCallTeamOKTeamRotationsItemOnDutyParticipant) Encode(e *jx.Enco
 func (s *UpdateOnCallTeamOKTeamRotationsItemOnDutyParticipant) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -77509,8 +85282,8 @@ func (s *UpdateOnCallTeamOKTeamRotationsItemOnDutyParticipant) Decode(d *jx.Deco
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -78005,7 +85778,7 @@ func (s *UpdateOnCallTeamOKTeamRotationsItemParticipantsItem) Encode(e *jx.Encod
 func (s *UpdateOnCallTeamOKTeamRotationsItemParticipantsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("position")
@@ -78045,8 +85818,8 @@ func (s *UpdateOnCallTeamOKTeamRotationsItemParticipantsItem) Decode(d *jx.Decod
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -78541,7 +86314,7 @@ func (s *UpdateOnCallTeamOKTeamRotationsItemTimeSlotsItem) Encode(e *jx.Encoder)
 func (s *UpdateOnCallTeamOKTeamRotationsItemTimeSlotsItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("day_of_week")
@@ -78576,8 +86349,8 @@ func (s *UpdateOnCallTeamOKTeamRotationsItemTimeSlotsItem) Decode(d *jx.Decoder)
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -79919,7 +87692,7 @@ func (s *UpdateOnCallTriggerOKTrigger) Encode(e *jx.Encoder) {
 func (s *UpdateOnCallTriggerOKTrigger) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -79991,8 +87764,8 @@ func (s *UpdateOnCallTriggerOKTrigger) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -80178,7 +87951,7 @@ func (s *UpdateOnCallTriggerOKTriggerEscalationPoliciesItem) Encode(e *jx.Encode
 func (s *UpdateOnCallTriggerOKTriggerEscalationPoliciesItem) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("name")
@@ -80203,8 +87976,8 @@ func (s *UpdateOnCallTriggerOKTriggerEscalationPoliciesItem) Decode(d *jx.Decode
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -80718,7 +88491,7 @@ func (s *UpdateOnCallTriggerReqTrigger) encodeFields(e *jx.Encoder) {
 			e.FieldStart("escalation_policy_uuids")
 			e.ArrStart()
 			for _, elem := range s.EscalationPolicyUuids {
-				e.Str(elem)
+				json.EncodeUUID(e, elem)
 			}
 			e.ArrEnd()
 		}
@@ -80804,11 +88577,11 @@ func (s *UpdateOnCallTriggerReqTrigger) Decode(d *jx.Decoder) error {
 			}
 		case "escalation_policy_uuids":
 			if err := func() error {
-				s.EscalationPolicyUuids = make([]string, 0)
+				s.EscalationPolicyUuids = make([]uuid.UUID, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
-					var elem string
-					v, err := d.Str()
-					elem = string(v)
+					var elem uuid.UUID
+					v, err := json.DecodeUUID(d)
+					elem = v
 					if err != nil {
 						return err
 					}
@@ -81160,17 +88933,10 @@ func (s *UpdateOnCallTriggerUnprocessableEntity) encodeFields(e *jx.Encoder) {
 		}
 		e.ArrEnd()
 	}
-	{
-		if s.RotationIndex.Set {
-			e.FieldStart("rotation_index")
-			s.RotationIndex.Encode(e)
-		}
-	}
 }
 
-var jsonFieldsNameOfUpdateOnCallTriggerUnprocessableEntity = [2]string{
+var jsonFieldsNameOfUpdateOnCallTriggerUnprocessableEntity = [1]string{
 	0: "errors",
-	1: "rotation_index",
 }
 
 // Decode decodes UpdateOnCallTriggerUnprocessableEntity from json.
@@ -81201,16 +88967,6 @@ func (s *UpdateOnCallTriggerUnprocessableEntity) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"errors\"")
-			}
-		case "rotation_index":
-			if err := func() error {
-				s.RotationIndex.Reset()
-				if err := s.RotationIndex.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"rotation_index\"")
 			}
 		default:
 			return d.Skip()
@@ -81499,7 +89255,7 @@ func (s *UpdateOnCallUserAbsenceOKAbsence) Encode(e *jx.Encoder) {
 func (s *UpdateOnCallUserAbsenceOKAbsence) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("uuid")
-		e.Str(s.UUID)
+		json.EncodeUUID(e, s.UUID)
 	}
 	{
 		e.FieldStart("start_at")
@@ -81539,8 +89295,8 @@ func (s *UpdateOnCallUserAbsenceOKAbsence) Decode(d *jx.Decoder) error {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Str()
-				s.UUID = string(v)
+				v, err := json.DecodeUUID(d)
+				s.UUID = v
 				if err != nil {
 					return err
 				}
@@ -82161,17 +89917,10 @@ func (s *UpdateOnCallUserAbsenceUnprocessableEntity) encodeFields(e *jx.Encoder)
 		}
 		e.ArrEnd()
 	}
-	{
-		if s.RotationIndex.Set {
-			e.FieldStart("rotation_index")
-			s.RotationIndex.Encode(e)
-		}
-	}
 }
 
-var jsonFieldsNameOfUpdateOnCallUserAbsenceUnprocessableEntity = [2]string{
+var jsonFieldsNameOfUpdateOnCallUserAbsenceUnprocessableEntity = [1]string{
 	0: "errors",
-	1: "rotation_index",
 }
 
 // Decode decodes UpdateOnCallUserAbsenceUnprocessableEntity from json.
@@ -82202,16 +89951,6 @@ func (s *UpdateOnCallUserAbsenceUnprocessableEntity) Decode(d *jx.Decoder) error
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"errors\"")
-			}
-		case "rotation_index":
-			if err := func() error {
-				s.RotationIndex.Reset()
-				if err := s.RotationIndex.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"rotation_index\"")
 			}
 		default:
 			return d.Skip()
@@ -83978,15 +91717,17 @@ func (s *UpdatePostmortemTemplateByUuidUnprocessableEntity) Encode(e *jx.Encoder
 // encodeFields encodes fields.
 func (s *UpdatePostmortemTemplateByUuidUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfUpdatePostmortemTemplateByUuidUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes UpdatePostmortemTemplateByUuidUnprocessableEntity from json.
@@ -83994,18 +91735,29 @@ func (s *UpdatePostmortemTemplateByUuidUnprocessableEntity) Decode(d *jx.Decoder
 	if s == nil {
 		return errors.New("invalid: unable to decode UpdatePostmortemTemplateByUuidUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -84013,6 +91765,38 @@ func (s *UpdatePostmortemTemplateByUuidUnprocessableEntity) Decode(d *jx.Decoder
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode UpdatePostmortemTemplateByUuidUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdatePostmortemTemplateByUuidUnprocessableEntity) {
+					name = jsonFieldsNameOfUpdatePostmortemTemplateByUuidUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -84545,15 +92329,17 @@ func (s *UpdatePostmortemUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *UpdatePostmortemUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfUpdatePostmortemUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes UpdatePostmortemUnprocessableEntity from json.
@@ -84561,18 +92347,29 @@ func (s *UpdatePostmortemUnprocessableEntity) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode UpdatePostmortemUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -84580,6 +92377,38 @@ func (s *UpdatePostmortemUnprocessableEntity) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode UpdatePostmortemUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdatePostmortemUnprocessableEntity) {
+					name = jsonFieldsNameOfUpdatePostmortemUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -85290,15 +93119,17 @@ func (s *UpdateRunbookUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *UpdateRunbookUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfUpdateRunbookUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes UpdateRunbookUnprocessableEntity from json.
@@ -85306,18 +93137,29 @@ func (s *UpdateRunbookUnprocessableEntity) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode UpdateRunbookUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -85325,6 +93167,38 @@ func (s *UpdateRunbookUnprocessableEntity) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode UpdateRunbookUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateRunbookUnprocessableEntity) {
+					name = jsonFieldsNameOfUpdateRunbookUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -86059,6 +93933,114 @@ func (s *UpdateServiceArchitectureContextUnauthorized) UnmarshalJSON(data []byte
 }
 
 // Encode implements json.Marshaler.
+func (s *UpdateServiceArchitectureContextUnprocessableEntity) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UpdateServiceArchitectureContextUnprocessableEntity) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfUpdateServiceArchitectureContextUnprocessableEntity = [1]string{
+	0: "errors",
+}
+
+// Decode decodes UpdateServiceArchitectureContextUnprocessableEntity from json.
+func (s *UpdateServiceArchitectureContextUnprocessableEntity) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateServiceArchitectureContextUnprocessableEntity to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"errors\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UpdateServiceArchitectureContextUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateServiceArchitectureContextUnprocessableEntity) {
+					name = jsonFieldsNameOfUpdateServiceArchitectureContextUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateServiceArchitectureContextUnprocessableEntity) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateServiceArchitectureContextUnprocessableEntity) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *UpdateServiceLabelNotFound) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -86767,15 +94749,17 @@ func (s *UpdateServiceLabelUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *UpdateServiceLabelUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfUpdateServiceLabelUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes UpdateServiceLabelUnprocessableEntity from json.
@@ -86783,18 +94767,29 @@ func (s *UpdateServiceLabelUnprocessableEntity) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode UpdateServiceLabelUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -86802,6 +94797,38 @@ func (s *UpdateServiceLabelUnprocessableEntity) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode UpdateServiceLabelUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateServiceLabelUnprocessableEntity) {
+					name = jsonFieldsNameOfUpdateServiceLabelUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -87581,15 +95608,17 @@ func (s *UpdateServiceRunbookRuleUnprocessableEntity) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *UpdateServiceRunbookRuleUnprocessableEntity) encodeFields(e *jx.Encoder) {
 	{
-		if s.Error.Set {
-			e.FieldStart("error")
-			s.Error.Encode(e)
+		e.FieldStart("errors")
+		e.ArrStart()
+		for _, elem := range s.Errors {
+			e.Str(elem)
 		}
+		e.ArrEnd()
 	}
 }
 
 var jsonFieldsNameOfUpdateServiceRunbookRuleUnprocessableEntity = [1]string{
-	0: "error",
+	0: "errors",
 }
 
 // Decode decodes UpdateServiceRunbookRuleUnprocessableEntity from json.
@@ -87597,18 +95626,29 @@ func (s *UpdateServiceRunbookRuleUnprocessableEntity) Decode(d *jx.Decoder) erro
 	if s == nil {
 		return errors.New("invalid: unable to decode UpdateServiceRunbookRuleUnprocessableEntity to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "error":
+		case "errors":
+			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				s.Error.Reset()
-				if err := s.Error.Decode(d); err != nil {
+				s.Errors = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Errors = append(s.Errors, elem)
+					return nil
+				}); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"errors\"")
 			}
 		default:
 			return d.Skip()
@@ -87616,6 +95656,38 @@ func (s *UpdateServiceRunbookRuleUnprocessableEntity) Decode(d *jx.Decoder) erro
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode UpdateServiceRunbookRuleUnprocessableEntity")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateServiceRunbookRuleUnprocessableEntity) {
+					name = jsonFieldsNameOfUpdateServiceRunbookRuleUnprocessableEntity[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil

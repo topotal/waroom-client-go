@@ -2,7 +2,7 @@
 openapi: 3.1.0
 info:
   title: Waroom V0 Public API
-  version: 0.2.0
+  version: 0.6.0
   description: Public API for Waroom incident management
 servers:
 - url: https://api.app.waroom.com
@@ -97,8 +97,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -177,8 +177,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -190,6 +190,65 @@ paths:
                     type: string
         '422':
           description: Validation error
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+  "/api/v0/services/{name}":
+    delete:
+      tags:
+      - Services
+      operationId: deleteService
+      summary: Delete a service
+      description: |
+        Deletes a service in the organization.
+        Incidents and other resources that belong to the service are deleted as well.
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Service name
+      responses:
+        '204':
+          description: Service deleted successfully
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+        '402':
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '404':
+          description: Resource not found
           content:
             application/json:
               schema:
@@ -268,6 +327,8 @@ paths:
                         experimental:
                           type: boolean
                         metrics:
+                          description: 対応フェーズの間隔（秒）。どちらかの時刻が記録されていないとき、またはメトリクス可視化を使えないプラン（Team
+                            / Pro 以外）では null になる。
                           type: object
                           required:
                           - ttd
@@ -357,8 +418,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -447,6 +508,8 @@ paths:
                   experimental:
                     type: boolean
                   metrics:
+                    description: 対応フェーズの間隔（秒）。どちらかの時刻が記録されていないとき、またはメトリクス可視化を使えないプラン（Team
+                      / Pro 以外）では null になる。
                     type: object
                     required:
                     - ttd
@@ -513,8 +576,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -539,9 +602,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
   "/api/v0/incidents/{uuid}":
     get:
       tags:
@@ -594,6 +661,8 @@ paths:
                     experimental:
                       type: boolean
                     metrics:
+                      description: 対応フェーズの間隔（秒）。どちらかの時刻が記録されていないとき、またはメトリクス可視化を使えないプラン（Team
+                        / Pro 以外）では null になる。
                       type: object
                       required:
                       - ttd
@@ -657,7 +726,8 @@ paths:
                       type:
                       - string
                       - 'null'
-                      description: State document as markdown
+                      description: State document as markdown. null when the current
+                        plan does not include the state document
                     incident_slack_channel:
                       type:
                       - object
@@ -682,8 +752,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -773,6 +843,8 @@ paths:
                     experimental:
                       type: boolean
                     metrics:
+                      description: 対応フェーズの間隔（秒）。どちらかの時刻が記録されていないとき、またはメトリクス可視化を使えないプラン（Team
+                        / Pro 以外）では null になる。
                       type: object
                       required:
                       - ttd
@@ -836,7 +908,8 @@ paths:
                       type:
                       - string
                       - 'null'
-                      description: State document as markdown
+                      description: State document as markdown. null when the current
+                        plan does not include the state document
                     incident_slack_channel:
                       type:
                       - object
@@ -861,8 +934,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -887,9 +960,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
     delete:
       tags:
       - Incidents
@@ -922,8 +999,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -1014,8 +1091,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -1106,8 +1183,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -1252,8 +1329,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -1350,8 +1427,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -1520,8 +1597,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -1677,8 +1754,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -1703,9 +1780,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
   "/api/v0/incidents/{uuid}/action_items/{action_item_uuid}":
     get:
       tags:
@@ -1827,8 +1908,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -1995,8 +2076,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2021,9 +2102,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
     delete:
       tags:
       - Action Items
@@ -2063,8 +2148,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2160,8 +2245,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2186,9 +2271,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
   "/api/v0/incidents/{uuid}/responders":
     patch:
       tags:
@@ -2265,8 +2354,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2291,9 +2380,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
   "/api/v0/incidents/{uuid}/service":
     patch:
       tags:
@@ -2362,8 +2455,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2388,9 +2481,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
   "/api/v0/services/{name}/service_architecture_context":
     get:
       tags:
@@ -2455,8 +2552,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2555,8 +2652,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2575,6 +2672,19 @@ paths:
                 properties:
                   error:
                     type: string
+        '422':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
   "/api/v0/services/{name}/service_notification_slack_channel":
     get:
       tags:
@@ -2624,8 +2734,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2714,8 +2824,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2740,9 +2850,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
     delete:
       tags:
       - Services
@@ -2777,8 +2891,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2842,8 +2956,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2921,8 +3035,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -2947,9 +3061,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
     delete:
       tags:
       - Services
@@ -2984,8 +3102,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -3004,6 +3122,19 @@ paths:
                 properties:
                   error:
                     type: string
+        '422':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
   "/api/v0/services/{name}/labels":
     get:
       tags:
@@ -3103,8 +3234,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -3205,8 +3336,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -3231,9 +3362,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
   "/api/v0/services/{name}/labels/{uuid}":
     patch:
       tags:
@@ -3321,8 +3456,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -3347,9 +3482,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
     delete:
       tags:
       - Labels
@@ -3388,8 +3527,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -3474,6 +3613,7 @@ paths:
                           description: Match target (title or description)
                         priority:
                           type: integer
+                          minimum: 0
                           description: Priority (lower value = higher priority)
                         runbook_namespace:
                           type: string
@@ -3524,8 +3664,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -3570,18 +3710,11 @@ paths:
                 runbook_rule:
                   type: object
                   required:
-                  - uuid
                   - pattern
                   - target
                   - priority
                   - runbook_namespace
-                  - created_at
-                  - updated_at
                   properties:
-                    uuid:
-                      type: string
-                      format: uuid
-                      readOnly: true
                     pattern:
                       type: string
                       description: Regex pattern for matching incident title or description
@@ -3593,19 +3726,12 @@ paths:
                       description: Match target (title or description)
                     priority:
                       type: integer
+                      minimum: 0
                       description: Priority (lower value = higher priority)
                     runbook_namespace:
                       type: string
                       description: Namespace of the linked Runbook (e.g. /default,
                         /api-server-recovery)
-                    created_at:
-                      type: string
-                      format: date-time
-                      readOnly: true
-                    updated_at:
-                      type: string
-                      format: date-time
-                      readOnly: true
       responses:
         '201':
           description: Runbook rule created successfully
@@ -3637,6 +3763,7 @@ paths:
                     description: Match target (title or description)
                   priority:
                     type: integer
+                    minimum: 0
                     description: Priority (lower value = higher priority)
                   runbook_namespace:
                     type: string
@@ -3663,8 +3790,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -3689,9 +3816,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
   "/api/v0/services/{name}/runbook_rules/{uuid}":
     patch:
       tags:
@@ -3735,6 +3866,7 @@ paths:
                       - description
                     priority:
                       type: integer
+                      minimum: 0
                     runbook_namespace:
                       type: string
       responses:
@@ -3768,6 +3900,7 @@ paths:
                     description: Match target (title or description)
                   priority:
                     type: integer
+                    minimum: 0
                     description: Priority (lower value = higher priority)
                   runbook_namespace:
                     type: string
@@ -3794,8 +3927,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -3820,9 +3953,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
     delete:
       tags:
       - Runbook Rules
@@ -3861,8 +3998,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -3938,6 +4075,9 @@ paths:
                         url:
                           type: string
                           format: uri
+                          description: Webhook URL with the path and query masked
+                            (e.g. https://example.com/***), since they may contain
+                            secrets.
                         state:
                           type: string
                           enum:
@@ -3987,8 +4127,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4058,6 +4198,8 @@ paths:
                       url:
                         type: string
                         format: uri
+                        description: Webhook URL with the path and query masked (e.g.
+                          https://example.com/***), since they may contain secrets.
                       state:
                         type: string
                         enum:
@@ -4109,8 +4251,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4271,8 +4413,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4409,8 +4551,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4426,9 +4568,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
   "/api/v0/postmortems/{uuid}":
     get:
       tags:
@@ -4540,8 +4686,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4694,8 +4840,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4720,9 +4866,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
     delete:
       tags:
       - Postmortems
@@ -4754,8 +4904,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4809,8 +4959,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4866,8 +5016,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -4977,8 +5127,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5007,16 +5157,8 @@ paths:
                 postmortem_template:
                   type: object
                   required:
-                  - uuid
                   - blob
-                  - created_at
-                  - updated_at
                   properties:
-                    uuid:
-                      type: string
-                      format: uuid
-                      description: Unique identifier of the postmortem template
-                      readOnly: true
                     title:
                       type:
                       - string
@@ -5025,14 +5167,6 @@ paths:
                     blob:
                       type: string
                       description: Template content (markdown)
-                    created_at:
-                      type: string
-                      format: date-time
-                      readOnly: true
-                    updated_at:
-                      type: string
-                      format: date-time
-                      readOnly: true
       responses:
         '201':
           description: Postmortem template created
@@ -5086,8 +5220,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5103,9 +5237,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
   "/api/v0/postmortem_templates/{uuid}":
     get:
       tags:
@@ -5175,8 +5313,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5284,8 +5422,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5310,9 +5448,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
     delete:
       tags:
       - Postmortem Templates
@@ -5345,8 +5487,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5407,7 +5549,7 @@ paths:
                       properties:
                         namespace:
                           type: string
-                          pattern: "^/[\\w\\-/]*$"
+                          pattern: "^(/[\\w\\-]+)+$"
                           description: Path-style namespace (e.g. /default, /api-server/recovery)
                         blob:
                           type: string
@@ -5457,8 +5599,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5492,7 +5634,7 @@ paths:
                   properties:
                     namespace:
                       type: string
-                      pattern: "^/[\\w\\-/]*$"
+                      pattern: "^(/[\\w\\-]+)+$"
                       description: Path-style namespace (e.g. /default, /api-server/recovery)
                     blob:
                       type: string
@@ -5523,7 +5665,7 @@ paths:
                     properties:
                       namespace:
                         type: string
-                        pattern: "^/[\\w\\-/]*$"
+                        pattern: "^(/[\\w\\-]+)+$"
                         description: Path-style namespace (e.g. /default, /api-server/recovery)
                       blob:
                         type: string
@@ -5550,8 +5692,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5567,9 +5709,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
   "/api/v0/runbooks/{namespace}":
     get:
       tags:
@@ -5606,7 +5752,7 @@ paths:
                     properties:
                       namespace:
                         type: string
-                        pattern: "^/[\\w\\-/]*$"
+                        pattern: "^(/[\\w\\-]+)+$"
                         description: Path-style namespace (e.g. /default, /api-server/recovery)
                       blob:
                         type: string
@@ -5633,8 +5779,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5683,7 +5829,7 @@ paths:
                   properties:
                     namespace:
                       type: string
-                      pattern: "^/[\\w\\-/]*$"
+                      pattern: "^(/[\\w\\-]+)+$"
                       description: Path-style namespace (e.g. /default, /api-server/recovery)
                     blob:
                       type: string
@@ -5706,7 +5852,7 @@ paths:
                     properties:
                       namespace:
                         type: string
-                        pattern: "^/[\\w\\-/]*$"
+                        pattern: "^(/[\\w\\-]+)+$"
                         description: Path-style namespace (e.g. /default, /api-server/recovery)
                       blob:
                         type: string
@@ -5733,8 +5879,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5759,9 +5905,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
     delete:
       tags:
       - Runbooks
@@ -5794,8 +5944,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5820,9 +5970,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
   "/api/v0/incident_description_template":
     get:
       tags:
@@ -5859,8 +6013,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5922,8 +6076,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5939,9 +6093,13 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
     delete:
       tags:
       - Incident Description Template
@@ -5968,8 +6126,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -5985,18 +6143,22 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                - errors
                 properties:
-                  error:
-                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
   "/api/v0/users":
     get:
       tags:
       - Users
       operationId: listUsers
       summary: List users
-      description: |
-        組織のユーザーを返す。オンコールの API でユーザーを指定するときは、ここで返る sub を使う。
-        Team / Pro プランに加えて、オンコールを契約している組織でも使える。
+      description: '組織のユーザーを返す。オンコールの API でユーザーを指定するときは、ここで返る sub を使う。
+
+        '
       security:
       - bearerAuth: []
       parameters:
@@ -6133,8 +6295,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -6260,8 +6422,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -6382,8 +6544,8 @@ paths:
                     items:
                       type: string
         '402':
-          description: Payment required. The V0 Public API is available only on the
-            Team or Pro plan.
+          description: Payment required. The V0 Public API is not available on the
+            Free plan.
           content:
             application/json:
               schema:
@@ -6451,6 +6613,7 @@ paths:
                       properties:
                         uuid:
                           type: string
+                          format: uuid
                         name:
                           type: string
                         timezone:
@@ -6490,6 +6653,7 @@ paths:
                             properties:
                               uuid:
                                 type: string
+                                format: uuid
                               position:
                                 type: integer
                                 description: エスカレーションの順番。0 から始まる
@@ -6510,6 +6674,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   name:
                                     type: string
                                   color:
@@ -6528,6 +6693,7 @@ paths:
                             properties:
                               uuid:
                                 type: string
+                                format: uuid
                               day_of_week:
                                 type: integer
                                 minimum: 0
@@ -6580,7 +6746,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -6647,6 +6814,7 @@ paths:
                         properties:
                           team_uuid:
                             type: string
+                            format: uuid
                             description: 呼び出すオンコールのチームの UUID
                           step_type:
                             type: string
@@ -6706,6 +6874,7 @@ paths:
                     properties:
                       uuid:
                         type: string
+                        format: uuid
                       name:
                         type: string
                       timezone:
@@ -6745,6 +6914,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             position:
                               type: integer
                               description: エスカレーションの順番。0 から始まる
@@ -6765,6 +6935,7 @@ paths:
                               properties:
                                 uuid:
                                   type: string
+                                  format: uuid
                                 name:
                                   type: string
                                 color:
@@ -6783,6 +6954,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             day_of_week:
                               type: integer
                               minimum: 0
@@ -6821,7 +6993,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -6832,9 +7005,9 @@ paths:
                   error:
                     type: string
         '422':
-          description: |
-            Validation error. ローテーションの要素で起きたエラーのときは、配列の何番目かを rotation_index で返す。
-            プランの上限（チーム数・対応者数）を超えるときも 422 になる。
+          description: 'Validation error.
+
+            '
           content:
             application/json:
               schema:
@@ -6846,9 +7019,6 @@ paths:
                     type: array
                     items:
                       type: string
-                  rotation_index:
-                    type: integer
-                    minimum: 0
   "/api/v0/on_call/escalation_policies/{uuid}":
     get:
       tags:
@@ -6866,6 +7036,7 @@ paths:
         required: true
         schema:
           type: string
+          format: uuid
         description: Escalation policy UUID
       responses:
         '200':
@@ -6890,6 +7061,7 @@ paths:
                     properties:
                       uuid:
                         type: string
+                        format: uuid
                       name:
                         type: string
                       timezone:
@@ -6929,6 +7101,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             position:
                               type: integer
                               description: エスカレーションの順番。0 から始まる
@@ -6949,6 +7122,7 @@ paths:
                               properties:
                                 uuid:
                                   type: string
+                                  format: uuid
                                 name:
                                   type: string
                                 color:
@@ -6967,6 +7141,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             day_of_week:
                               type: integer
                               minimum: 0
@@ -7029,7 +7204,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -7064,6 +7240,7 @@ paths:
         required: true
         schema:
           type: string
+          format: uuid
         description: On-call escalation policy UUID
       requestBody:
         required: true
@@ -7109,6 +7286,7 @@ paths:
                         properties:
                           team_uuid:
                             type: string
+                            format: uuid
                             description: 呼び出すオンコールのチームの UUID
                           step_type:
                             type: string
@@ -7168,6 +7346,7 @@ paths:
                     properties:
                       uuid:
                         type: string
+                        format: uuid
                       name:
                         type: string
                       timezone:
@@ -7207,6 +7386,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             position:
                               type: integer
                               description: エスカレーションの順番。0 から始まる
@@ -7227,6 +7407,7 @@ paths:
                               properties:
                                 uuid:
                                   type: string
+                                  format: uuid
                                 name:
                                   type: string
                                 color:
@@ -7245,6 +7426,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             day_of_week:
                               type: integer
                               minimum: 0
@@ -7283,7 +7465,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -7303,9 +7486,9 @@ paths:
                   error:
                     type: string
         '422':
-          description: |
-            Validation error. ローテーションの要素で起きたエラーのときは、配列の何番目かを rotation_index で返す。
-            プランの上限（チーム数・対応者数）を超えるときも 422 になる。
+          description: 'Validation error.
+
+            '
           content:
             application/json:
               schema:
@@ -7317,9 +7500,6 @@ paths:
                     type: array
                     items:
                       type: string
-                  rotation_index:
-                    type: integer
-                    minimum: 0
     delete:
       tags:
       - On-Call
@@ -7336,6 +7516,7 @@ paths:
         required: true
         schema:
           type: string
+          format: uuid
         description: On-call escalation policy UUID
       responses:
         '204':
@@ -7355,7 +7536,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -7375,9 +7557,9 @@ paths:
                   error:
                     type: string
         '422':
-          description: |
-            Validation error. ローテーションの要素で起きたエラーのときは、配列の何番目かを rotation_index で返す。
-            プランの上限（チーム数・対応者数）を超えるときも 422 になる。
+          description: 'Validation error.
+
+            '
           content:
             application/json:
               schema:
@@ -7389,9 +7571,6 @@ paths:
                     type: array
                     items:
                       type: string
-                  rotation_index:
-                    type: integer
-                    minimum: 0
   "/api/v0/on_call/escalation_policies/{uuid}/schedule":
     get:
       tags:
@@ -7412,6 +7591,7 @@ paths:
         required: true
         schema:
           type: string
+          format: uuid
         description: Escalation policy UUID
       - name: start_date
         in: query
@@ -7452,6 +7632,7 @@ paths:
                         properties:
                           uuid:
                             type: string
+                            format: uuid
                           name:
                             type: string
                           timezone:
@@ -7512,6 +7693,7 @@ paths:
                                     properties:
                                       uuid:
                                         type: string
+                                        format: uuid
                                       position:
                                         type: integer
                                         description: エスカレーションの順番。0 から始まる
@@ -7532,6 +7714,7 @@ paths:
                                         properties:
                                           uuid:
                                             type: string
+                                            format: uuid
                                           name:
                                             type: string
                                           color:
@@ -7613,6 +7796,7 @@ paths:
                                       properties:
                                         uuid:
                                           type: string
+                                          format: uuid
                                         user:
                                           type: object
                                           required:
@@ -7835,7 +8019,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -7902,6 +8087,7 @@ paths:
                       properties:
                         uuid:
                           type: string
+                          format: uuid
                         name:
                           type: string
                         color:
@@ -7927,6 +8113,7 @@ paths:
                             properties:
                               uuid:
                                 type: string
+                                format: uuid
                               position:
                                 type: integer
                                 minimum: 0
@@ -7972,6 +8159,7 @@ paths:
                                   properties:
                                     uuid:
                                       type: string
+                                      format: uuid
                                     day_of_week:
                                       type: integer
                                       minimum: 0
@@ -8000,6 +8188,7 @@ paths:
                                   properties:
                                     uuid:
                                       type: string
+                                      format: uuid
                                     position:
                                       type:
                                       - integer
@@ -8075,6 +8264,7 @@ paths:
                                   properties:
                                     uuid:
                                       type: string
+                                      format: uuid
                                     position:
                                       type:
                                       - integer
@@ -8154,6 +8344,7 @@ paths:
                             properties:
                               uuid:
                                 type: string
+                                format: uuid
                               position:
                                 type: integer
                                 minimum: 0
@@ -8199,6 +8390,7 @@ paths:
                                   properties:
                                     uuid:
                                       type: string
+                                      format: uuid
                                     day_of_week:
                                       type: integer
                                       minimum: 0
@@ -8227,6 +8419,7 @@ paths:
                                   properties:
                                     uuid:
                                       type: string
+                                      format: uuid
                                     position:
                                       type:
                                       - integer
@@ -8302,6 +8495,7 @@ paths:
                                   properties:
                                     uuid:
                                       type: string
+                                      format: uuid
                                     position:
                                       type:
                                       - integer
@@ -8377,6 +8571,7 @@ paths:
                             properties:
                               uuid:
                                 type: string
+                                format: uuid
                               position:
                                 type:
                                 - integer
@@ -8474,7 +8669,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -8533,6 +8729,7 @@ paths:
                         properties:
                           uuid:
                             type: string
+                            format: uuid
                             description: 今あるローテーションを残して更新するときに指定する。省略すると新しいローテーションを作る
                           timezone:
                             type: string
@@ -8618,6 +8815,7 @@ paths:
                     properties:
                       uuid:
                         type: string
+                        format: uuid
                       name:
                         type: string
                       color:
@@ -8643,6 +8841,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             position:
                               type: integer
                               minimum: 0
@@ -8688,6 +8887,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   day_of_week:
                                     type: integer
                                     minimum: 0
@@ -8716,6 +8916,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   position:
                                     type:
                                     - integer
@@ -8791,6 +8992,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   position:
                                     type:
                                     - integer
@@ -8870,6 +9072,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             position:
                               type: integer
                               minimum: 0
@@ -8915,6 +9118,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   day_of_week:
                                     type: integer
                                     minimum: 0
@@ -8943,6 +9147,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   position:
                                     type:
                                     - integer
@@ -9018,6 +9223,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   position:
                                     type:
                                     - integer
@@ -9093,6 +9299,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             position:
                               type:
                               - integer
@@ -9176,7 +9383,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -9187,9 +9395,10 @@ paths:
                   error:
                     type: string
         '422':
-          description: |
-            Validation error. ローテーションの要素で起きたエラーのときは、配列の何番目かを rotation_index で返す。
-            プランの上限（チーム数・対応者数）を超えるときも 422 になる。
+          description: 'Validation error. ローテーションの要素で起きたエラーのときは、配列の何番目かを rotation_index
+            で返す。
+
+            '
           content:
             application/json:
               schema:
@@ -9221,6 +9430,7 @@ paths:
         required: true
         schema:
           type: string
+          format: uuid
         description: On-call team UUID
       responses:
         '200':
@@ -9244,6 +9454,7 @@ paths:
                     properties:
                       uuid:
                         type: string
+                        format: uuid
                       name:
                         type: string
                       color:
@@ -9269,6 +9480,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             position:
                               type: integer
                               minimum: 0
@@ -9314,6 +9526,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   day_of_week:
                                     type: integer
                                     minimum: 0
@@ -9342,6 +9555,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   position:
                                     type:
                                     - integer
@@ -9417,6 +9631,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   position:
                                     type:
                                     - integer
@@ -9496,6 +9711,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             position:
                               type: integer
                               minimum: 0
@@ -9541,6 +9757,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   day_of_week:
                                     type: integer
                                     minimum: 0
@@ -9569,6 +9786,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   position:
                                     type:
                                     - integer
@@ -9644,6 +9862,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   position:
                                     type:
                                     - integer
@@ -9719,6 +9938,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             position:
                               type:
                               - integer
@@ -9839,7 +10059,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -9874,6 +10095,7 @@ paths:
         required: true
         schema:
           type: string
+          format: uuid
         description: On-call team UUID
       requestBody:
         required: true
@@ -9910,6 +10132,7 @@ paths:
                         properties:
                           uuid:
                             type: string
+                            format: uuid
                             description: 今あるローテーションを残して更新するときに指定する。省略すると新しいローテーションを作る
                           timezone:
                             type: string
@@ -9995,6 +10218,7 @@ paths:
                     properties:
                       uuid:
                         type: string
+                        format: uuid
                       name:
                         type: string
                       color:
@@ -10020,6 +10244,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             position:
                               type: integer
                               minimum: 0
@@ -10065,6 +10290,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   day_of_week:
                                     type: integer
                                     minimum: 0
@@ -10093,6 +10319,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   position:
                                     type:
                                     - integer
@@ -10168,6 +10395,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   position:
                                     type:
                                     - integer
@@ -10247,6 +10475,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             position:
                               type: integer
                               minimum: 0
@@ -10292,6 +10521,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   day_of_week:
                                     type: integer
                                     minimum: 0
@@ -10320,6 +10550,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   position:
                                     type:
                                     - integer
@@ -10395,6 +10626,7 @@ paths:
                                 properties:
                                   uuid:
                                     type: string
+                                    format: uuid
                                   position:
                                     type:
                                     - integer
@@ -10470,6 +10702,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             position:
                               type:
                               - integer
@@ -10553,7 +10786,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -10573,9 +10807,10 @@ paths:
                   error:
                     type: string
         '422':
-          description: |
-            Validation error. ローテーションの要素で起きたエラーのときは、配列の何番目かを rotation_index で返す。
-            プランの上限（チーム数・対応者数）を超えるときも 422 になる。
+          description: 'Validation error. ローテーションの要素で起きたエラーのときは、配列の何番目かを rotation_index
+            で返す。
+
+            '
           content:
             application/json:
               schema:
@@ -10606,6 +10841,7 @@ paths:
         required: true
         schema:
           type: string
+          format: uuid
         description: On-call team UUID
       responses:
         '204':
@@ -10625,7 +10861,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -10645,9 +10882,9 @@ paths:
                   error:
                     type: string
         '422':
-          description: |
-            Validation error. ローテーションの要素で起きたエラーのときは、配列の何番目かを rotation_index で返す。
-            プランの上限（チーム数・対応者数）を超えるときも 422 になる。
+          description: 'Validation error.
+
+            '
           content:
             application/json:
               schema:
@@ -10659,9 +10896,6 @@ paths:
                     type: array
                     items:
                       type: string
-                  rotation_index:
-                    type: integer
-                    minimum: 0
   "/api/v0/on_call/sessions":
     get:
       tags:
@@ -10692,6 +10926,7 @@ paths:
         required: false
         schema:
           type: string
+          format: uuid
         description: このインシデントのセッションだけを返す
       - name: page
         in: query
@@ -10736,6 +10971,7 @@ paths:
                       properties:
                         uuid:
                           type: string
+                          format: uuid
                         status:
                           type: string
                           enum:
@@ -10769,6 +11005,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                         escalation_policy:
                           description: 呼び出したエスカレーションポリシー。1 人だけに架電したセッションでは null（代わりに
                             target_user を持つ）
@@ -10780,6 +11017,7 @@ paths:
                             properties:
                               uuid:
                                 type: string
+                                format: uuid
                               name:
                                 type: string
                           - type: 'null'
@@ -10838,6 +11076,7 @@ paths:
                             properties:
                               uuid:
                                 type: string
+                                format: uuid
                               name:
                                 type: string
                           - type: 'null'
@@ -10986,7 +11225,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -11013,6 +11253,7 @@ paths:
         required: true
         schema:
           type: string
+          format: uuid
         description: On-call session UUID
       responses:
         '200':
@@ -11044,6 +11285,7 @@ paths:
                       properties:
                         uuid:
                           type: string
+                          format: uuid
                         status:
                           type: string
                           enum:
@@ -11077,6 +11319,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                         escalation_policy:
                           description: 呼び出したエスカレーションポリシー。1 人だけに架電したセッションでは null（代わりに
                             target_user を持つ）
@@ -11088,6 +11331,7 @@ paths:
                             properties:
                               uuid:
                                 type: string
+                                format: uuid
                               name:
                                 type: string
                           - type: 'null'
@@ -11146,6 +11390,7 @@ paths:
                             properties:
                               uuid:
                                 type: string
+                                format: uuid
                               name:
                                 type: string
                           - type: 'null'
@@ -11266,6 +11511,7 @@ paths:
                             properties:
                               uuid:
                                 type: string
+                                format: uuid
                               activity_type:
                                 type: string
                                 enum:
@@ -11354,6 +11600,7 @@ paths:
                                   properties:
                                     uuid:
                                       type: string
+                                      format: uuid
                                     name:
                                       type: string
                                 - type: 'null'
@@ -11393,7 +11640,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -11469,6 +11717,7 @@ paths:
                       properties:
                         uuid:
                           type: string
+                          format: uuid
                         name:
                           type: string
                         enabled:
@@ -11480,7 +11729,7 @@ paths:
                           description: 呼び出しのきっかけ。今は incident_created（インシデントの作成）だけ
                         severity_filters:
                           type: array
-                          description: 呼び出しの対象にするインシデントの重要度
+                          description: 呼び出しの対象にするインシデントの重要度。空なら全ての重要度に一致する
                           items:
                             type: string
                             enum:
@@ -11521,6 +11770,7 @@ paths:
                             properties:
                               uuid:
                                 type: string
+                                format: uuid
                               name:
                                 type: string
                   response_metadata:
@@ -11561,7 +11811,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -11609,9 +11860,10 @@ paths:
                       description: 呼び出すエスカレーションポリシーの UUID。1 つ以上必要
                       items:
                         type: string
+                        format: uuid
                     severity_filters:
                       type: array
-                      description: 呼び出しの対象にするインシデントの重要度
+                      description: 呼び出しの対象にするインシデントの重要度。空なら全ての重要度に一致する
                       items:
                         type: string
                         enum:
@@ -11622,7 +11874,8 @@ paths:
                         - unknown
                     source_filters:
                       type: array
-                      description: 呼び出しの対象にするインシデントの作成元。POST で省略すると integration だけ
+                      minItems: 1
+                      description: 呼び出しの対象にするインシデントの作成元。POST で省略すると integration だけ。空は受け付けない
                       items:
                         type: string
                         enum:
@@ -11666,6 +11919,7 @@ paths:
                     properties:
                       uuid:
                         type: string
+                        format: uuid
                       name:
                         type: string
                       enabled:
@@ -11677,7 +11931,7 @@ paths:
                         description: 呼び出しのきっかけ。今は incident_created（インシデントの作成）だけ
                       severity_filters:
                         type: array
-                        description: 呼び出しの対象にするインシデントの重要度
+                        description: 呼び出しの対象にするインシデントの重要度。空なら全ての重要度に一致する
                         items:
                           type: string
                           enum:
@@ -11718,6 +11972,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             name:
                               type: string
         '400':
@@ -11744,7 +11999,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -11755,9 +12011,9 @@ paths:
                   error:
                     type: string
         '422':
-          description: |
-            Validation error. ローテーションの要素で起きたエラーのときは、配列の何番目かを rotation_index で返す。
-            プランの上限（チーム数・対応者数）を超えるときも 422 になる。
+          description: 'Validation error.
+
+            '
           content:
             application/json:
               schema:
@@ -11769,9 +12025,6 @@ paths:
                     type: array
                     items:
                       type: string
-                  rotation_index:
-                    type: integer
-                    minimum: 0
   "/api/v0/on_call/triggers/{uuid}":
     get:
       tags:
@@ -11789,6 +12042,7 @@ paths:
         required: true
         schema:
           type: string
+          format: uuid
         description: On-call trigger UUID
       responses:
         '200':
@@ -11815,6 +12069,7 @@ paths:
                     properties:
                       uuid:
                         type: string
+                        format: uuid
                       name:
                         type: string
                       enabled:
@@ -11826,7 +12081,7 @@ paths:
                         description: 呼び出しのきっかけ。今は incident_created（インシデントの作成）だけ
                       severity_filters:
                         type: array
-                        description: 呼び出しの対象にするインシデントの重要度
+                        description: 呼び出しの対象にするインシデントの重要度。空なら全ての重要度に一致する
                         items:
                           type: string
                           enum:
@@ -11867,6 +12122,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             name:
                               type: string
         '401':
@@ -11884,7 +12140,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -11919,6 +12176,7 @@ paths:
         required: true
         schema:
           type: string
+          format: uuid
         description: On-call trigger UUID
       requestBody:
         required: true
@@ -11943,9 +12201,10 @@ paths:
                       description: 呼び出すエスカレーションポリシーの UUID。1 つ以上必要
                       items:
                         type: string
+                        format: uuid
                     severity_filters:
                       type: array
-                      description: 呼び出しの対象にするインシデントの重要度
+                      description: 呼び出しの対象にするインシデントの重要度。空なら全ての重要度に一致する
                       items:
                         type: string
                         enum:
@@ -11956,7 +12215,8 @@ paths:
                         - unknown
                     source_filters:
                       type: array
-                      description: 呼び出しの対象にするインシデントの作成元。POST で省略すると integration だけ
+                      minItems: 1
+                      description: 呼び出しの対象にするインシデントの作成元。POST で省略すると integration だけ。空は受け付けない
                       items:
                         type: string
                         enum:
@@ -12000,6 +12260,7 @@ paths:
                     properties:
                       uuid:
                         type: string
+                        format: uuid
                       name:
                         type: string
                       enabled:
@@ -12011,7 +12272,7 @@ paths:
                         description: 呼び出しのきっかけ。今は incident_created（インシデントの作成）だけ
                       severity_filters:
                         type: array
-                        description: 呼び出しの対象にするインシデントの重要度
+                        description: 呼び出しの対象にするインシデントの重要度。空なら全ての重要度に一致する
                         items:
                           type: string
                           enum:
@@ -12052,6 +12313,7 @@ paths:
                           properties:
                             uuid:
                               type: string
+                              format: uuid
                             name:
                               type: string
         '400':
@@ -12078,7 +12340,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -12098,9 +12361,9 @@ paths:
                   error:
                     type: string
         '422':
-          description: |
-            Validation error. ローテーションの要素で起きたエラーのときは、配列の何番目かを rotation_index で返す。
-            プランの上限（チーム数・対応者数）を超えるときも 422 になる。
+          description: 'Validation error.
+
+            '
           content:
             application/json:
               schema:
@@ -12112,9 +12375,6 @@ paths:
                     type: array
                     items:
                       type: string
-                  rotation_index:
-                    type: integer
-                    minimum: 0
     delete:
       tags:
       - On-Call
@@ -12131,6 +12391,7 @@ paths:
         required: true
         schema:
           type: string
+          format: uuid
         description: On-call trigger UUID
       responses:
         '204':
@@ -12150,7 +12411,986 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+  "/api/v0/on_call/rotations/{rotation_uuid}/overrides":
+    get:
+      tags:
+      - On-Call
+      operationId: listOnCallRotationOverrides
+      summary: List overrides of a rotation
+      description: |
+        ローテーションの代役の登録を、開始日時の順に返す。既定では終わっていない登録（end_at が今より後）だけを返す。
+        ローテーションの uuid は、チームの API（GET /api/v0/on_call/teams）の rotations[].uuid で分かる。
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: rotation_uuid
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Rotation UUID
+      - name: include_expired
+        in: query
+        required: false
+        schema:
+          type: boolean
+        description: true のとき、終わった登録も返す
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: per_page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: List of overrides
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - overrides
+                - response_metadata
+                properties:
+                  overrides:
+                    type: array
+                    items:
+                      type: object
+                      description: |
+                        ローテーションの代役の登録。start_at から end_at の直前まで、本来の当番より user が当番になる。
+                        同じローテーションで期間が重なったときは、後から登録した方が優先される。
+                        当番表（GET /api/v0/on_call/escalation_policies/{uuid}/schedule）の override とは、日時のオフセット（こちらは Asia/Tokyo）と created_at / updated_at の有無が違う
+                      required:
+                      - uuid
+                      - user
+                      - replaced_user
+                      - start_at
+                      - end_at
+                      - reason
+                      - created_at
+                      - updated_at
+                      properties:
+                        uuid:
+                          type: string
+                          format: uuid
+                          readOnly: true
+                        user:
+                          type: object
+                          required:
+                          - sub
+                          - nickname
+                          - picture
+                          - status
+                          - slack_user
+                          - phone_verified
+                          - created_at
+                          properties:
+                            sub:
+                              type: string
+                            nickname:
+                              type: string
+                            picture:
+                              type: string
+                            status:
+                              type: string
+                              enum:
+                              - active
+                              - inactive
+                              - invited
+                              - invitation_pending
+                              - invitation_failed
+                              - deactivated
+                            slack_user:
+                              oneOf:
+                              - type: object
+                                required:
+                                - key
+                                properties:
+                                  key:
+                                    type: string
+                              - type: 'null'
+                            phone_verified:
+                              type: boolean
+                              description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                            created_at:
+                              type: string
+                              format: date-time
+                        replaced_user:
+                          description: 登録した時点（期間の開始時刻）で本来の当番だった人。記録用。ユーザーが削除されていると
+                            null
+                          oneOf:
+                          - type: object
+                            required:
+                            - sub
+                            - nickname
+                            - picture
+                            - status
+                            - slack_user
+                            - phone_verified
+                            - created_at
+                            properties:
+                              sub:
+                                type: string
+                              nickname:
+                                type: string
+                              picture:
+                                type: string
+                              status:
+                                type: string
+                                enum:
+                                - active
+                                - inactive
+                                - invited
+                                - invitation_pending
+                                - invitation_failed
+                                - deactivated
+                              slack_user:
+                                oneOf:
+                                - type: object
+                                  required:
+                                  - key
+                                  properties:
+                                    key:
+                                      type: string
+                                - type: 'null'
+                              phone_verified:
+                                type: boolean
+                                description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                              created_at:
+                                type: string
+                                format: date-time
+                          - type: 'null'
+                        start_at:
+                          type: string
+                          format: date-time
+                        end_at:
+                          type: string
+                          format: date-time
+                          description: 終了時刻（この時刻は含まない）
+                        reason:
+                          type:
+                          - string
+                          - 'null'
+                        created_at:
+                          type: string
+                          format: date-time
+                          readOnly: true
+                        updated_at:
+                          type: string
+                          format: date-time
+                          readOnly: true
+                  response_metadata:
+                    type: object
+                    required:
+                    - current_page
+                    - next_page
+                    - prev_page
+                    - total_pages
+                    - total_count
+                    properties:
+                      current_page:
+                        type: integer
+                      next_page:
+                        type:
+                        - integer
+                        - 'null'
+                      prev_page:
+                        type:
+                        - integer
+                        - 'null'
+                      total_pages:
+                        type: integer
+                      total_count:
+                        type: integer
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+        '402':
+          description: Payment required. The on-call API requires the on-call plan
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+    post:
+      tags:
+      - On-Call
+      operationId: createOnCallRotationOverride
+      summary: Create an override of a rotation
+      description: |
+        ローテーションの代役を登録する。start_at から end_at の直前まで、本来の当番より代役が当番になる。
+        代役は組織の誰でもよい（ローテーションのメンバーでなくてよい）が、電話番号の認証が済んでいる必要がある。
+        メンバー以外を代役にするときは、プランの対応者数の上限に数える。上限を超えるときは 402 になる。
+        replaced_user には、期間の開始時刻での本来の当番を記録する。
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: rotation_uuid
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Rotation UUID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - override
+              properties:
+                override:
+                  type: object
+                  required:
+                  - user_sub
+                  - start_at
+                  - end_at
+                  properties:
+                    user_sub:
+                      type: string
+                      description: 代役にするユーザーの sub。組織にいないときは 422
+                    start_at:
+                      type: string
+                      description: 開始日時（ISO 8601）
+                    end_at:
+                      type: string
+                      description: 終了日時（ISO 8601）。この時刻は含まない。start_at より後
+                    reason:
+                      type:
+                      - string
+                      - 'null'
+                      maxLength: 255
+      responses:
+        '201':
+          description: Override created
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - override
+                properties:
+                  override:
+                    type: object
+                    description: |
+                      ローテーションの代役の登録。start_at から end_at の直前まで、本来の当番より user が当番になる。
+                      同じローテーションで期間が重なったときは、後から登録した方が優先される。
+                      当番表（GET /api/v0/on_call/escalation_policies/{uuid}/schedule）の override とは、日時のオフセット（こちらは Asia/Tokyo）と created_at / updated_at の有無が違う
+                    required:
+                    - uuid
+                    - user
+                    - replaced_user
+                    - start_at
+                    - end_at
+                    - reason
+                    - created_at
+                    - updated_at
+                    properties:
+                      uuid:
+                        type: string
+                        format: uuid
+                        readOnly: true
+                      user:
+                        type: object
+                        required:
+                        - sub
+                        - nickname
+                        - picture
+                        - status
+                        - slack_user
+                        - phone_verified
+                        - created_at
+                        properties:
+                          sub:
+                            type: string
+                          nickname:
+                            type: string
+                          picture:
+                            type: string
+                          status:
+                            type: string
+                            enum:
+                            - active
+                            - inactive
+                            - invited
+                            - invitation_pending
+                            - invitation_failed
+                            - deactivated
+                          slack_user:
+                            oneOf:
+                            - type: object
+                              required:
+                              - key
+                              properties:
+                                key:
+                                  type: string
+                            - type: 'null'
+                          phone_verified:
+                            type: boolean
+                            description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                          created_at:
+                            type: string
+                            format: date-time
+                      replaced_user:
+                        description: 登録した時点（期間の開始時刻）で本来の当番だった人。記録用。ユーザーが削除されていると null
+                        oneOf:
+                        - type: object
+                          required:
+                          - sub
+                          - nickname
+                          - picture
+                          - status
+                          - slack_user
+                          - phone_verified
+                          - created_at
+                          properties:
+                            sub:
+                              type: string
+                            nickname:
+                              type: string
+                            picture:
+                              type: string
+                            status:
+                              type: string
+                              enum:
+                              - active
+                              - inactive
+                              - invited
+                              - invitation_pending
+                              - invitation_failed
+                              - deactivated
+                            slack_user:
+                              oneOf:
+                              - type: object
+                                required:
+                                - key
+                                properties:
+                                  key:
+                                    type: string
+                              - type: 'null'
+                            phone_verified:
+                              type: boolean
+                              description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                            created_at:
+                              type: string
+                              format: date-time
+                        - type: 'null'
+                      start_at:
+                        type: string
+                        format: date-time
+                      end_at:
+                        type: string
+                        format: date-time
+                        description: 終了時刻（この時刻は含まない）
+                      reason:
+                        type:
+                        - string
+                        - 'null'
+                      created_at:
+                        type: string
+                        format: date-time
+                        readOnly: true
+                      updated_at:
+                        type: string
+                        format: date-time
+                        readOnly: true
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+        '402':
+          description: Payment required. The on-call API requires the on-call plan
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '422':
+          description: 'Validation error.
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+  "/api/v0/on_call/rotations/{rotation_uuid}/overrides/{uuid}":
+    get:
+      tags:
+      - On-Call
+      operationId: getOnCallRotationOverride
+      summary: Get an override of a rotation
+      description: 'ローテーションの代役の登録を返す。
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: rotation_uuid
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Rotation UUID
+      - name: uuid
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Override UUID
+      responses:
+        '200':
+          description: Override
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - override
+                properties:
+                  override:
+                    type: object
+                    description: |
+                      ローテーションの代役の登録。start_at から end_at の直前まで、本来の当番より user が当番になる。
+                      同じローテーションで期間が重なったときは、後から登録した方が優先される。
+                      当番表（GET /api/v0/on_call/escalation_policies/{uuid}/schedule）の override とは、日時のオフセット（こちらは Asia/Tokyo）と created_at / updated_at の有無が違う
+                    required:
+                    - uuid
+                    - user
+                    - replaced_user
+                    - start_at
+                    - end_at
+                    - reason
+                    - created_at
+                    - updated_at
+                    properties:
+                      uuid:
+                        type: string
+                        format: uuid
+                        readOnly: true
+                      user:
+                        type: object
+                        required:
+                        - sub
+                        - nickname
+                        - picture
+                        - status
+                        - slack_user
+                        - phone_verified
+                        - created_at
+                        properties:
+                          sub:
+                            type: string
+                          nickname:
+                            type: string
+                          picture:
+                            type: string
+                          status:
+                            type: string
+                            enum:
+                            - active
+                            - inactive
+                            - invited
+                            - invitation_pending
+                            - invitation_failed
+                            - deactivated
+                          slack_user:
+                            oneOf:
+                            - type: object
+                              required:
+                              - key
+                              properties:
+                                key:
+                                  type: string
+                            - type: 'null'
+                          phone_verified:
+                            type: boolean
+                            description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                          created_at:
+                            type: string
+                            format: date-time
+                      replaced_user:
+                        description: 登録した時点（期間の開始時刻）で本来の当番だった人。記録用。ユーザーが削除されていると null
+                        oneOf:
+                        - type: object
+                          required:
+                          - sub
+                          - nickname
+                          - picture
+                          - status
+                          - slack_user
+                          - phone_verified
+                          - created_at
+                          properties:
+                            sub:
+                              type: string
+                            nickname:
+                              type: string
+                            picture:
+                              type: string
+                            status:
+                              type: string
+                              enum:
+                              - active
+                              - inactive
+                              - invited
+                              - invitation_pending
+                              - invitation_failed
+                              - deactivated
+                            slack_user:
+                              oneOf:
+                              - type: object
+                                required:
+                                - key
+                                properties:
+                                  key:
+                                    type: string
+                              - type: 'null'
+                            phone_verified:
+                              type: boolean
+                              description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                            created_at:
+                              type: string
+                              format: date-time
+                        - type: 'null'
+                      start_at:
+                        type: string
+                        format: date-time
+                      end_at:
+                        type: string
+                        format: date-time
+                        description: 終了時刻（この時刻は含まない）
+                      reason:
+                        type:
+                        - string
+                        - 'null'
+                      created_at:
+                        type: string
+                        format: date-time
+                        readOnly: true
+                      updated_at:
+                        type: string
+                        format: date-time
+                        readOnly: true
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+        '402':
+          description: Payment required. The on-call API requires the on-call plan
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+    patch:
+      tags:
+      - On-Call
+      operationId: updateOnCallRotationOverride
+      summary: Update an override of a rotation
+      description: |
+        送った項目だけを更新する。reason に null を送ると消える。
+        代役を変えるときの電話番号の認証と対応者数の上限は、登録と同じに確かめる。
+        start_at を変えたときは、replaced_user を新しい開始時刻での本来の当番に記録し直す。
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: rotation_uuid
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Rotation UUID
+      - name: uuid
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Override UUID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - override
+              properties:
+                override:
+                  type: object
+                  properties:
+                    user_sub:
+                      type: string
+                      description: 代役にするユーザーの sub。組織にいないときは 422
+                    start_at:
+                      type: string
+                      description: 開始日時（ISO 8601）
+                    end_at:
+                      type: string
+                      description: 終了日時（ISO 8601）。この時刻は含まない。start_at より後
+                    reason:
+                      type:
+                      - string
+                      - 'null'
+                      maxLength: 255
+      responses:
+        '200':
+          description: Override updated
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - override
+                properties:
+                  override:
+                    type: object
+                    description: |
+                      ローテーションの代役の登録。start_at から end_at の直前まで、本来の当番より user が当番になる。
+                      同じローテーションで期間が重なったときは、後から登録した方が優先される。
+                      当番表（GET /api/v0/on_call/escalation_policies/{uuid}/schedule）の override とは、日時のオフセット（こちらは Asia/Tokyo）と created_at / updated_at の有無が違う
+                    required:
+                    - uuid
+                    - user
+                    - replaced_user
+                    - start_at
+                    - end_at
+                    - reason
+                    - created_at
+                    - updated_at
+                    properties:
+                      uuid:
+                        type: string
+                        format: uuid
+                        readOnly: true
+                      user:
+                        type: object
+                        required:
+                        - sub
+                        - nickname
+                        - picture
+                        - status
+                        - slack_user
+                        - phone_verified
+                        - created_at
+                        properties:
+                          sub:
+                            type: string
+                          nickname:
+                            type: string
+                          picture:
+                            type: string
+                          status:
+                            type: string
+                            enum:
+                            - active
+                            - inactive
+                            - invited
+                            - invitation_pending
+                            - invitation_failed
+                            - deactivated
+                          slack_user:
+                            oneOf:
+                            - type: object
+                              required:
+                              - key
+                              properties:
+                                key:
+                                  type: string
+                            - type: 'null'
+                          phone_verified:
+                            type: boolean
+                            description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                          created_at:
+                            type: string
+                            format: date-time
+                      replaced_user:
+                        description: 登録した時点（期間の開始時刻）で本来の当番だった人。記録用。ユーザーが削除されていると null
+                        oneOf:
+                        - type: object
+                          required:
+                          - sub
+                          - nickname
+                          - picture
+                          - status
+                          - slack_user
+                          - phone_verified
+                          - created_at
+                          properties:
+                            sub:
+                              type: string
+                            nickname:
+                              type: string
+                            picture:
+                              type: string
+                            status:
+                              type: string
+                              enum:
+                              - active
+                              - inactive
+                              - invited
+                              - invitation_pending
+                              - invitation_failed
+                              - deactivated
+                            slack_user:
+                              oneOf:
+                              - type: object
+                                required:
+                                - key
+                                properties:
+                                  key:
+                                    type: string
+                              - type: 'null'
+                            phone_verified:
+                              type: boolean
+                              description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                            created_at:
+                              type: string
+                              format: date-time
+                        - type: 'null'
+                      start_at:
+                        type: string
+                        format: date-time
+                      end_at:
+                        type: string
+                        format: date-time
+                        description: 終了時刻（この時刻は含まない）
+                      reason:
+                        type:
+                        - string
+                        - 'null'
+                      created_at:
+                        type: string
+                        format: date-time
+                        readOnly: true
+                      updated_at:
+                        type: string
+                        format: date-time
+                        readOnly: true
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+        '402':
+          description: Payment required. The on-call API requires the on-call plan
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '422':
+          description: 'Validation error.
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+    delete:
+      tags:
+      - On-Call
+      operationId: deleteOnCallRotationOverride
+      summary: Delete an override of a rotation
+      description: 'ローテーションの代役の登録を削除する。
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: rotation_uuid
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Rotation UUID
+      - name: uuid
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Override UUID
+      responses:
+        '204':
+          description: Override deleted
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+        '402':
+          description: Payment required. The on-call API requires the on-call plan
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -12228,6 +13468,7 @@ paths:
                       properties:
                         uuid:
                           type: string
+                          format: uuid
                         start_at:
                           type: string
                           format: date-time
@@ -12286,7 +13527,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -12376,6 +13618,7 @@ paths:
                     properties:
                       uuid:
                         type: string
+                        format: uuid
                       start_at:
                         type: string
                         format: date-time
@@ -12420,7 +13663,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -12440,9 +13684,9 @@ paths:
                   error:
                     type: string
         '422':
-          description: |
-            Validation error. ローテーションの要素で起きたエラーのときは、配列の何番目かを rotation_index で返す。
-            プランの上限（チーム数・対応者数）を超えるときも 422 になる。
+          description: 'Validation error.
+
+            '
           content:
             application/json:
               schema:
@@ -12454,9 +13698,6 @@ paths:
                     type: array
                     items:
                       type: string
-                  rotation_index:
-                    type: integer
-                    minimum: 0
   "/api/v0/on_call/users/{sub}/absences/{uuid}":
     get:
       tags:
@@ -12480,6 +13721,7 @@ paths:
         required: true
         schema:
           type: string
+          format: uuid
         description: Absence UUID
       responses:
         '200':
@@ -12502,6 +13744,7 @@ paths:
                     properties:
                       uuid:
                         type: string
+                        format: uuid
                       start_at:
                         type: string
                         format: date-time
@@ -12537,7 +13780,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -12578,6 +13822,7 @@ paths:
         required: true
         schema:
           type: string
+          format: uuid
         description: Absence UUID
       requestBody:
         required: true
@@ -12630,6 +13875,7 @@ paths:
                     properties:
                       uuid:
                         type: string
+                        format: uuid
                       start_at:
                         type: string
                         format: date-time
@@ -12674,7 +13920,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
@@ -12694,9 +13941,9 @@ paths:
                   error:
                     type: string
         '422':
-          description: |
-            Validation error. ローテーションの要素で起きたエラーのときは、配列の何番目かを rotation_index で返す。
-            プランの上限（チーム数・対応者数）を超えるときも 422 になる。
+          description: 'Validation error.
+
+            '
           content:
             application/json:
               schema:
@@ -12708,9 +13955,6 @@ paths:
                     type: array
                     items:
                       type: string
-                  rotation_index:
-                    type: integer
-                    minimum: 0
     delete:
       tags:
       - On-Call
@@ -12733,6 +13977,7 @@ paths:
         required: true
         schema:
           type: string
+          format: uuid
         description: Absence UUID
       responses:
         '204':
@@ -12752,7 +13997,8 @@ paths:
                       type: string
         '402':
           description: Payment required. The on-call API requires the on-call plan
-            or the on-call option.
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
           content:
             application/json:
               schema:
