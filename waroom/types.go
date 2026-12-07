@@ -268,4 +268,16 @@ type CreateOnCallUserAbsenceParams = gen.CreateOnCallUserAbsenceParams
 type UpdateOnCallUserAbsenceParams = gen.UpdateOnCallUserAbsenceParams
 type DeleteOnCallUserAbsenceParams = gen.DeleteOnCallUserAbsenceParams
 
+type OnCallRotationOverride = gen.GetOnCallRotationOverrideOKOverride
+type OnCallRotationOverrideListItem = gen.ListOnCallRotationOverridesOKOverridesItem
+type CreatedOnCallRotationOverride = gen.CreateOnCallRotationOverrideCreatedOverride
+type UpdatedOnCallRotationOverride = gen.UpdateOnCallRotationOverrideOKOverride
+type CreateOnCallRotationOverrideReq = gen.CreateOnCallRotationOverrideReqOverride
+type UpdateOnCallRotationOverrideReq = gen.UpdateOnCallRotationOverrideReqOverride
+type ListOnCallRotationOverridesParams = gen.ListOnCallRotationOverridesParams
+type GetOnCallRotationOverrideParams = gen.GetOnCallRotationOverrideParams
+type CreateOnCallRotationOverrideParams = gen.CreateOnCallRotationOverrideParams
+type UpdateOnCallRotationOverrideParams = gen.UpdateOnCallRotationOverrideParams
+type DeleteOnCallRotationOverrideParams = gen.DeleteOnCallRotationOverrideParams
+
 // TODO: 追加
