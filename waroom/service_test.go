@@ -194,3 +194,46 @@ func TestServiceService_GetArchitectureContext_Errors(t *testing.T) {
 	assert.Equal(t, &APIError{StatusCode: http.StatusUnauthorized, Messages: []string{"Not Authenticated"}}, apiErr)
 	assert.Contains(t, err.Error(), "waroom: get service architecture context:")
 }
+
+func TestServiceService_UpdateArchitectureContext_Errors(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/v0/services/svc/service_architecture_context", testutil.UnprocessableEntityHandler(t))
+
+	client, cleanup := testutil.SetupTestClient(t, mux, func(baseURL string) (*Client, error) {
+		ctx := context.Background()
+		return NewClient(ctx, WithAPIKey("test-api-key"), WithBaseURL(baseURL))
+	})
+	defer cleanup()
+
+	ctx := context.Background()
+	result, err := client.Services.UpdateArchitectureContext(ctx, UpdateArchitectureContextReq{Blob: "# context"}, UpdateServiceArchitectureContextParams{Name: "svc"})
+
+	require.Error(t, err)
+	assert.Nil(t, result)
+
+	var apiErr *APIError
+	require.True(t, errors.As(err, &apiErr))
+	assert.Equal(t, &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: []string{"Name has already been taken"}}, apiErr)
+	assert.Contains(t, err.Error(), "waroom: update service architecture context:")
+}
+
+func TestServiceService_DeleteIncidentDocumentTemplate_Errors(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/v0/services/svc/incident_document_template", testutil.UnprocessableEntityHandler(t))
+
+	client, cleanup := testutil.SetupTestClient(t, mux, func(baseURL string) (*Client, error) {
+		ctx := context.Background()
+		return NewClient(ctx, WithAPIKey("test-api-key"), WithBaseURL(baseURL))
+	})
+	defer cleanup()
+
+	ctx := context.Background()
+	err := client.Services.DeleteIncidentDocumentTemplate(ctx, DeleteIncidentDocumentTemplateParams{Name: "svc"})
+
+	require.Error(t, err)
+
+	var apiErr *APIError
+	require.True(t, errors.As(err, &apiErr))
+	assert.Equal(t, &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: []string{"Name has already been taken"}}, apiErr)
+	assert.Contains(t, err.Error(), "waroom: delete incident document template:")
+}

@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"github.com/google/uuid"
 	"log"
 
 	"github.com/topotal/waroom-client-go/waroom"
@@ -64,7 +65,7 @@ func createOnCallTeam(name, color, userSub string) {
 	fmt.Println(team.UUID, team.Name, team.Color)
 }
 
-func updateOnCallTeam(id string) {
+func updateOnCallTeam(id uuid.UUID) {
 	ctx := context.Background()
 	c := newClient()
 
@@ -79,7 +80,7 @@ func updateOnCallTeam(id string) {
 	fmt.Println(team.UUID, team.Name, team.Color)
 }
 
-func deleteOnCallTeam(id string) {
+func deleteOnCallTeam(id uuid.UUID) {
 	ctx := context.Background()
 	c := newClient()
 

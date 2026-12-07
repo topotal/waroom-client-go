@@ -71,7 +71,7 @@ func (s *RunbookService) Create(ctx context.Context, req CreateRunbookReq) (*Cre
 	case *gen.CreateRunbookPaymentRequired:
 		return nil, fmt.Errorf("waroom: create runbook: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.CreateRunbookUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: create runbook: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: create runbook: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return nil, fmt.Errorf("waroom: create runbook: unhandled response %T", res)
 	}
@@ -93,7 +93,7 @@ func (s *RunbookService) Update(ctx context.Context, req UpdateRunbookReq, param
 	case *gen.UpdateRunbookPaymentRequired:
 		return nil, fmt.Errorf("waroom: update runbook: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateRunbookUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: update runbook: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: update runbook: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return nil, fmt.Errorf("waroom: update runbook: unhandled response %T", res)
 	}
@@ -115,7 +115,7 @@ func (s *RunbookService) Delete(ctx context.Context, params DeleteRunbookParams)
 	case *gen.DeleteRunbookPaymentRequired:
 		return fmt.Errorf("waroom: delete runbook: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.DeleteRunbookUnprocessableEntity:
-		return fmt.Errorf("waroom: delete runbook: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return fmt.Errorf("waroom: delete runbook: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return fmt.Errorf("waroom: delete runbook: unhandled response %T", res)
 	}

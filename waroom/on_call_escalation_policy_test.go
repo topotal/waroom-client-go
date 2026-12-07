@@ -3,6 +3,7 @@ package waroom
 import (
 	"context"
 	"encoding/json"
+	"github.com/google/uuid"
 	"net/http"
 	"testing"
 	"time"
@@ -11,6 +12,8 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/topotal/waroom-client-go/internal/testutil"
 )
+
+var testEscalationPolicyID = uuid.MustParse(testEscalationPolicyUUID)
 
 const (
 	testEscalationPolicyUUID = "770e8400-e29b-41d4-a716-446655440001"
@@ -77,7 +80,7 @@ func TestOnCallEscalationPolicyService_List(t *testing.T) {
 	require.NoError(t, err)
 	require.Len(t, policies, 2)
 
-	assert.Equal(t, testEscalationPolicyUUID, policies[0].UUID)
+	assert.Equal(t, testEscalationPolicyID, policies[0].UUID)
 	assert.Equal(t, "Primary escalation", policies[0].Name)
 	assert.Equal(t, "Asia/Tokyo", policies[0].Timezone)
 	assert.True(t, policies[0].CallDepth.IsNull())
@@ -122,20 +125,20 @@ func TestOnCallEscalationPolicyService_Get(t *testing.T) {
 	})
 	defer cleanup()
 
-	policy, err := client.OnCallEscalationPolicies.Get(context.Background(), GetOnCallEscalationPolicyParams{UUID: testEscalationPolicyUUID})
+	policy, err := client.OnCallEscalationPolicies.Get(context.Background(), GetOnCallEscalationPolicyParams{UUID: testEscalationPolicyID})
 
 	require.NoError(t, err)
 	require.NotNil(t, policy)
-	assert.Equal(t, testEscalationPolicyUUID, policy.UUID)
+	assert.Equal(t, testEscalationPolicyID, policy.UUID)
 	assert.Equal(t, "Primary escalation", policy.Name)
 	assert.True(t, policy.CallDepth.IsNull())
 	assert.Equal(t, "depth_first", string(policy.CallTraversal))
 	require.Len(t, policy.Steps, 2)
 	assert.Equal(t, "primary", string(policy.Steps[0].StepType))
-	assert.Equal(t, "880e8400-e29b-41d4-a716-446655440001", policy.Steps[0].Team.UUID)
+	assert.Equal(t, uuid.MustParse("880e8400-e29b-41d4-a716-446655440001"), policy.Steps[0].Team.UUID)
 	assert.Equal(t, "FF0000", policy.Steps[0].Team.Color)
 	require.Len(t, policy.TimeSlots, 1)
-	assert.Equal(t, "770e8400-e29b-41d4-a716-446655440021", policy.TimeSlots[0].UUID)
+	assert.Equal(t, uuid.MustParse("770e8400-e29b-41d4-a716-446655440021"), policy.TimeSlots[0].UUID)
 }
 
 func TestOnCallEscalationPolicyService_Get_Errors(t *testing.T) {
@@ -144,7 +147,7 @@ func TestOnCallEscalationPolicyService_Get_Errors(t *testing.T) {
 			client, cleanup := setupOnCallEscalationPolicyTestClient(t, testEscalationPolicyPath, tt.handler)
 			defer cleanup()
 
-			policy, err := client.OnCallEscalationPolicies.Get(context.Background(), GetOnCallEscalationPolicyParams{UUID: testEscalationPolicyUUID})
+			policy, err := client.OnCallEscalationPolicies.Get(context.Background(), GetOnCallEscalationPolicyParams{UUID: testEscalationPolicyID})
 
 			require.Error(t, err)
 			assert.Nil(t, policy)
@@ -179,7 +182,7 @@ func TestOnCallEscalationPolicyService_Create(t *testing.T) {
 	})
 	defer cleanup()
 
-	fallback := CreateOnCallEscalationPolicyStep{TeamUUID: "880e8400-e29b-41d4-a716-446655440002"}
+	fallback := CreateOnCallEscalationPolicyStep{TeamUUID: uuid.MustParse("880e8400-e29b-41d4-a716-446655440002")}
 	stepType := "fallback"
 	fallback.StepType.SetTo(CreateOnCallEscalationPolicyStepType(stepType))
 	fallback.SimultaneousCall.SetTo(true)
@@ -187,7 +190,7 @@ func TestOnCallEscalationPolicyService_Create(t *testing.T) {
 		Name:     "Primary escalation",
 		Timezone: NewOptString("Asia/Tokyo"),
 		Steps: []CreateOnCallEscalationPolicyStep{
-			{TeamUUID: "880e8400-e29b-41d4-a716-446655440001"},
+			{TeamUUID: uuid.MustParse("880e8400-e29b-41d4-a716-446655440001")},
 			fallback,
 		},
 		TimeSlots: []CreateOnCallEscalationPolicyTimeSlot{
@@ -201,7 +204,7 @@ func TestOnCallEscalationPolicyService_Create(t *testing.T) {
 
 	require.NoError(t, err)
 	require.NotNil(t, policy)
-	assert.Equal(t, testEscalationPolicyUUID, policy.UUID)
+	assert.Equal(t, testEscalationPolicyID, policy.UUID)
 	assert.Equal(t, "Primary escalation", policy.Name)
 	require.Len(t, policy.Steps, 2)
 	assert.Equal(t, "fallback", string(policy.Steps[1].StepType))
@@ -246,7 +249,7 @@ func TestOnCallEscalationPolicyService_Update(t *testing.T) {
 	})
 	defer cleanup()
 
-	step := UpdateOnCallEscalationPolicyStep{TeamUUID: "880e8400-e29b-41d4-a716-446655440001"}
+	step := UpdateOnCallEscalationPolicyStep{TeamUUID: uuid.MustParse("880e8400-e29b-41d4-a716-446655440001")}
 	step.StepType.SetTo("primary")
 	req := UpdateOnCallEscalationPolicyReq{
 		Name:  NewOptString("Primary escalation"),
@@ -255,11 +258,11 @@ func TestOnCallEscalationPolicyService_Update(t *testing.T) {
 	req.CallDepth.SetToNull()
 	req.CallTraversal.SetTo("breadth_first")
 
-	policy, err := client.OnCallEscalationPolicies.Update(context.Background(), req, UpdateOnCallEscalationPolicyParams{UUID: testEscalationPolicyUUID})
+	policy, err := client.OnCallEscalationPolicies.Update(context.Background(), req, UpdateOnCallEscalationPolicyParams{UUID: testEscalationPolicyID})
 
 	require.NoError(t, err)
 	require.NotNil(t, policy)
-	assert.Equal(t, testEscalationPolicyUUID, policy.UUID)
+	assert.Equal(t, testEscalationPolicyID, policy.UUID)
 	assert.Equal(t, "Primary escalation", policy.Name)
 	require.Len(t, policy.TimeSlots, 1)
 	assert.Equal(t, "09:00", policy.TimeSlots[0].StartTime)
@@ -273,7 +276,7 @@ func TestOnCallEscalationPolicyService_Update_Errors(t *testing.T) {
 
 			policy, err := client.OnCallEscalationPolicies.Update(context.Background(), UpdateOnCallEscalationPolicyReq{
 				Name: NewOptString("Primary escalation"),
-			}, UpdateOnCallEscalationPolicyParams{UUID: testEscalationPolicyUUID})
+			}, UpdateOnCallEscalationPolicyParams{UUID: testEscalationPolicyID})
 
 			require.Error(t, err)
 			assert.Nil(t, policy)
@@ -289,7 +292,7 @@ func TestOnCallEscalationPolicyService_Delete(t *testing.T) {
 	})
 	defer cleanup()
 
-	err := client.OnCallEscalationPolicies.Delete(context.Background(), DeleteOnCallEscalationPolicyParams{UUID: testEscalationPolicyUUID})
+	err := client.OnCallEscalationPolicies.Delete(context.Background(), DeleteOnCallEscalationPolicyParams{UUID: testEscalationPolicyID})
 
 	require.NoError(t, err)
 }
@@ -300,7 +303,7 @@ func TestOnCallEscalationPolicyService_Delete_Errors(t *testing.T) {
 			client, cleanup := setupOnCallEscalationPolicyTestClient(t, testEscalationPolicyPath, tt.handler)
 			defer cleanup()
 
-			err := client.OnCallEscalationPolicies.Delete(context.Background(), DeleteOnCallEscalationPolicyParams{UUID: testEscalationPolicyUUID})
+			err := client.OnCallEscalationPolicies.Delete(context.Background(), DeleteOnCallEscalationPolicyParams{UUID: testEscalationPolicyID})
 
 			require.Error(t, err)
 			assertAPIError(t, err, tt.wantAPIErr, "waroom: delete on-call escalation policy:")
@@ -317,7 +320,7 @@ func TestOnCallEscalationPolicyService_GetSchedule(t *testing.T) {
 	})
 	defer cleanup()
 
-	params := GetOnCallEscalationPolicyScheduleParams{UUID: testEscalationPolicyUUID}
+	params := GetOnCallEscalationPolicyScheduleParams{UUID: testEscalationPolicyID}
 	params.StartDate.SetTo(time.Date(2026, 11, 23, 0, 0, 0, 0, time.UTC))
 	params.EndDate.SetTo(time.Date(2026, 11, 24, 0, 0, 0, 0, time.UTC))
 
@@ -325,7 +328,7 @@ func TestOnCallEscalationPolicyService_GetSchedule(t *testing.T) {
 
 	require.NoError(t, err)
 	require.NotNil(t, schedule)
-	assert.Equal(t, testEscalationPolicyUUID, schedule.EscalationPolicy.UUID)
+	assert.Equal(t, testEscalationPolicyID, schedule.EscalationPolicy.UUID)
 	assert.Equal(t, "Asia/Tokyo", schedule.EscalationPolicy.Timezone)
 	require.Len(t, schedule.Days, 2)
 
@@ -358,7 +361,7 @@ func TestOnCallEscalationPolicyService_GetSchedule_Errors(t *testing.T) {
 			client, cleanup := setupOnCallEscalationPolicyTestClient(t, testEscalationPolicyPath+"/schedule", tt.handler)
 			defer cleanup()
 
-			schedule, err := client.OnCallEscalationPolicies.GetSchedule(context.Background(), GetOnCallEscalationPolicyScheduleParams{UUID: testEscalationPolicyUUID})
+			schedule, err := client.OnCallEscalationPolicies.GetSchedule(context.Background(), GetOnCallEscalationPolicyScheduleParams{UUID: testEscalationPolicyID})
 
 			require.Error(t, err)
 			assert.Nil(t, schedule)

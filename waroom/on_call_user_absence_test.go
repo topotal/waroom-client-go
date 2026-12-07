@@ -3,6 +3,7 @@ package waroom
 import (
 	"context"
 	"encoding/json"
+	"github.com/google/uuid"
 	"net/http"
 	"testing"
 	"time"
@@ -11,6 +12,8 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/topotal/waroom-client-go/internal/testutil"
 )
+
+var testAbsenceID = uuid.MustParse(testAbsenceUUID)
 
 const (
 	testAbsenceSub  = "auth0|1234567890"
@@ -119,7 +122,7 @@ func TestOnCallUserAbsenceService_List(t *testing.T) {
 
 	require.NoError(t, err)
 	require.Len(t, absences, 2)
-	assert.Equal(t, testAbsenceUUID, absences[0].UUID)
+	assert.Equal(t, testAbsenceID, absences[0].UUID)
 	assert.Equal(t, time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), absences[0].StartAt)
 	assert.Equal(t, time.Date(2026, 12, 3, 0, 0, 0, 0, time.UTC), absences[0].EndAt)
 	assert.Equal(t, "none", string(absences[0].RepeatType))
@@ -156,11 +159,11 @@ func TestOnCallUserAbsenceService_Get(t *testing.T) {
 	client, cleanup := newOnCallUserAbsenceTestClient(t, mux)
 	defer cleanup()
 
-	absence, err := client.OnCallUserAbsences.Get(context.Background(), GetOnCallUserAbsenceParams{Sub: testAbsenceSub, UUID: testAbsenceUUID})
+	absence, err := client.OnCallUserAbsences.Get(context.Background(), GetOnCallUserAbsenceParams{Sub: testAbsenceSub, UUID: testAbsenceID})
 
 	require.NoError(t, err)
 	require.NotNil(t, absence)
-	assert.Equal(t, testAbsenceUUID, absence.UUID)
+	assert.Equal(t, testAbsenceID, absence.UUID)
 	assert.Equal(t, time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), absence.StartAt)
 	assert.Equal(t, time.Date(2026, 12, 3, 0, 0, 0, 0, time.UTC), absence.EndAt)
 	assert.Equal(t, "monthly", string(absence.RepeatType))
@@ -178,7 +181,7 @@ func TestOnCallUserAbsenceService_Get_Errors(t *testing.T) {
 			client, cleanup := newOnCallUserAbsenceTestClient(t, mux)
 			defer cleanup()
 
-			absence, err := client.OnCallUserAbsences.Get(context.Background(), GetOnCallUserAbsenceParams{Sub: testAbsenceSub, UUID: testAbsenceUUID})
+			absence, err := client.OnCallUserAbsences.Get(context.Background(), GetOnCallUserAbsenceParams{Sub: testAbsenceSub, UUID: testAbsenceID})
 
 			require.Error(t, err)
 			assert.Nil(t, absence)
@@ -218,7 +221,7 @@ func TestOnCallUserAbsenceService_Create(t *testing.T) {
 
 	require.NoError(t, err)
 	require.NotNil(t, absence)
-	assert.Equal(t, testAbsenceUUID, absence.UUID)
+	assert.Equal(t, testAbsenceID, absence.UUID)
 	assert.Equal(t, time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), absence.StartAt)
 	assert.Equal(t, "monthly", string(absence.RepeatType))
 }
@@ -269,11 +272,11 @@ func TestOnCallUserAbsenceService_Update(t *testing.T) {
 	req.RepeatType.SetTo("none")
 	req.Reason.SetToNull()
 
-	absence, err := client.OnCallUserAbsences.Update(context.Background(), req, UpdateOnCallUserAbsenceParams{Sub: testAbsenceSub, UUID: testAbsenceUUID})
+	absence, err := client.OnCallUserAbsences.Update(context.Background(), req, UpdateOnCallUserAbsenceParams{Sub: testAbsenceSub, UUID: testAbsenceID})
 
 	require.NoError(t, err)
 	require.NotNil(t, absence)
-	assert.Equal(t, testAbsenceUUID, absence.UUID)
+	assert.Equal(t, testAbsenceID, absence.UUID)
 	assert.Equal(t, time.Date(2026, 12, 4, 0, 0, 0, 0, time.UTC), absence.EndAt)
 	assert.Equal(t, "none", string(absence.RepeatType))
 	assert.True(t, absence.Reason.IsNull())
@@ -290,7 +293,7 @@ func TestOnCallUserAbsenceService_Update_Errors(t *testing.T) {
 
 			absence, err := client.OnCallUserAbsences.Update(context.Background(), UpdateOnCallUserAbsenceReq{
 				EndAt: NewOptString("2026-11-01T00:00:00Z"),
-			}, UpdateOnCallUserAbsenceParams{Sub: testAbsenceSub, UUID: testAbsenceUUID})
+			}, UpdateOnCallUserAbsenceParams{Sub: testAbsenceSub, UUID: testAbsenceID})
 
 			require.Error(t, err)
 			assert.Nil(t, absence)
@@ -308,7 +311,7 @@ func TestOnCallUserAbsenceService_Delete(t *testing.T) {
 	client, cleanup := newOnCallUserAbsenceTestClient(t, mux)
 	defer cleanup()
 
-	err := client.OnCallUserAbsences.Delete(context.Background(), DeleteOnCallUserAbsenceParams{Sub: testAbsenceSub, UUID: testAbsenceUUID})
+	err := client.OnCallUserAbsences.Delete(context.Background(), DeleteOnCallUserAbsenceParams{Sub: testAbsenceSub, UUID: testAbsenceID})
 
 	require.NoError(t, err)
 }
@@ -322,7 +325,7 @@ func TestOnCallUserAbsenceService_Delete_Errors(t *testing.T) {
 			client, cleanup := newOnCallUserAbsenceTestClient(t, mux)
 			defer cleanup()
 
-			err := client.OnCallUserAbsences.Delete(context.Background(), DeleteOnCallUserAbsenceParams{Sub: testAbsenceSub, UUID: testAbsenceUUID})
+			err := client.OnCallUserAbsences.Delete(context.Background(), DeleteOnCallUserAbsenceParams{Sub: testAbsenceSub, UUID: testAbsenceID})
 
 			require.Error(t, err)
 			assertAPIError(t, err, tt.wantAPIErr, "waroom: delete on-call user absence:")

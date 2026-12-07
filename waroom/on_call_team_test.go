@@ -3,6 +3,7 @@ package waroom
 import (
 	"context"
 	"encoding/json"
+	"github.com/google/uuid"
 	"net/http"
 	"testing"
 
@@ -10,6 +11,8 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/topotal/waroom-client-go/internal/testutil"
 )
+
+var testOnCallTeamID = uuid.MustParse(testOnCallTeamUUID)
 
 const (
 	testOnCallTeamUUID = "550e8400-e29b-41d4-a716-446655440001"
@@ -72,7 +75,7 @@ func TestOnCallTeamService_List(t *testing.T) {
 	require.NoError(t, err)
 	require.Len(t, teams, 2)
 
-	assert.Equal(t, testOnCallTeamUUID, teams[0].UUID)
+	assert.Equal(t, testOnCallTeamID, teams[0].UUID)
 	assert.Equal(t, "SRE", teams[0].Name)
 	assert.Equal(t, "FF0000", teams[0].Color)
 	require.Len(t, teams[0].Rotations, 1)
@@ -82,7 +85,7 @@ func TestOnCallTeamService_List(t *testing.T) {
 	require.True(t, ok)
 	assert.Equal(t, "alice", onDuty.User.Nickname)
 
-	assert.Equal(t, "550e8400-e29b-41d4-a716-446655440002", teams[1].UUID)
+	assert.Equal(t, uuid.MustParse("550e8400-e29b-41d4-a716-446655440002"), teams[1].UUID)
 	assert.Equal(t, "Backend", teams[1].Name)
 	assert.True(t, teams[1].Rotation.Null)
 	assert.Empty(t, teams[1].Rotations)
@@ -123,17 +126,17 @@ func TestOnCallTeamService_Get(t *testing.T) {
 	client, cleanup := newOnCallTeamTestClient(t, mux)
 	defer cleanup()
 
-	team, err := client.OnCallTeams.Get(context.Background(), GetOnCallTeamParams{UUID: testOnCallTeamUUID})
+	team, err := client.OnCallTeams.Get(context.Background(), GetOnCallTeamParams{UUID: testOnCallTeamID})
 
 	require.NoError(t, err)
 	require.NotNil(t, team)
-	assert.Equal(t, testOnCallTeamUUID, team.UUID)
+	assert.Equal(t, testOnCallTeamID, team.UUID)
 	assert.Equal(t, "SRE", team.Name)
 	assert.Equal(t, "FF0000", team.Color)
 
 	rotation, ok := team.Rotation.Get()
 	require.True(t, ok)
-	assert.Equal(t, "660e8400-e29b-41d4-a716-446655440001", rotation.UUID)
+	assert.Equal(t, uuid.MustParse("660e8400-e29b-41d4-a716-446655440001"), rotation.UUID)
 	assert.Equal(t, 7, rotation.IntervalDays)
 	wday, ok := rotation.ShiftHandoffWday.Get()
 	require.True(t, ok)
@@ -172,7 +175,7 @@ func TestOnCallTeamService_Get_Errors(t *testing.T) {
 			client, cleanup := newOnCallTeamTestClient(t, mux)
 			defer cleanup()
 
-			team, err := client.OnCallTeams.Get(context.Background(), GetOnCallTeamParams{UUID: testOnCallTeamUUID})
+			team, err := client.OnCallTeams.Get(context.Background(), GetOnCallTeamParams{UUID: testOnCallTeamID})
 
 			require.Error(t, err)
 			assert.Nil(t, team)
@@ -246,7 +249,7 @@ func TestOnCallTeamService_Create(t *testing.T) {
 
 	require.NoError(t, err)
 	require.NotNil(t, team)
-	assert.Equal(t, testOnCallTeamUUID, team.UUID)
+	assert.Equal(t, testOnCallTeamID, team.UUID)
 	assert.Equal(t, "SRE", team.Name)
 	assert.Equal(t, "FF0000", team.Color)
 	require.Len(t, team.Rotations, 1)
@@ -305,11 +308,11 @@ func TestOnCallTeamService_Update(t *testing.T) {
 	team, err := client.OnCallTeams.Update(context.Background(), UpdateOnCallTeamReq{
 		Name:  NewOptString("SRE Primary"),
 		Color: NewOptString("00FF00"),
-	}, UpdateOnCallTeamParams{UUID: testOnCallTeamUUID})
+	}, UpdateOnCallTeamParams{UUID: testOnCallTeamID})
 
 	require.NoError(t, err)
 	require.NotNil(t, team)
-	assert.Equal(t, testOnCallTeamUUID, team.UUID)
+	assert.Equal(t, testOnCallTeamID, team.UUID)
 	assert.Equal(t, "SRE Primary", team.Name)
 	assert.Equal(t, "00FF00", team.Color)
 }
@@ -346,7 +349,7 @@ func TestOnCallTeamService_Update_Rotations(t *testing.T) {
 	defer cleanup()
 
 	rotation := UpdateOnCallTeamRotationReq{
-		UUID:             NewOptString("660e8400-e29b-41d4-a716-446655440001"),
+		UUID:             NewOptUUID(uuid.MustParse("660e8400-e29b-41d4-a716-446655440001")),
 		Timezone:         "Asia/Tokyo",
 		StartedAt:        "2026-11-02T10:00:00+09:00",
 		ShiftHandoffTime: "10:00",
@@ -357,7 +360,7 @@ func TestOnCallTeamService_Update_Rotations(t *testing.T) {
 
 	team, err := client.OnCallTeams.Update(context.Background(), UpdateOnCallTeamReq{
 		Rotations: []UpdateOnCallTeamRotationReq{rotation},
-	}, UpdateOnCallTeamParams{UUID: testOnCallTeamUUID})
+	}, UpdateOnCallTeamParams{UUID: testOnCallTeamID})
 
 	require.NoError(t, err)
 	require.NotNil(t, team)
@@ -383,7 +386,7 @@ func TestOnCallTeamService_Update_Errors(t *testing.T) {
 
 			team, err := client.OnCallTeams.Update(context.Background(), UpdateOnCallTeamReq{
 				Name: NewOptString("SRE Primary"),
-			}, UpdateOnCallTeamParams{UUID: testOnCallTeamUUID})
+			}, UpdateOnCallTeamParams{UUID: testOnCallTeamID})
 
 			require.Error(t, err)
 			assert.Nil(t, team)
@@ -402,7 +405,7 @@ func TestOnCallTeamService_Delete(t *testing.T) {
 	client, cleanup := newOnCallTeamTestClient(t, mux)
 	defer cleanup()
 
-	err := client.OnCallTeams.Delete(context.Background(), DeleteOnCallTeamParams{UUID: testOnCallTeamUUID})
+	err := client.OnCallTeams.Delete(context.Background(), DeleteOnCallTeamParams{UUID: testOnCallTeamID})
 
 	require.NoError(t, err)
 }
@@ -424,7 +427,7 @@ func TestOnCallTeamService_Delete_Errors(t *testing.T) {
 			client, cleanup := newOnCallTeamTestClient(t, mux)
 			defer cleanup()
 
-			err := client.OnCallTeams.Delete(context.Background(), DeleteOnCallTeamParams{UUID: testOnCallTeamUUID})
+			err := client.OnCallTeams.Delete(context.Background(), DeleteOnCallTeamParams{UUID: testOnCallTeamID})
 
 			require.Error(t, err)
 			assertAPIError(t, err, tt.wantAPIErr, "waroom: delete on-call team:")

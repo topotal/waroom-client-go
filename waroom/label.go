@@ -53,7 +53,7 @@ func (s *LabelService) Create(ctx context.Context, req CreateServiceLabelReq, pa
 	case *gen.CreateServiceLabelNotFound:
 		return nil, fmt.Errorf("waroom: create service label: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.CreateServiceLabelUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: create service label: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: create service label: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	case *gen.CreateServiceLabelPaymentRequired:
 		return nil, fmt.Errorf("waroom: create service label: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	default:
@@ -75,7 +75,7 @@ func (s *LabelService) Update(ctx context.Context, req UpdateServiceLabelReq, pa
 	case *gen.UpdateServiceLabelNotFound:
 		return nil, fmt.Errorf("waroom: update service label: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.UpdateServiceLabelUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: update service label: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: update service label: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	case *gen.UpdateServiceLabelPaymentRequired:
 		return nil, fmt.Errorf("waroom: update service label: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	default:

@@ -55,7 +55,7 @@ func (s *ActionItemService) Create(ctx context.Context, req CreateActionItemReq,
 	case *gen.CreateIncidentActionItemPaymentRequired:
 		return nil, fmt.Errorf("waroom: create incident action item: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.CreateIncidentActionItemUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: create incident action item: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: create incident action item: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return nil, fmt.Errorf("waroom: create incident action item: unhandled response %T", res)
 	}
@@ -97,7 +97,7 @@ func (s *ActionItemService) Update(ctx context.Context, req UpdateActionItemReq,
 	case *gen.UpdateIncidentActionItemPaymentRequired:
 		return nil, fmt.Errorf("waroom: update incident action item: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentActionItemUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: update incident action item: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: update incident action item: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return nil, fmt.Errorf("waroom: update incident action item: unhandled response %T", res)
 	}

@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"github.com/google/uuid"
 	"log"
 	"time"
 
@@ -11,7 +12,7 @@ import (
 
 func main() {
 	listEscalationPolicies()
-	// getEscalationPolicySchedule("escalation-policy-uuid")
+	// getEscalationPolicySchedule(uuid.MustParse("<escalation-policy-uuid>"))
 }
 
 func listEscalationPolicies() {
@@ -32,7 +33,7 @@ func listEscalationPolicies() {
 	}
 }
 
-func createEscalationPolicy(teamUUID string) {
+func createEscalationPolicy(teamUUID uuid.UUID) {
 	ctx := context.Background()
 	c := newClient()
 
@@ -56,7 +57,7 @@ func createEscalationPolicy(teamUUID string) {
 	fmt.Println(policy.UUID)
 }
 
-func getEscalationPolicySchedule(id string) {
+func getEscalationPolicySchedule(id uuid.UUID) {
 	ctx := context.Background()
 	c := newClient()
 

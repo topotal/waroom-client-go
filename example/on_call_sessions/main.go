@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"github.com/google/uuid"
 	"log"
 
 	"github.com/topotal/waroom-client-go/waroom"
@@ -10,7 +11,7 @@ import (
 
 func main() {
 	listOnCallSessions("running")
-	// getOnCallSession("session-uuid")
+	// getOnCallSession(uuid.MustParse("<session-uuid>"))
 }
 
 func listOnCallSessions(status string) {
@@ -35,11 +36,11 @@ func listOnCallSessions(status string) {
 	}
 }
 
-func getOnCallSession(uuid string) {
+func getOnCallSession(id uuid.UUID) {
 	ctx := context.Background()
 	c := newClient()
 
-	session, err := c.OnCallSessions.Get(ctx, waroom.GetOnCallSessionParams{UUID: uuid})
+	session, err := c.OnCallSessions.Get(ctx, waroom.GetOnCallSessionParams{UUID: id})
 	if err != nil {
 		log.Fatal(err)
 	}
