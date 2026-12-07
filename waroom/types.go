@@ -42,6 +42,7 @@ type UpdatedLabel = gen.UpdateServiceLabelOKLabel
 type Service = gen.ListServicesOKServicesItem
 type CreatedService = gen.CreateServiceCreatedService
 type CreateServiceReq = gen.CreateServiceReqService
+type DeleteServiceParams = gen.DeleteServiceParams
 
 // ListServicesParams は新specでクエリパラメータが無くなったため空
 type ListServicesParams struct{}
