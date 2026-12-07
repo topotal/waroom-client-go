@@ -53,7 +53,7 @@ func (s *RunbookRuleService) Create(ctx context.Context, req CreateRunbookRuleRe
 	case *gen.CreateServiceRunbookRuleNotFound:
 		return nil, fmt.Errorf("waroom: create service runbook rule: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.CreateServiceRunbookRuleUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: create service runbook rule: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: create service runbook rule: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	case *gen.CreateServiceRunbookRulePaymentRequired:
 		return nil, fmt.Errorf("waroom: create service runbook rule: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	default:
@@ -75,7 +75,7 @@ func (s *RunbookRuleService) Update(ctx context.Context, req UpdateRunbookRuleRe
 	case *gen.UpdateServiceRunbookRuleNotFound:
 		return nil, fmt.Errorf("waroom: update service runbook rule: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.UpdateServiceRunbookRuleUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: update service runbook rule: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: update service runbook rule: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	case *gen.UpdateServiceRunbookRulePaymentRequired:
 		return nil, fmt.Errorf("waroom: update service runbook rule: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	default:

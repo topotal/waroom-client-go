@@ -51,7 +51,7 @@ func (s *PostmortemTemplateService) Create(ctx context.Context, req CreatePostmo
 	case *gen.CreatePostmortemTemplatePaymentRequired:
 		return nil, fmt.Errorf("waroom: create postmortem template: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.CreatePostmortemTemplateUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: create postmortem template: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: create postmortem template: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return nil, fmt.Errorf("waroom: create postmortem template: unhandled response %T", res)
 	}
@@ -93,7 +93,7 @@ func (s *PostmortemTemplateService) Update(ctx context.Context, req UpdatePostmo
 	case *gen.UpdatePostmortemTemplateByUuidPaymentRequired:
 		return nil, fmt.Errorf("waroom: update postmortem template: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdatePostmortemTemplateByUuidUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: update postmortem template: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: update postmortem template: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return nil, fmt.Errorf("waroom: update postmortem template: unhandled response %T", res)
 	}

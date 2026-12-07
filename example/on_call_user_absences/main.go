@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"github.com/google/uuid"
 	"log"
 
 	"github.com/topotal/waroom-client-go/waroom"
@@ -69,7 +70,7 @@ func createAbsence(sub, startAt, endAt, reason string) {
 	fmt.Println(res.RepeatType)
 }
 
-func updateAbsence(sub, id, endAt string) {
+func updateAbsence(sub string, id uuid.UUID, endAt string) {
 	ctx := context.Background()
 	c := newClient()
 
@@ -89,7 +90,7 @@ func updateAbsence(sub, id, endAt string) {
 	fmt.Println(absence)
 }
 
-func deleteAbsence(sub, id string) {
+func deleteAbsence(sub string, id uuid.UUID) {
 	ctx := context.Background()
 	c := newClient()
 

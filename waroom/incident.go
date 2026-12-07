@@ -102,7 +102,7 @@ func (s *IncidentService) Create(ctx context.Context, req CreateIncidentReq) (*C
 	case *gen.CreateIncidentPaymentRequired:
 		return nil, fmt.Errorf("waroom: create incident: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.CreateIncidentUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: create incident: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: create incident: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return nil, fmt.Errorf("waroom: create incident: unhandled response %T", res)
 	}
@@ -124,7 +124,7 @@ func (s *IncidentService) Update(ctx context.Context, req UpdateIncidentReq, par
 	case *gen.UpdateIncidentPaymentRequired:
 		return nil, fmt.Errorf("waroom: update incident: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: update incident: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: update incident: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return nil, fmt.Errorf("waroom: update incident: unhandled response %T", res)
 	}
@@ -212,7 +212,7 @@ func (s *IncidentService) UpdateCommander(ctx context.Context, req UpdateInciden
 	case *gen.UpdateIncidentCommanderPaymentRequired:
 		return nil, fmt.Errorf("waroom: update incident commander: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentCommanderUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: update incident commander: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: update incident commander: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return nil, fmt.Errorf("waroom: update incident commander: unhandled response %T", res)
 	}
@@ -236,7 +236,7 @@ func (s *IncidentService) UpdateResponders(ctx context.Context, req UpdateIncide
 	case *gen.UpdateIncidentRespondersPaymentRequired:
 		return nil, fmt.Errorf("waroom: update incident responders: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentRespondersUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: update incident responders: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: update incident responders: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return nil, fmt.Errorf("waroom: update incident responders: unhandled response %T", res)
 	}

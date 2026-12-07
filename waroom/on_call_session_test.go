@@ -2,6 +2,7 @@ package waroom
 
 import (
 	"context"
+	"github.com/google/uuid"
 	"net/http"
 	"testing"
 	"time"
@@ -33,7 +34,7 @@ func TestOnCallSessionService_List(t *testing.T) {
 	ctx := context.Background()
 	sessions, err := client.OnCallSessions.List(ctx, ListOnCallSessionsParams{
 		Status:       NewOptOnCallSessionStatusFilter("acked"),
-		IncidentUUID: NewOptString("6f1c2b3a-0000-4000-8000-0000000000a1"),
+		IncidentUUID: NewOptUUID(uuid.MustParse("6f1c2b3a-0000-4000-8000-0000000000a1")),
 		Page:         NewOptInt(2),
 		PerPage:      NewOptInt(50),
 	})
@@ -42,11 +43,11 @@ func TestOnCallSessionService_List(t *testing.T) {
 	require.Len(t, sessions, 2)
 
 	first := sessions[0]
-	assert.Equal(t, "6f1c2b3a-0000-4000-8000-000000000001", first.UUID)
+	assert.Equal(t, uuid.MustParse("6f1c2b3a-0000-4000-8000-000000000001"), first.UUID)
 	assert.Equal(t, "acked", string(first.Status))
 	assert.Equal(t, "integration", string(first.Source))
 	assert.Equal(t, 1, first.CurrentStepPosition)
-	assert.Equal(t, "6f1c2b3a-0000-4000-8000-0000000000a1", first.Incident.UUID)
+	assert.Equal(t, uuid.MustParse("6f1c2b3a-0000-4000-8000-0000000000a1"), first.Incident.UUID)
 	policy, ok := first.EscalationPolicy.Get()
 	require.True(t, ok)
 	assert.Equal(t, "Primary escalation", policy.Name)
@@ -137,14 +138,14 @@ func TestOnCallSessionService_Get(t *testing.T) {
 
 	ctx := context.Background()
 	session, err := client.OnCallSessions.Get(ctx, GetOnCallSessionParams{
-		UUID: "6f1c2b3a-0000-4000-8000-000000000001",
+		UUID: uuid.MustParse("6f1c2b3a-0000-4000-8000-000000000001"),
 	})
 
 	require.NoError(t, err)
 	require.NotNil(t, session)
-	assert.Equal(t, "6f1c2b3a-0000-4000-8000-000000000001", session.UUID)
+	assert.Equal(t, uuid.MustParse("6f1c2b3a-0000-4000-8000-000000000001"), session.UUID)
 	assert.Equal(t, "acked", string(session.Status))
-	assert.Equal(t, "6f1c2b3a-0000-4000-8000-0000000000a1", session.Incident.UUID)
+	assert.Equal(t, uuid.MustParse("6f1c2b3a-0000-4000-8000-0000000000a1"), session.Incident.UUID)
 	assert.Equal(t, time.Date(2026, 11, 20, 10, 0, 0, 0, time.UTC), session.CreatedAt)
 
 	require.Len(t, session.Activities, 3)
@@ -212,7 +213,7 @@ func TestOnCallSessionService_Get_Errors(t *testing.T) {
 
 			ctx := context.Background()
 			session, err := client.OnCallSessions.Get(ctx, GetOnCallSessionParams{
-				UUID: "6f1c2b3a-0000-4000-8000-000000000001",
+				UUID: uuid.MustParse("6f1c2b3a-0000-4000-8000-000000000001"),
 			})
 
 			require.Error(t, err)

@@ -1,3 +1,5 @@
 {
-  "error": "Name has already been taken"
+  "errors": [
+    "Name has already been taken"
+  ]
 }

@@ -51,7 +51,7 @@ func (s *IncidentDescriptionTemplateService) Update(ctx context.Context, req Upd
 	case *gen.UpdateIncidentDescriptionTemplatePaymentRequired:
 		return nil, fmt.Errorf("waroom: update incident description template: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentDescriptionTemplateUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: update incident description template: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: update incident description template: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return nil, fmt.Errorf("waroom: update incident description template: unhandled response %T", res)
 	}
@@ -71,7 +71,7 @@ func (s *IncidentDescriptionTemplateService) Delete(ctx context.Context) error {
 	case *gen.DeleteIncidentDescriptionTemplatePaymentRequired:
 		return fmt.Errorf("waroom: delete incident description template: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.DeleteIncidentDescriptionTemplateUnprocessableEntity:
-		return fmt.Errorf("waroom: delete incident description template: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return fmt.Errorf("waroom: delete incident description template: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return fmt.Errorf("waroom: delete incident description template: unhandled response %T", res)
 	}

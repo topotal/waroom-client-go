@@ -51,7 +51,7 @@ func (s *ServiceService) Create(ctx context.Context, req CreateServiceReq) (*Cre
 	case *gen.CreateServiceUnauthorized:
 		return nil, fmt.Errorf("waroom: create service: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
 	case *gen.CreateServiceUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: create service: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: create service: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	case *gen.CreateServicePaymentRequired:
 		return nil, fmt.Errorf("waroom: create service: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	default:
@@ -77,7 +77,7 @@ func (s *ServiceService) UpdateIncidentService(ctx context.Context, req UpdateIn
 	case *gen.UpdateIncidentServicePaymentRequired:
 		return nil, fmt.Errorf("waroom: update incident service: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentServiceUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: update incident service: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: update incident service: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return nil, fmt.Errorf("waroom: update incident service: unhandled response %T", res)
 	}
@@ -118,6 +118,8 @@ func (s *ServiceService) UpdateArchitectureContext(ctx context.Context, req Upda
 		return nil, fmt.Errorf("waroom: update service architecture context: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
 	case *gen.UpdateServiceArchitectureContextPaymentRequired:
 		return nil, fmt.Errorf("waroom: update service architecture context: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
+	case *gen.UpdateServiceArchitectureContextUnprocessableEntity:
+		return nil, fmt.Errorf("waroom: update service architecture context: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return nil, fmt.Errorf("waroom: update service architecture context: unhandled response %T", res)
 	}
@@ -159,7 +161,7 @@ func (s *ServiceService) PutNotificationSlackChannel(ctx context.Context, req Pu
 	case *gen.PutServiceNotificationSlackChannelPaymentRequired:
 		return nil, fmt.Errorf("waroom: put service notification slack channel: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.PutServiceNotificationSlackChannelUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: put service notification slack channel: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: put service notification slack channel: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return nil, fmt.Errorf("waroom: put service notification slack channel: unhandled response %T", res)
 	}
@@ -221,7 +223,7 @@ func (s *ServiceService) UpdateIncidentDocumentTemplate(ctx context.Context, req
 	case *gen.UpdateIncidentDocumentTemplatePaymentRequired:
 		return nil, fmt.Errorf("waroom: update incident document template: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentDocumentTemplateUnprocessableEntity:
-		return nil, fmt.Errorf("waroom: update incident document template: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: optMessages(res.Error)})
+		return nil, fmt.Errorf("waroom: update incident document template: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return nil, fmt.Errorf("waroom: update incident document template: unhandled response %T", res)
 	}
@@ -242,6 +244,8 @@ func (s *ServiceService) DeleteIncidentDocumentTemplate(ctx context.Context, par
 		return fmt.Errorf("waroom: delete incident document template: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
 	case *gen.DeleteIncidentDocumentTemplatePaymentRequired:
 		return fmt.Errorf("waroom: delete incident document template: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
+	case *gen.DeleteIncidentDocumentTemplateUnprocessableEntity:
+		return fmt.Errorf("waroom: delete incident document template: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
 	default:
 		return fmt.Errorf("waroom: delete incident document template: unhandled response %T", res)
 	}

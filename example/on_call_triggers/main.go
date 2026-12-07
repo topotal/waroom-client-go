@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"github.com/google/uuid"
 	"log"
 
 	"github.com/topotal/waroom-client-go/waroom"
@@ -12,7 +13,7 @@ func main() {
 	svc := "awesome-service"
 
 	listOnCallTriggers(svc)
-	// createOnCallTrigger(svc, "critical incidents", "<escalation-policy-uuid>")
+	// createOnCallTrigger(svc, "critical incidents", uuid.MustParse("<escalation-policy-uuid>"))
 }
 
 func listOnCallTriggers(sname string) {
@@ -35,14 +36,14 @@ func listOnCallTriggers(sname string) {
 	}
 }
 
-func createOnCallTrigger(sname, name, escalationPolicyUUID string) {
+func createOnCallTrigger(sname, name string, escalationPolicyUUID uuid.UUID) {
 	ctx := context.Background()
 	c := newClient()
 
 	trigger, err := c.OnCallTriggers.Create(ctx, waroom.CreateOnCallTriggerReq{
 		Name:                  name,
 		ServiceName:           sname,
-		EscalationPolicyUuids: []string{escalationPolicyUUID},
+		EscalationPolicyUuids: []uuid.UUID{escalationPolicyUUID},
 		SeverityFilters:       []waroom.CreateOnCallTriggerSeverityFilter{"critical", "high"},
 		RetryCount:            waroom.NewOptInt(1),
 	})
@@ -54,7 +55,7 @@ func createOnCallTrigger(sname, name, escalationPolicyUUID string) {
 	fmt.Println(trigger.Name)
 }
 
-func updateOnCallTrigger(id string) {
+func updateOnCallTrigger(id uuid.UUID) {
 	ctx := context.Background()
 	c := newClient()
 
@@ -67,7 +68,7 @@ func updateOnCallTrigger(id string) {
 	fmt.Println(trigger)
 }
 
-func deleteOnCallTrigger(id string) {
+func deleteOnCallTrigger(id uuid.UUID) {
 	ctx := context.Background()
 	c := newClient()
 

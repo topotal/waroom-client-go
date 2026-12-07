@@ -3,6 +3,7 @@ package waroom
 import (
 	"context"
 	"encoding/json"
+	"github.com/google/uuid"
 	"net/http"
 	"testing"
 
@@ -10,6 +11,8 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/topotal/waroom-client-go/internal/testutil"
 )
+
+var testOnCallTriggerID = uuid.MustParse(testOnCallTriggerUUID)
 
 const (
 	testOnCallTriggerUUID = "770e8400-e29b-41d4-a716-446655440001"
@@ -57,7 +60,7 @@ func TestOnCallTriggerService_List(t *testing.T) {
 	require.NoError(t, err)
 	require.Len(t, triggers, 2)
 
-	assert.Equal(t, testOnCallTriggerUUID, triggers[0].UUID)
+	assert.Equal(t, testOnCallTriggerID, triggers[0].UUID)
 	assert.Equal(t, "critical incidents", triggers[0].Name)
 	assert.True(t, triggers[0].Enabled)
 	assert.Equal(t, "incident_created", string(triggers[0].EventType))
@@ -69,10 +72,10 @@ func TestOnCallTriggerService_List(t *testing.T) {
 	assert.Equal(t, 2, triggers[0].RetryCount)
 	assert.Equal(t, "test-service", triggers[0].Service.Name)
 	require.Len(t, triggers[0].EscalationPolicies, 1)
-	assert.Equal(t, "880e8400-e29b-41d4-a716-446655440001", triggers[0].EscalationPolicies[0].UUID)
+	assert.Equal(t, uuid.MustParse("880e8400-e29b-41d4-a716-446655440001"), triggers[0].EscalationPolicies[0].UUID)
 	assert.Equal(t, "primary", triggers[0].EscalationPolicies[0].Name)
 
-	assert.Equal(t, "770e8400-e29b-41d4-a716-446655440002", triggers[1].UUID)
+	assert.Equal(t, uuid.MustParse("770e8400-e29b-41d4-a716-446655440002"), triggers[1].UUID)
 	assert.False(t, triggers[1].Enabled)
 	assert.Len(t, triggers[1].SeverityFilters, 5)
 	assert.Len(t, triggers[1].SourceFilters, 3)
@@ -126,11 +129,11 @@ func TestOnCallTriggerService_Get(t *testing.T) {
 	client, cleanup := newOnCallTriggerTestClient(t, mux)
 	defer cleanup()
 
-	trigger, err := client.OnCallTriggers.Get(context.Background(), GetOnCallTriggerParams{UUID: testOnCallTriggerUUID})
+	trigger, err := client.OnCallTriggers.Get(context.Background(), GetOnCallTriggerParams{UUID: testOnCallTriggerID})
 
 	require.NoError(t, err)
 	require.NotNil(t, trigger)
-	assert.Equal(t, testOnCallTriggerUUID, trigger.UUID)
+	assert.Equal(t, testOnCallTriggerID, trigger.UUID)
 	assert.Equal(t, "critical incidents", trigger.Name)
 	assert.True(t, trigger.Enabled)
 	assert.Equal(t, "incident_created", string(trigger.EventType))
@@ -178,7 +181,7 @@ func TestOnCallTriggerService_Get_Errors(t *testing.T) {
 			client, cleanup := newOnCallTriggerTestClient(t, mux)
 			defer cleanup()
 
-			trigger, err := client.OnCallTriggers.Get(context.Background(), GetOnCallTriggerParams{UUID: testOnCallTriggerUUID})
+			trigger, err := client.OnCallTriggers.Get(context.Background(), GetOnCallTriggerParams{UUID: testOnCallTriggerID})
 
 			require.Error(t, err)
 			assert.Nil(t, trigger)
@@ -191,7 +194,7 @@ func newCreateOnCallTriggerReq() CreateOnCallTriggerReq {
 	return CreateOnCallTriggerReq{
 		Name:                  "critical incidents",
 		ServiceName:           "test-service",
-		EscalationPolicyUuids: []string{"880e8400-e29b-41d4-a716-446655440001"},
+		EscalationPolicyUuids: []uuid.UUID{uuid.MustParse("880e8400-e29b-41d4-a716-446655440001")},
 		SeverityFilters:       []CreateOnCallTriggerSeverityFilter{"critical", "high"},
 		SourceFilters:         []CreateOnCallTriggerSourceFilter{"integration", "slack"},
 		Enabled:               NewOptBool(true),
@@ -232,13 +235,13 @@ func TestOnCallTriggerService_Create(t *testing.T) {
 
 	require.NoError(t, err)
 	require.NotNil(t, trigger)
-	assert.Equal(t, testOnCallTriggerUUID, trigger.UUID)
+	assert.Equal(t, testOnCallTriggerID, trigger.UUID)
 	assert.Equal(t, "critical incidents", trigger.Name)
 	assert.True(t, trigger.Enabled)
 	assert.Equal(t, 1, trigger.RetryCount)
 	assert.Equal(t, "test-service", trigger.Service.Name)
 	require.Len(t, trigger.EscalationPolicies, 1)
-	assert.Equal(t, "880e8400-e29b-41d4-a716-446655440001", trigger.EscalationPolicies[0].UUID)
+	assert.Equal(t, uuid.MustParse("880e8400-e29b-41d4-a716-446655440001"), trigger.EscalationPolicies[0].UUID)
 }
 
 func TestOnCallTriggerService_Create_Errors(t *testing.T) {
@@ -318,11 +321,11 @@ func TestOnCallTriggerService_Update(t *testing.T) {
 		Name:       NewOptString("critical incidents updated"),
 		Enabled:    NewOptBool(false),
 		RetryCount: NewOptInt(3),
-	}, UpdateOnCallTriggerParams{UUID: testOnCallTriggerUUID})
+	}, UpdateOnCallTriggerParams{UUID: testOnCallTriggerID})
 
 	require.NoError(t, err)
 	require.NotNil(t, trigger)
-	assert.Equal(t, testOnCallTriggerUUID, trigger.UUID)
+	assert.Equal(t, testOnCallTriggerID, trigger.UUID)
 	assert.Equal(t, "critical incidents updated", trigger.Name)
 	assert.False(t, trigger.Enabled)
 	assert.Equal(t, 3, trigger.RetryCount)
@@ -376,7 +379,7 @@ func TestOnCallTriggerService_Update_Errors(t *testing.T) {
 
 			trigger, err := client.OnCallTriggers.Update(context.Background(), UpdateOnCallTriggerReq{
 				Name: NewOptString("critical incidents updated"),
-			}, UpdateOnCallTriggerParams{UUID: testOnCallTriggerUUID})
+			}, UpdateOnCallTriggerParams{UUID: testOnCallTriggerID})
 
 			require.Error(t, err)
 			assert.Nil(t, trigger)
@@ -395,7 +398,7 @@ func TestOnCallTriggerService_Delete(t *testing.T) {
 	client, cleanup := newOnCallTriggerTestClient(t, mux)
 	defer cleanup()
 
-	err := client.OnCallTriggers.Delete(context.Background(), DeleteOnCallTriggerParams{UUID: testOnCallTriggerUUID})
+	err := client.OnCallTriggers.Delete(context.Background(), DeleteOnCallTriggerParams{UUID: testOnCallTriggerID})
 
 	require.NoError(t, err)
 }
@@ -436,7 +439,7 @@ func TestOnCallTriggerService_Delete_Errors(t *testing.T) {
 			client, cleanup := newOnCallTriggerTestClient(t, mux)
 			defer cleanup()
 
-			err := client.OnCallTriggers.Delete(context.Background(), DeleteOnCallTriggerParams{UUID: testOnCallTriggerUUID})
+			err := client.OnCallTriggers.Delete(context.Background(), DeleteOnCallTriggerParams{UUID: testOnCallTriggerID})
 
 			require.Error(t, err)
 			assertAPIError(t, err, tt.wantAPIErr, "waroom: delete on-call trigger:")
