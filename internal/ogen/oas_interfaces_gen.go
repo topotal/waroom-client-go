@@ -17,6 +17,10 @@ type CreateOnCallEscalationPolicyRes interface {
 	createOnCallEscalationPolicyRes()
 }
 
+type CreateOnCallRotationOverrideRes interface {
+	createOnCallRotationOverrideRes()
+}
+
 type CreateOnCallTeamRes interface {
 	createOnCallTeamRes()
 }
@@ -73,6 +77,10 @@ type DeleteOnCallEscalationPolicyRes interface {
 	deleteOnCallEscalationPolicyRes()
 }
 
+type DeleteOnCallRotationOverrideRes interface {
+	deleteOnCallRotationOverrideRes()
+}
+
 type DeleteOnCallTeamRes interface {
 	deleteOnCallTeamRes()
 }
@@ -105,6 +113,10 @@ type DeleteServiceNotificationSlackChannelRes interface {
 	deleteServiceNotificationSlackChannelRes()
 }
 
+type DeleteServiceRes interface {
+	deleteServiceRes()
+}
+
 type DeleteServiceRunbookRuleRes interface {
 	deleteServiceRunbookRuleRes()
 }
@@ -131,6 +143,10 @@ type GetOnCallEscalationPolicyRes interface {
 
 type GetOnCallEscalationPolicyScheduleRes interface {
 	getOnCallEscalationPolicyScheduleRes()
+}
+
+type GetOnCallRotationOverrideRes interface {
+	getOnCallRotationOverrideRes()
 }
 
 type GetOnCallSessionRes interface {
@@ -195,6 +211,10 @@ type ListIncidentsRes interface {
 
 type ListOnCallEscalationPoliciesRes interface {
 	listOnCallEscalationPoliciesRes()
+}
+
+type ListOnCallRotationOverridesRes interface {
+	listOnCallRotationOverridesRes()
 }
 
 type ListOnCallSessionsRes interface {
@@ -291,6 +311,10 @@ type UpdateIncidentStatusRes interface {
 
 type UpdateOnCallEscalationPolicyRes interface {
 	updateOnCallEscalationPolicyRes()
+}
+
+type UpdateOnCallRotationOverrideRes interface {
+	updateOnCallRotationOverrideRes()
 }
 
 type UpdateOnCallTeamRes interface {

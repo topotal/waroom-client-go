@@ -16,6 +16,12 @@ type CreateIncidentMetricsParams struct {
 	UUID uuid.UUID
 }
 
+// CreateOnCallRotationOverrideParams is parameters of createOnCallRotationOverride operation.
+type CreateOnCallRotationOverrideParams struct {
+	// Rotation UUID.
+	RotationUUID uuid.UUID
+}
+
 // CreateOnCallUserAbsenceParams is parameters of createOnCallUserAbsence operation.
 type CreateOnCallUserAbsenceParams struct {
 	// ユーザーの sub（`|` などは URL エンコードする）.
@@ -56,19 +62,27 @@ type DeleteIncidentDocumentTemplateParams struct {
 // DeleteOnCallEscalationPolicyParams is parameters of deleteOnCallEscalationPolicy operation.
 type DeleteOnCallEscalationPolicyParams struct {
 	// On-call escalation policy UUID.
-	UUID string
+	UUID uuid.UUID
+}
+
+// DeleteOnCallRotationOverrideParams is parameters of deleteOnCallRotationOverride operation.
+type DeleteOnCallRotationOverrideParams struct {
+	// Rotation UUID.
+	RotationUUID uuid.UUID
+	// Override UUID.
+	UUID uuid.UUID
 }
 
 // DeleteOnCallTeamParams is parameters of deleteOnCallTeam operation.
 type DeleteOnCallTeamParams struct {
 	// On-call team UUID.
-	UUID string
+	UUID uuid.UUID
 }
 
 // DeleteOnCallTriggerParams is parameters of deleteOnCallTrigger operation.
 type DeleteOnCallTriggerParams struct {
 	// On-call trigger UUID.
-	UUID string
+	UUID uuid.UUID
 }
 
 // DeleteOnCallUserAbsenceParams is parameters of deleteOnCallUserAbsence operation.
@@ -76,7 +90,7 @@ type DeleteOnCallUserAbsenceParams struct {
 	// ユーザーの sub（`|` などは URL エンコードする）.
 	Sub string
 	// Absence UUID.
-	UUID string
+	UUID uuid.UUID
 }
 
 // DeletePostmortemParams is parameters of deletePostmortem operation.
@@ -94,6 +108,12 @@ type DeletePostmortemTemplateByUuidParams struct {
 type DeleteRunbookParams struct {
 	// Namespace without leading slash.
 	Namespace string
+}
+
+// DeleteServiceParams is parameters of deleteService operation.
+type DeleteServiceParams struct {
+	// Service name.
+	Name string
 }
 
 // DeleteServiceLabelParams is parameters of deleteServiceLabel operation.
@@ -140,13 +160,13 @@ type GetIncidentDocumentTemplateParams struct {
 // GetOnCallEscalationPolicyParams is parameters of getOnCallEscalationPolicy operation.
 type GetOnCallEscalationPolicyParams struct {
 	// Escalation policy UUID.
-	UUID string
+	UUID uuid.UUID
 }
 
 // GetOnCallEscalationPolicyScheduleParams is parameters of getOnCallEscalationPolicySchedule operation.
 type GetOnCallEscalationPolicyScheduleParams struct {
 	// Escalation policy UUID.
-	UUID string
+	UUID uuid.UUID
 	// 開始日（YYYY-MM-DD）。省略時は end_date から 7
 	// 日分さかのぼった日、両方省略時は今日.
 	StartDate OptDate `json:",omitempty,omitzero"`
@@ -154,22 +174,30 @@ type GetOnCallEscalationPolicyScheduleParams struct {
 	EndDate OptDate `json:",omitempty,omitzero"`
 }
 
+// GetOnCallRotationOverrideParams is parameters of getOnCallRotationOverride operation.
+type GetOnCallRotationOverrideParams struct {
+	// Rotation UUID.
+	RotationUUID uuid.UUID
+	// Override UUID.
+	UUID uuid.UUID
+}
+
 // GetOnCallSessionParams is parameters of getOnCallSession operation.
 type GetOnCallSessionParams struct {
 	// On-call session UUID.
-	UUID string
+	UUID uuid.UUID
 }
 
 // GetOnCallTeamParams is parameters of getOnCallTeam operation.
 type GetOnCallTeamParams struct {
 	// On-call team UUID.
-	UUID string
+	UUID uuid.UUID
 }
 
 // GetOnCallTriggerParams is parameters of getOnCallTrigger operation.
 type GetOnCallTriggerParams struct {
 	// On-call trigger UUID.
-	UUID string
+	UUID uuid.UUID
 }
 
 // GetOnCallUserAbsenceParams is parameters of getOnCallUserAbsence operation.
@@ -177,7 +205,7 @@ type GetOnCallUserAbsenceParams struct {
 	// ユーザーの sub（`|` などは URL エンコードする）.
 	Sub string
 	// Absence UUID.
-	UUID string
+	UUID uuid.UUID
 }
 
 // GetPostmortemParams is parameters of getPostmortem operation.
@@ -243,14 +271,24 @@ type ListOnCallEscalationPoliciesParams struct {
 	PerPage OptInt `json:",omitempty,omitzero"`
 }
 
+// ListOnCallRotationOverridesParams is parameters of listOnCallRotationOverrides operation.
+type ListOnCallRotationOverridesParams struct {
+	// Rotation UUID.
+	RotationUUID uuid.UUID
+	// True のとき、終わった登録も返す.
+	IncludeExpired OptBool `json:",omitempty,omitzero"`
+	Page           OptInt  `json:",omitempty,omitzero"`
+	PerPage        OptInt  `json:",omitempty,omitzero"`
+}
+
 // ListOnCallSessionsParams is parameters of listOnCallSessions operation.
 type ListOnCallSessionsParams struct {
 	// この状態のセッションだけを返す.
 	Status OptListOnCallSessionsStatus `json:",omitempty,omitzero"`
 	// このインシデントのセッションだけを返す.
-	IncidentUUID OptString `json:",omitempty,omitzero"`
-	Page         OptInt    `json:",omitempty,omitzero"`
-	PerPage      OptInt    `json:",omitempty,omitzero"`
+	IncidentUUID OptUUID `json:",omitempty,omitzero"`
+	Page         OptInt  `json:",omitempty,omitzero"`
+	PerPage      OptInt  `json:",omitempty,omitzero"`
 }
 
 // ListOnCallTeamsParams is parameters of listOnCallTeams operation.
@@ -390,19 +428,27 @@ type UpdateIncidentStatusParams struct {
 // UpdateOnCallEscalationPolicyParams is parameters of updateOnCallEscalationPolicy operation.
 type UpdateOnCallEscalationPolicyParams struct {
 	// On-call escalation policy UUID.
-	UUID string
+	UUID uuid.UUID
+}
+
+// UpdateOnCallRotationOverrideParams is parameters of updateOnCallRotationOverride operation.
+type UpdateOnCallRotationOverrideParams struct {
+	// Rotation UUID.
+	RotationUUID uuid.UUID
+	// Override UUID.
+	UUID uuid.UUID
 }
 
 // UpdateOnCallTeamParams is parameters of updateOnCallTeam operation.
 type UpdateOnCallTeamParams struct {
 	// On-call team UUID.
-	UUID string
+	UUID uuid.UUID
 }
 
 // UpdateOnCallTriggerParams is parameters of updateOnCallTrigger operation.
 type UpdateOnCallTriggerParams struct {
 	// On-call trigger UUID.
-	UUID string
+	UUID uuid.UUID
 }
 
 // UpdateOnCallUserAbsenceParams is parameters of updateOnCallUserAbsence operation.
@@ -410,7 +456,7 @@ type UpdateOnCallUserAbsenceParams struct {
 	// ユーザーの sub（`|` などは URL エンコードする）.
 	Sub string
 	// Absence UUID.
-	UUID string
+	UUID uuid.UUID
 }
 
 // UpdatePostmortemParams is parameters of updatePostmortem operation.
