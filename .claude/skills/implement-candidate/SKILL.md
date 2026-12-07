@@ -170,7 +170,7 @@ Do this only when `go build` / `go vet` / `go test` all pass. If any still fails
   ```
   - Omit `## Notes` entirely when there is nothing to say. Omit the spec sync when it was not needed.
   - Do not write that `go build` / `go vet` / `go test` / lint pass, and do not list the tests that were added; passing is the precondition for opening the PR.
-  - Write the body in Japanese.
+  - Write the body in English, like everything published to this public repository. Talking to the user in Japanese does not change this.
   End the body with the "Generated with Claude Code" attribution line if the session asks for one, but never include the session URL / session ID.
 
 Finally, give the user the PR URL and the worktree path. Leave the issue's checklist and state to the PR (it closes the issue on merge). Keep the worktree for review follow-ups; tell the user it can be removed after merge with `git worktree remove .claude/worktrees/api-<kebab>`. If terraform-provider-waroom will use the new methods, remind the user that a client-go release (and a go.mod bump there) is needed before its client-coverage skill sees them.
