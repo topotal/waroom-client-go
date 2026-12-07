@@ -59,6 +59,28 @@ func (s *ServiceService) Create(ctx context.Context, req CreateServiceReq) (*Cre
 	}
 }
 
+// Delete deletes the service named params.Name. Incidents and other
+// resources that belong to the service are deleted as well.
+func (s *ServiceService) Delete(ctx context.Context, params DeleteServiceParams) error {
+	res, err := s.client.raw.DeleteService(ctx, params)
+	if err != nil {
+		return fmt.Errorf("waroom: delete service: %w", err)
+	}
+
+	switch res := res.(type) {
+	case *gen.DeleteServiceNoContent:
+		return nil
+	case *gen.DeleteServiceNotFound:
+		return fmt.Errorf("waroom: delete service: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
+	case *gen.DeleteServiceUnauthorized:
+		return fmt.Errorf("waroom: delete service: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.DeleteServicePaymentRequired:
+		return fmt.Errorf("waroom: delete service: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
+	default:
+		return fmt.Errorf("waroom: delete service: unhandled response %T", res)
+	}
+}
+
 func (s *ServiceService) UpdateIncidentService(ctx context.Context, req UpdateIncidentServiceReq, params UpdateIncidentServiceParams) (*IncidentServiceAssignment, error) {
 	res, err := s.client.raw.UpdateIncidentService(ctx, &gen.UpdateIncidentServiceReq{Incident: req}, params)
 	if err != nil {
