@@ -1,0 +1,10 @@
+version: "2"
+
+linters:
+  exclusions:
+    rules:
+      # Examples keep sample functions that main() does not call (they would
+      # create or delete real resources), so they are unused on purpose.
+      - path: ^example/
+        linters:
+          - unused

@@ -127,7 +127,7 @@ func WithResponseDump() func(http.RoundTripper) http.RoundTripper {
 				var rd io.Reader = resp.Body
 				if strings.Contains(resp.Header.Get("Content-Encoding"), "gzip") {
 					if gr, gzErr := gzip.NewReader(resp.Body); gzErr == nil {
-						defer gr.Close()
+						defer func() { _ = gr.Close() }()
 						rd = gr
 					}
 				}

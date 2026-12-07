@@ -148,7 +148,7 @@ func TestOnCallSessionService_Get(t *testing.T) {
 	assert.Equal(t, time.Date(2026, 11, 20, 10, 0, 0, 0, time.UTC), session.CreatedAt)
 
 	require.Len(t, session.Activities, 3)
-	var activities []OnCallSessionActivity = session.Activities
+	activities := session.Activities
 
 	assert.Equal(t, "session_created", string(activities[0].ActivityType))
 	assert.True(t, activities[0].User.IsNull())

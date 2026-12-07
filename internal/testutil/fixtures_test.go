@@ -15,11 +15,11 @@ func TestJSONFixtureHandler_ContentType(t *testing.T) {
 	// Create a temporary fixture file for testing
 	tmpFile, err := os.CreateTemp("", "test-fixture-*.json")
 	require.NoError(t, err)
-	defer os.Remove(tmpFile.Name())
+	defer func() { _ = os.Remove(tmpFile.Name()) }()
 
 	_, err = tmpFile.WriteString(`{"test": "data"}`)
 	require.NoError(t, err)
-	tmpFile.Close()
+	require.NoError(t, tmpFile.Close())
 
 	t.Run("default content-type is application/json", func(t *testing.T) {
 		handler := JSONFixtureHandler(t, tmpFile.Name())
