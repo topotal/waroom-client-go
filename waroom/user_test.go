@@ -14,25 +14,46 @@ import (
 )
 
 func TestUserService_List_Errors(t *testing.T) {
-	mux := http.NewServeMux()
-	mux.HandleFunc("/api/v0/users", testutil.UnauthorizedHandler(t))
+	tests := []struct {
+		name    string
+		handler http.HandlerFunc
+		want    *APIError
+	}{
+		{
+			name:    "bad request error",
+			handler: testutil.JSONFixtureHandler(t, "testdata/user_list_bad_request_error.json", testutil.WithStatus(http.StatusBadRequest)),
+			want:    &APIError{StatusCode: http.StatusBadRequest, Messages: []string{"Invalid status"}},
+		},
+		{
+			name:    "unauthorized error",
+			handler: testutil.UnauthorizedHandler(t),
+			want:    &APIError{StatusCode: http.StatusUnauthorized, Messages: []string{"Not Authenticated"}},
+		},
+	}
 
-	client, cleanup := testutil.SetupTestClient(t, mux, func(baseURL string) (*Client, error) {
-		ctx := context.Background()
-		return NewClient(ctx, WithAPIKey("test-api-key"), WithBaseURL(baseURL))
-	})
-	defer cleanup()
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			mux := http.NewServeMux()
+			mux.HandleFunc("/api/v0/users", tt.handler)
 
-	ctx := context.Background()
-	users, err := client.Users.List(ctx, ListUsersParams{})
+			client, cleanup := testutil.SetupTestClient(t, mux, func(baseURL string) (*Client, error) {
+				ctx := context.Background()
+				return NewClient(ctx, WithAPIKey("test-api-key"), WithBaseURL(baseURL))
+			})
+			defer cleanup()
 
-	require.Error(t, err)
-	assert.Nil(t, users)
+			ctx := context.Background()
+			users, err := client.Users.List(ctx, ListUsersParams{})
 
-	var apiErr *APIError
-	require.True(t, errors.As(err, &apiErr))
-	assert.Equal(t, &APIError{StatusCode: http.StatusUnauthorized, Messages: []string{"Not Authenticated"}}, apiErr)
-	assert.Contains(t, err.Error(), "waroom: list users:")
+			require.Error(t, err)
+			assert.Nil(t, users)
+
+			var apiErr *APIError
+			require.True(t, errors.As(err, &apiErr))
+			assert.Equal(t, tt.want, apiErr)
+			assert.Contains(t, err.Error(), "waroom: list users:")
+		})
+	}
 }
 
 func TestUserService_Get(t *testing.T) {

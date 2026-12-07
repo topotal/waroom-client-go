@@ -30,6 +30,8 @@ func (s *UserService) List(ctx context.Context, params ListUsersParams) ([]User,
 		return res.Users, nil
 	case *gen.ListUsersUnauthorized:
 		return nil, fmt.Errorf("waroom: list users: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.ListUsersBadRequest:
+		return nil, fmt.Errorf("waroom: list users: %w", &APIError{StatusCode: http.StatusBadRequest, Messages: optMessages(res.Error)})
 	case *gen.ListUsersPaymentRequired:
 		return nil, fmt.Errorf("waroom: list users: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	default:
