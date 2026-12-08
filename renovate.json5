@@ -1,10 +1,36 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "local>topotal/renovate-config",
+    "config:recommended",
+    "helpers:pinGitHubActionDigestsToSemver",
+    ":configMigration",
+    "abandonments:recommended",
     "github>aquaproj/aqua-renovate-config#2.15.0", // doc: https://zenn.dev/shunsuke_suzuki/books/aqua-handbook/viewer/renovate
     "github>suzuki-shunsuke/renovate-config#4.0.0",
   ],
+
+  "timezone": "Asia/Tokyo",
+  "platformAutomerge": true,
+
+  "minimumReleaseAge": "15 days",
+  "internalChecksFilter": "strict",
+  "ignoreTests": false,
+  "labels": ["dependencies"],
+
+  "packageRules": [
+    {
+      "description": "Do not automerge major updates",
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+  ],
+
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "minimumReleaseAge": null,
+    "labels": ["security"]
+  },
+
   //Set the MySQL and Redis versions in docker-compose to match those in `waroom`.
   "ignoreDeps": ["mysql", "redis"],
 }
