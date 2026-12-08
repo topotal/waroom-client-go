@@ -23,6 +23,13 @@
       "matchUpdateTypes": ["major"],
       "automerge": false
     },
+    {
+      "description": "Automerge non-major updates of official GitHub actions",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["actions/**"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pinDigest"],
+      "automerge": true
+    },
   ],
 
   "vulnerabilityAlerts": {
