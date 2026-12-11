@@ -133,3 +133,35 @@ func (s *OnCallTeamService) Delete(ctx context.Context, params DeleteOnCallTeamP
 		return fmt.Errorf("waroom: delete on-call team: unhandled response %T", res)
 	}
 }
+
+// UpdateRotationOrder reorders the rotations of the on-call team identified
+// by params.UUID and returns the team. req.RotationUuids must list every
+// rotation of the team exactly once, in the new order; a missing, duplicate
+// or foreign rotation UUID results in a 422 APIError and leaves the order
+// unchanged. When the active time slots of rotations overlap, the rotation
+// that comes first is the one called.
+func (s *OnCallTeamService) UpdateRotationOrder(ctx context.Context, req UpdateOnCallRotationOrderReq, params UpdateOnCallRotationOrderParams) (*ReorderedOnCallTeam, error) {
+	res, err := s.client.raw.UpdateOnCallRotationOrder(ctx, &gen.UpdateOnCallRotationOrderReq{RotationOrder: req}, params)
+	if err != nil {
+		return nil, fmt.Errorf("waroom: reorder on-call team rotations: %w", err)
+	}
+
+	switch res := res.(type) {
+	case *gen.UpdateOnCallRotationOrderOK:
+		return &res.Team, nil
+	case *gen.UpdateOnCallRotationOrderBadRequest:
+		return nil, fmt.Errorf("waroom: reorder on-call team rotations: %w", &APIError{StatusCode: http.StatusBadRequest, Messages: optMessages(res.Error)})
+	case *gen.UpdateOnCallRotationOrderUnauthorized:
+		return nil, fmt.Errorf("waroom: reorder on-call team rotations: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.UpdateOnCallRotationOrderForbidden:
+		return nil, fmt.Errorf("waroom: reorder on-call team rotations: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
+	case *gen.UpdateOnCallRotationOrderPaymentRequired:
+		return nil, fmt.Errorf("waroom: reorder on-call team rotations: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
+	case *gen.UpdateOnCallRotationOrderNotFound:
+		return nil, fmt.Errorf("waroom: reorder on-call team rotations: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
+	case *gen.UpdateOnCallRotationOrderUnprocessableEntity:
+		return nil, fmt.Errorf("waroom: reorder on-call team rotations: %w", &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: res.Errors})
+	default:
+		return nil, fmt.Errorf("waroom: reorder on-call team rotations: unhandled response %T", res)
+	}
+}

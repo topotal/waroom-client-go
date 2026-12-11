@@ -28,6 +28,7 @@ The implementation follows OpenAPI Specification standards and provides type-saf
 	- `example/labels/main.go`: Label API usage
 	- `example/on_call_sessions/main.go`: On-call session API usage
 	- `example/on_call_teams/main.go`: On-call team API usage
+	- `example/on_call_rotations/main.go`: On-call rotation API usage
 	- `example/on_call_escalation_policies/main.go`: On-call escalation policy API usage
 	- `example/on_call_triggers/main.go`: On-call trigger API usage
 	- `example/on_call_user_absences/main.go`: On-call user absence API usage
@@ -44,6 +45,7 @@ The implementation follows OpenAPI Specification standards and provides type-saf
 	- `label.go`: Label API wrapper
 	- `on_call_session.go`: On-call session API wrapper
 	- `on_call_team.go`: On-call team API wrapper
+	- `on_call_rotation.go`: On-call rotation API wrapper
 	- `on_call_escalation_policy.go`: On-call escalation policy API wrapper
 	- `on_call_trigger.go`: On-call trigger API wrapper
 	- `on_call_user_absence.go`: On-call user absence API wrapper
