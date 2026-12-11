@@ -461,3 +461,82 @@ func TestOnCallTeamService_Delete_Errors(t *testing.T) {
 		})
 	}
 }
+
+func TestOnCallTeamService_UpdateRotationOrder(t *testing.T) {
+	fixture := testutil.JSONFixtureHandler(t, "testdata/on_call_team_update_rotation_order_response.json")
+
+	mux := http.NewServeMux()
+	mux.HandleFunc(testOnCallTeamPath+"/rotation_order", func(w http.ResponseWriter, r *http.Request) {
+		assert.Equal(t, http.MethodPut, r.Method)
+
+		var body map[string]any
+		require.NoError(t, json.NewDecoder(r.Body).Decode(&body))
+		assert.Equal(t, map[string]any{
+			"rotation_order": map[string]any{
+				"rotation_uuids": []any{
+					"660e8400-e29b-41d4-a716-446655440002",
+					"660e8400-e29b-41d4-a716-446655440001",
+				},
+			},
+		}, body)
+
+		fixture(w, r)
+	})
+
+	client, cleanup := newOnCallTeamTestClient(t, mux)
+	defer cleanup()
+
+	team, err := client.OnCallTeams.UpdateRotationOrder(context.Background(), UpdateOnCallRotationOrderReq{
+		RotationUuids: []uuid.UUID{
+			uuid.MustParse("660e8400-e29b-41d4-a716-446655440002"),
+			uuid.MustParse("660e8400-e29b-41d4-a716-446655440001"),
+		},
+	}, UpdateOnCallRotationOrderParams{UUID: testOnCallTeamID})
+
+	require.NoError(t, err)
+	require.NotNil(t, team)
+	assert.Equal(t, testOnCallTeamID, team.UUID)
+	require.Len(t, team.Rotations, 2)
+	assert.Equal(t, uuid.MustParse("660e8400-e29b-41d4-a716-446655440002"), team.Rotations[0].UUID)
+	assert.Equal(t, 0, team.Rotations[0].Position)
+	assert.Equal(t, uuid.MustParse("660e8400-e29b-41d4-a716-446655440001"), team.Rotations[1].UUID)
+	assert.Equal(t, 1, team.Rotations[1].Position)
+	first, ok := team.Rotation.Get()
+	require.True(t, ok)
+	assert.Equal(t, team.Rotations[0].UUID, first.UUID)
+}
+
+func TestOnCallTeamService_UpdateRotationOrder_Errors(t *testing.T) {
+	unprocessableEntityHandler := func(t *testing.T) http.HandlerFunc {
+		t.Helper()
+		return testutil.JSONFixtureHandler(t, "testdata/on_call_team_update_rotation_order_unprocessable_entity_error.json", testutil.WithStatus(http.StatusUnprocessableEntity))
+	}
+
+	tests := []onCallTeamErrorCase{
+		{name: "bad request error", handler: onCallTeamBadRequestHandler, wantAPIErr: onCallTeamBadRequestErr},
+		{name: "unauthorized error", handler: testutil.UnauthorizedHandler, wantAPIErr: onCallTeamUnauthorizedErr},
+		{name: "forbidden error", handler: testutil.ForbiddenHandler, wantAPIErr: &APIError{StatusCode: http.StatusForbidden, Messages: []string{"Forbidden. The API key is read only and cannot be used for requests other than GET."}}},
+		{name: "payment required error", handler: testutil.PaymentRequiredHandler, wantAPIErr: onCallTeamPaymentRequiredErr},
+		{name: "not found error", handler: testutil.NotFoundHandler, wantAPIErr: onCallTeamNotFoundErr},
+		{name: "unprocessable entity error", handler: unprocessableEntityHandler, wantAPIErr: &APIError{StatusCode: http.StatusUnprocessableEntity, Messages: []string{"Rotation uuids must contain every rotation of the team exactly once"}}},
+		{name: "server error", handler: onCallTeamServerErrorHandler, wantAPIErr: nil},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			mux := http.NewServeMux()
+			mux.HandleFunc(testOnCallTeamPath+"/rotation_order", tt.handler(t))
+
+			client, cleanup := newOnCallTeamTestClient(t, mux)
+			defer cleanup()
+
+			team, err := client.OnCallTeams.UpdateRotationOrder(context.Background(), UpdateOnCallRotationOrderReq{
+				RotationUuids: []uuid.UUID{testOnCallRotationID},
+			}, UpdateOnCallRotationOrderParams{UUID: testOnCallTeamID})
+
+			require.Error(t, err)
+			assert.Nil(t, team)
+			assertAPIError(t, err, tt.wantAPIErr, "waroom: reorder on-call team rotations:")
+		})
+	}
+}
