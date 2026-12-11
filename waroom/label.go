@@ -50,6 +50,8 @@ func (s *LabelService) Create(ctx context.Context, req CreateServiceLabelReq, pa
 		return &res.Label, nil
 	case *gen.CreateServiceLabelUnauthorized:
 		return nil, fmt.Errorf("waroom: create service label: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.CreateServiceLabelForbidden:
+		return nil, fmt.Errorf("waroom: create service label: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.CreateServiceLabelNotFound:
 		return nil, fmt.Errorf("waroom: create service label: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.CreateServiceLabelUnprocessableEntity:
@@ -72,6 +74,8 @@ func (s *LabelService) Update(ctx context.Context, req UpdateServiceLabelReq, pa
 		return &res.Label, nil
 	case *gen.UpdateServiceLabelUnauthorized:
 		return nil, fmt.Errorf("waroom: update service label: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.UpdateServiceLabelForbidden:
+		return nil, fmt.Errorf("waroom: update service label: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.UpdateServiceLabelNotFound:
 		return nil, fmt.Errorf("waroom: update service label: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.UpdateServiceLabelUnprocessableEntity:
@@ -94,6 +98,8 @@ func (s *LabelService) Delete(ctx context.Context, params DeleteServiceLabelPara
 		return nil
 	case *gen.DeleteServiceLabelUnauthorized:
 		return fmt.Errorf("waroom: delete service label: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.DeleteServiceLabelForbidden:
+		return fmt.Errorf("waroom: delete service label: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.DeleteServiceLabelNotFound:
 		return fmt.Errorf("waroom: delete service label: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.DeleteServiceLabelPaymentRequired:
@@ -114,6 +120,8 @@ func (s *LabelService) UpdateIncidentLabels(ctx context.Context, req UpdateIncid
 		return res.Labels, nil
 	case *gen.UpdateIncidentLabelsUnauthorized:
 		return nil, fmt.Errorf("waroom: update incident labels: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.UpdateIncidentLabelsForbidden:
+		return nil, fmt.Errorf("waroom: update incident labels: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentLabelsNotFound:
 		return nil, fmt.Errorf("waroom: update incident labels: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.UpdateIncidentLabelsPaymentRequired:

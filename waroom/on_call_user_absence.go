@@ -71,6 +71,8 @@ func (s *OnCallUserAbsenceService) Create(ctx context.Context, req CreateOnCallU
 		return nil, fmt.Errorf("waroom: create on-call user absence: %w", &APIError{StatusCode: http.StatusBadRequest, Messages: optMessages(res.Error)})
 	case *gen.CreateOnCallUserAbsenceUnauthorized:
 		return nil, fmt.Errorf("waroom: create on-call user absence: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.CreateOnCallUserAbsenceForbidden:
+		return nil, fmt.Errorf("waroom: create on-call user absence: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.CreateOnCallUserAbsencePaymentRequired:
 		return nil, fmt.Errorf("waroom: create on-call user absence: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.CreateOnCallUserAbsenceNotFound:
@@ -97,6 +99,8 @@ func (s *OnCallUserAbsenceService) Update(ctx context.Context, req UpdateOnCallU
 		return nil, fmt.Errorf("waroom: update on-call user absence: %w", &APIError{StatusCode: http.StatusBadRequest, Messages: optMessages(res.Error)})
 	case *gen.UpdateOnCallUserAbsenceUnauthorized:
 		return nil, fmt.Errorf("waroom: update on-call user absence: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.UpdateOnCallUserAbsenceForbidden:
+		return nil, fmt.Errorf("waroom: update on-call user absence: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.UpdateOnCallUserAbsencePaymentRequired:
 		return nil, fmt.Errorf("waroom: update on-call user absence: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateOnCallUserAbsenceNotFound:
@@ -120,6 +124,8 @@ func (s *OnCallUserAbsenceService) Delete(ctx context.Context, params DeleteOnCa
 		return nil
 	case *gen.DeleteOnCallUserAbsenceUnauthorized:
 		return fmt.Errorf("waroom: delete on-call user absence: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.DeleteOnCallUserAbsenceForbidden:
+		return fmt.Errorf("waroom: delete on-call user absence: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.DeleteOnCallUserAbsencePaymentRequired:
 		return fmt.Errorf("waroom: delete on-call user absence: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.DeleteOnCallUserAbsenceNotFound:

@@ -9,7 +9,7 @@ import (
 // APIError represents an error response returned by the Waroom API server.
 // Transport-layer errors (connection or decode failures) are never APIErrors.
 type APIError struct {
-	StatusCode int      // 400, 401, 402, 404, or 422
+	StatusCode int      // 400, 401, 402, 403, 404, or 422
 	Messages   []string // normalized from the response body's error / errors field
 }
 

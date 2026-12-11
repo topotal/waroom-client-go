@@ -48,6 +48,8 @@ func (s *IncidentDescriptionTemplateService) Update(ctx context.Context, req Upd
 		return res, nil
 	case *gen.UpdateIncidentDescriptionTemplateUnauthorized:
 		return nil, fmt.Errorf("waroom: update incident description template: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.UpdateIncidentDescriptionTemplateForbidden:
+		return nil, fmt.Errorf("waroom: update incident description template: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentDescriptionTemplatePaymentRequired:
 		return nil, fmt.Errorf("waroom: update incident description template: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentDescriptionTemplateUnprocessableEntity:
@@ -68,6 +70,8 @@ func (s *IncidentDescriptionTemplateService) Delete(ctx context.Context) error {
 		return nil
 	case *gen.DeleteIncidentDescriptionTemplateUnauthorized:
 		return fmt.Errorf("waroom: delete incident description template: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.DeleteIncidentDescriptionTemplateForbidden:
+		return fmt.Errorf("waroom: delete incident description template: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.DeleteIncidentDescriptionTemplatePaymentRequired:
 		return fmt.Errorf("waroom: delete incident description template: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.DeleteIncidentDescriptionTemplateUnprocessableEntity:

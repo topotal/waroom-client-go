@@ -93,6 +93,17 @@ func PaymentRequiredHandler(t *testing.T) http.HandlerFunc {
 	)
 }
 
+// ForbiddenHandler returns an HTTP handler that responds with a 403 Forbidden
+// error using the forbidden_error.json fixture.
+func ForbiddenHandler(t *testing.T) http.HandlerFunc {
+	t.Helper()
+	return JSONFixtureHandler(
+		t,
+		"testdata/forbidden_error.json",
+		WithStatus(http.StatusForbidden),
+	)
+}
+
 // UnprocessableEntityHandler returns an HTTP handler that responds with a 422 Unprocessable Entity
 // error using the unprocessable_entity_error.json fixture.
 func UnprocessableEntityHandler(t *testing.T) http.HandlerFunc {

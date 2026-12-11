@@ -52,6 +52,8 @@ func (s *ActionItemService) Create(ctx context.Context, req CreateActionItemReq,
 		return nil, fmt.Errorf("waroom: create incident action item: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.CreateIncidentActionItemUnauthorized:
 		return nil, fmt.Errorf("waroom: create incident action item: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.CreateIncidentActionItemForbidden:
+		return nil, fmt.Errorf("waroom: create incident action item: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.CreateIncidentActionItemPaymentRequired:
 		return nil, fmt.Errorf("waroom: create incident action item: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.CreateIncidentActionItemUnprocessableEntity:
@@ -94,6 +96,8 @@ func (s *ActionItemService) Update(ctx context.Context, req UpdateActionItemReq,
 		return nil, fmt.Errorf("waroom: update incident action item: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.UpdateIncidentActionItemUnauthorized:
 		return nil, fmt.Errorf("waroom: update incident action item: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.UpdateIncidentActionItemForbidden:
+		return nil, fmt.Errorf("waroom: update incident action item: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentActionItemPaymentRequired:
 		return nil, fmt.Errorf("waroom: update incident action item: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentActionItemUnprocessableEntity:
@@ -116,6 +120,8 @@ func (s *ActionItemService) Delete(ctx context.Context, params DeleteIncidentAct
 		return fmt.Errorf("waroom: delete incident action item: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.DeleteIncidentActionItemUnauthorized:
 		return fmt.Errorf("waroom: delete incident action item: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.DeleteIncidentActionItemForbidden:
+		return fmt.Errorf("waroom: delete incident action item: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.DeleteIncidentActionItemPaymentRequired:
 		return fmt.Errorf("waroom: delete incident action item: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	default:

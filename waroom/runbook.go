@@ -68,6 +68,8 @@ func (s *RunbookService) Create(ctx context.Context, req CreateRunbookReq) (*Cre
 		return &res.Runbook, nil
 	case *gen.CreateRunbookUnauthorized:
 		return nil, fmt.Errorf("waroom: create runbook: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.CreateRunbookForbidden:
+		return nil, fmt.Errorf("waroom: create runbook: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.CreateRunbookPaymentRequired:
 		return nil, fmt.Errorf("waroom: create runbook: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.CreateRunbookUnprocessableEntity:
@@ -90,6 +92,8 @@ func (s *RunbookService) Update(ctx context.Context, req UpdateRunbookReq, param
 		return nil, fmt.Errorf("waroom: update runbook: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.UpdateRunbookUnauthorized:
 		return nil, fmt.Errorf("waroom: update runbook: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.UpdateRunbookForbidden:
+		return nil, fmt.Errorf("waroom: update runbook: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.UpdateRunbookPaymentRequired:
 		return nil, fmt.Errorf("waroom: update runbook: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateRunbookUnprocessableEntity:
@@ -112,6 +116,8 @@ func (s *RunbookService) Delete(ctx context.Context, params DeleteRunbookParams)
 		return fmt.Errorf("waroom: delete runbook: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.DeleteRunbookUnauthorized:
 		return fmt.Errorf("waroom: delete runbook: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.DeleteRunbookForbidden:
+		return fmt.Errorf("waroom: delete runbook: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.DeleteRunbookPaymentRequired:
 		return fmt.Errorf("waroom: delete runbook: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.DeleteRunbookUnprocessableEntity:

@@ -64,6 +64,8 @@ func (s *OnCallEscalationPolicyService) Create(ctx context.Context, req CreateOn
 		return nil, fmt.Errorf("waroom: create on-call escalation policy: %w", &APIError{StatusCode: http.StatusBadRequest, Messages: optMessages(res.Error)})
 	case *gen.CreateOnCallEscalationPolicyUnauthorized:
 		return nil, fmt.Errorf("waroom: create on-call escalation policy: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.CreateOnCallEscalationPolicyForbidden:
+		return nil, fmt.Errorf("waroom: create on-call escalation policy: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.CreateOnCallEscalationPolicyPaymentRequired:
 		return nil, fmt.Errorf("waroom: create on-call escalation policy: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.CreateOnCallEscalationPolicyUnprocessableEntity:
@@ -86,6 +88,8 @@ func (s *OnCallEscalationPolicyService) Update(ctx context.Context, req UpdateOn
 		return nil, fmt.Errorf("waroom: update on-call escalation policy: %w", &APIError{StatusCode: http.StatusBadRequest, Messages: optMessages(res.Error)})
 	case *gen.UpdateOnCallEscalationPolicyUnauthorized:
 		return nil, fmt.Errorf("waroom: update on-call escalation policy: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.UpdateOnCallEscalationPolicyForbidden:
+		return nil, fmt.Errorf("waroom: update on-call escalation policy: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.UpdateOnCallEscalationPolicyPaymentRequired:
 		return nil, fmt.Errorf("waroom: update on-call escalation policy: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateOnCallEscalationPolicyNotFound:
@@ -108,6 +112,8 @@ func (s *OnCallEscalationPolicyService) Delete(ctx context.Context, params Delet
 		return nil
 	case *gen.DeleteOnCallEscalationPolicyUnauthorized:
 		return fmt.Errorf("waroom: delete on-call escalation policy: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.DeleteOnCallEscalationPolicyForbidden:
+		return fmt.Errorf("waroom: delete on-call escalation policy: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.DeleteOnCallEscalationPolicyPaymentRequired:
 		return fmt.Errorf("waroom: delete on-call escalation policy: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.DeleteOnCallEscalationPolicyNotFound:

@@ -72,6 +72,8 @@ func (s *UserService) Invite(ctx context.Context, req InviteUsersReq) ([]Invited
 		return nil, fmt.Errorf("waroom: invite users: %w", &APIError{StatusCode: http.StatusBadRequest, Messages: optMessages(res.Error)})
 	case *gen.InviteUsersUnauthorized:
 		return nil, fmt.Errorf("waroom: invite users: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.InviteUsersForbidden:
+		return nil, fmt.Errorf("waroom: invite users: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.InviteUsersPaymentRequired:
 		return nil, fmt.Errorf("waroom: invite users: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.InviteUsersConflict:
