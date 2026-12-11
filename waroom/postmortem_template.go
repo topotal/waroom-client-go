@@ -48,6 +48,8 @@ func (s *PostmortemTemplateService) Create(ctx context.Context, req CreatePostmo
 		return &res.PostmortemTemplate, nil
 	case *gen.CreatePostmortemTemplateUnauthorized:
 		return nil, fmt.Errorf("waroom: create postmortem template: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.CreatePostmortemTemplateForbidden:
+		return nil, fmt.Errorf("waroom: create postmortem template: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.CreatePostmortemTemplatePaymentRequired:
 		return nil, fmt.Errorf("waroom: create postmortem template: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.CreatePostmortemTemplateUnprocessableEntity:
@@ -90,6 +92,8 @@ func (s *PostmortemTemplateService) Update(ctx context.Context, req UpdatePostmo
 		return nil, fmt.Errorf("waroom: update postmortem template: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.UpdatePostmortemTemplateByUuidUnauthorized:
 		return nil, fmt.Errorf("waroom: update postmortem template: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.UpdatePostmortemTemplateByUuidForbidden:
+		return nil, fmt.Errorf("waroom: update postmortem template: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.UpdatePostmortemTemplateByUuidPaymentRequired:
 		return nil, fmt.Errorf("waroom: update postmortem template: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdatePostmortemTemplateByUuidUnprocessableEntity:
@@ -112,6 +116,8 @@ func (s *PostmortemTemplateService) Delete(ctx context.Context, params DeletePos
 		return fmt.Errorf("waroom: delete postmortem template: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.DeletePostmortemTemplateByUuidUnauthorized:
 		return fmt.Errorf("waroom: delete postmortem template: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.DeletePostmortemTemplateByUuidForbidden:
+		return fmt.Errorf("waroom: delete postmortem template: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.DeletePostmortemTemplateByUuidPaymentRequired:
 		return fmt.Errorf("waroom: delete postmortem template: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	default:

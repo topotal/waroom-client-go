@@ -50,6 +50,8 @@ func (s *RunbookRuleService) Create(ctx context.Context, req CreateRunbookRuleRe
 		return res, nil
 	case *gen.CreateServiceRunbookRuleUnauthorized:
 		return nil, fmt.Errorf("waroom: create service runbook rule: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.CreateServiceRunbookRuleForbidden:
+		return nil, fmt.Errorf("waroom: create service runbook rule: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.CreateServiceRunbookRuleNotFound:
 		return nil, fmt.Errorf("waroom: create service runbook rule: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.CreateServiceRunbookRuleUnprocessableEntity:
@@ -72,6 +74,8 @@ func (s *RunbookRuleService) Update(ctx context.Context, req UpdateRunbookRuleRe
 		return res, nil
 	case *gen.UpdateServiceRunbookRuleUnauthorized:
 		return nil, fmt.Errorf("waroom: update service runbook rule: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.UpdateServiceRunbookRuleForbidden:
+		return nil, fmt.Errorf("waroom: update service runbook rule: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.UpdateServiceRunbookRuleNotFound:
 		return nil, fmt.Errorf("waroom: update service runbook rule: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.UpdateServiceRunbookRuleUnprocessableEntity:
@@ -94,6 +98,8 @@ func (s *RunbookRuleService) Delete(ctx context.Context, params DeleteServiceRun
 		return nil
 	case *gen.DeleteServiceRunbookRuleUnauthorized:
 		return fmt.Errorf("waroom: delete service runbook rule: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.DeleteServiceRunbookRuleForbidden:
+		return fmt.Errorf("waroom: delete service runbook rule: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.DeleteServiceRunbookRuleNotFound:
 		return fmt.Errorf("waroom: delete service runbook rule: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.DeleteServiceRunbookRulePaymentRequired:

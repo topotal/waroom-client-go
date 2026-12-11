@@ -63,6 +63,8 @@ func (s *OnCallTriggerService) Create(ctx context.Context, req CreateOnCallTrigg
 		return nil, fmt.Errorf("waroom: create on-call trigger: %w", &APIError{StatusCode: http.StatusBadRequest, Messages: optMessages(res.Error)})
 	case *gen.CreateOnCallTriggerUnauthorized:
 		return nil, fmt.Errorf("waroom: create on-call trigger: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.CreateOnCallTriggerForbidden:
+		return nil, fmt.Errorf("waroom: create on-call trigger: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.CreateOnCallTriggerPaymentRequired:
 		return nil, fmt.Errorf("waroom: create on-call trigger: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.CreateOnCallTriggerUnprocessableEntity:
@@ -87,6 +89,8 @@ func (s *OnCallTriggerService) Update(ctx context.Context, req UpdateOnCallTrigg
 		return nil, fmt.Errorf("waroom: update on-call trigger: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.UpdateOnCallTriggerUnauthorized:
 		return nil, fmt.Errorf("waroom: update on-call trigger: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.UpdateOnCallTriggerForbidden:
+		return nil, fmt.Errorf("waroom: update on-call trigger: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.UpdateOnCallTriggerPaymentRequired:
 		return nil, fmt.Errorf("waroom: update on-call trigger: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateOnCallTriggerUnprocessableEntity:
@@ -109,6 +113,8 @@ func (s *OnCallTriggerService) Delete(ctx context.Context, params DeleteOnCallTr
 		return fmt.Errorf("waroom: delete on-call trigger: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.DeleteOnCallTriggerUnauthorized:
 		return fmt.Errorf("waroom: delete on-call trigger: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.DeleteOnCallTriggerForbidden:
+		return fmt.Errorf("waroom: delete on-call trigger: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.DeleteOnCallTriggerPaymentRequired:
 		return fmt.Errorf("waroom: delete on-call trigger: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	default:

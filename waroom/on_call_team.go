@@ -68,6 +68,8 @@ func (s *OnCallTeamService) Create(ctx context.Context, req CreateOnCallTeamReq)
 		return nil, fmt.Errorf("waroom: create on-call team: %w", &APIError{StatusCode: http.StatusBadRequest, Messages: optMessages(res.Error)})
 	case *gen.CreateOnCallTeamUnauthorized:
 		return nil, fmt.Errorf("waroom: create on-call team: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.CreateOnCallTeamForbidden:
+		return nil, fmt.Errorf("waroom: create on-call team: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.CreateOnCallTeamPaymentRequired:
 		return nil, fmt.Errorf("waroom: create on-call team: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.CreateOnCallTeamUnprocessableEntity:
@@ -95,6 +97,8 @@ func (s *OnCallTeamService) Update(ctx context.Context, req UpdateOnCallTeamReq,
 		return nil, fmt.Errorf("waroom: update on-call team: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.UpdateOnCallTeamUnauthorized:
 		return nil, fmt.Errorf("waroom: update on-call team: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.UpdateOnCallTeamForbidden:
+		return nil, fmt.Errorf("waroom: update on-call team: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.UpdateOnCallTeamPaymentRequired:
 		return nil, fmt.Errorf("waroom: update on-call team: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateOnCallTeamUnprocessableEntity:
@@ -119,6 +123,8 @@ func (s *OnCallTeamService) Delete(ctx context.Context, params DeleteOnCallTeamP
 		return fmt.Errorf("waroom: delete on-call team: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.DeleteOnCallTeamUnauthorized:
 		return fmt.Errorf("waroom: delete on-call team: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.DeleteOnCallTeamForbidden:
+		return fmt.Errorf("waroom: delete on-call team: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.DeleteOnCallTeamPaymentRequired:
 		return fmt.Errorf("waroom: delete on-call team: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.DeleteOnCallTeamUnprocessableEntity:

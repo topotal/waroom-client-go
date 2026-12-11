@@ -99,6 +99,8 @@ func (s *IncidentService) Create(ctx context.Context, req CreateIncidentReq) (*C
 		return nil, fmt.Errorf("waroom: create incident: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.CreateIncidentUnauthorized:
 		return nil, fmt.Errorf("waroom: create incident: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.CreateIncidentForbidden:
+		return nil, fmt.Errorf("waroom: create incident: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.CreateIncidentPaymentRequired:
 		return nil, fmt.Errorf("waroom: create incident: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.CreateIncidentUnprocessableEntity:
@@ -121,6 +123,8 @@ func (s *IncidentService) Update(ctx context.Context, req UpdateIncidentReq, par
 		return nil, fmt.Errorf("waroom: update incident: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.UpdateIncidentUnauthorized:
 		return nil, fmt.Errorf("waroom: update incident: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.UpdateIncidentForbidden:
+		return nil, fmt.Errorf("waroom: update incident: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentPaymentRequired:
 		return nil, fmt.Errorf("waroom: update incident: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentUnprocessableEntity:
@@ -143,6 +147,8 @@ func (s *IncidentService) Delete(ctx context.Context, params DeleteIncidentParam
 		return fmt.Errorf("waroom: delete incident: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.DeleteIncidentUnauthorized:
 		return fmt.Errorf("waroom: delete incident: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.DeleteIncidentForbidden:
+		return fmt.Errorf("waroom: delete incident: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.DeleteIncidentPaymentRequired:
 		return fmt.Errorf("waroom: delete incident: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	default:
@@ -165,6 +171,8 @@ func (s *IncidentService) UpdateStatus(ctx context.Context, req UpdateIncidentSt
 		return nil, fmt.Errorf("waroom: update incident status: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.UpdateIncidentStatusUnauthorized:
 		return nil, fmt.Errorf("waroom: update incident status: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.UpdateIncidentStatusForbidden:
+		return nil, fmt.Errorf("waroom: update incident status: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentStatusPaymentRequired:
 		return nil, fmt.Errorf("waroom: update incident status: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	default:
@@ -187,6 +195,8 @@ func (s *IncidentService) UpdateSeverity(ctx context.Context, req UpdateIncident
 		return nil, fmt.Errorf("waroom: update incident severity: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.UpdateIncidentSeverityUnauthorized:
 		return nil, fmt.Errorf("waroom: update incident severity: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.UpdateIncidentSeverityForbidden:
+		return nil, fmt.Errorf("waroom: update incident severity: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentSeverityPaymentRequired:
 		return nil, fmt.Errorf("waroom: update incident severity: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	default:
@@ -209,6 +219,8 @@ func (s *IncidentService) UpdateCommander(ctx context.Context, req UpdateInciden
 		return nil, fmt.Errorf("waroom: update incident commander: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.UpdateIncidentCommanderUnauthorized:
 		return nil, fmt.Errorf("waroom: update incident commander: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.UpdateIncidentCommanderForbidden:
+		return nil, fmt.Errorf("waroom: update incident commander: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentCommanderPaymentRequired:
 		return nil, fmt.Errorf("waroom: update incident commander: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentCommanderUnprocessableEntity:
@@ -233,6 +245,8 @@ func (s *IncidentService) UpdateResponders(ctx context.Context, req UpdateIncide
 		return nil, fmt.Errorf("waroom: update incident responders: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.UpdateIncidentRespondersUnauthorized:
 		return nil, fmt.Errorf("waroom: update incident responders: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.UpdateIncidentRespondersForbidden:
+		return nil, fmt.Errorf("waroom: update incident responders: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentRespondersPaymentRequired:
 		return nil, fmt.Errorf("waroom: update incident responders: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	case *gen.UpdateIncidentRespondersUnprocessableEntity:
@@ -257,6 +271,8 @@ func (s *IncidentService) CreateMetrics(ctx context.Context, req CreateIncidentM
 		return nil, fmt.Errorf("waroom: create incident metrics: %w", &APIError{StatusCode: http.StatusNotFound, Messages: optMessages(res.Error)})
 	case *gen.CreateIncidentMetricsUnauthorized:
 		return nil, fmt.Errorf("waroom: create incident metrics: %w", &APIError{StatusCode: http.StatusUnauthorized, Messages: res.Errors})
+	case *gen.CreateIncidentMetricsForbidden:
+		return nil, fmt.Errorf("waroom: create incident metrics: %w", &APIError{StatusCode: http.StatusForbidden, Messages: []string{res.Error}})
 	case *gen.CreateIncidentMetricsPaymentRequired:
 		return nil, fmt.Errorf("waroom: create incident metrics: %w", &APIError{StatusCode: http.StatusPaymentRequired, Messages: []string{res.Error}})
 	default:
