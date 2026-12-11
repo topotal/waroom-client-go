@@ -21,6 +21,10 @@ type CreateOnCallRotationOverrideRes interface {
 	createOnCallRotationOverrideRes()
 }
 
+type CreateOnCallRotationRes interface {
+	createOnCallRotationRes()
+}
+
 type CreateOnCallTeamRes interface {
 	createOnCallTeamRes()
 }
@@ -79,6 +83,10 @@ type DeleteOnCallEscalationPolicyRes interface {
 
 type DeleteOnCallRotationOverrideRes interface {
 	deleteOnCallRotationOverrideRes()
+}
+
+type DeleteOnCallRotationRes interface {
+	deleteOnCallRotationRes()
 }
 
 type DeleteOnCallTeamRes interface {
@@ -147,6 +155,10 @@ type GetOnCallEscalationPolicyScheduleRes interface {
 
 type GetOnCallRotationOverrideRes interface {
 	getOnCallRotationOverrideRes()
+}
+
+type GetOnCallRotationRes interface {
+	getOnCallRotationRes()
 }
 
 type GetOnCallSessionRes interface {
@@ -313,8 +325,16 @@ type UpdateOnCallEscalationPolicyRes interface {
 	updateOnCallEscalationPolicyRes()
 }
 
+type UpdateOnCallRotationOrderRes interface {
+	updateOnCallRotationOrderRes()
+}
+
 type UpdateOnCallRotationOverrideRes interface {
 	updateOnCallRotationOverrideRes()
+}
+
+type UpdateOnCallRotationRes interface {
+	updateOnCallRotationRes()
 }
 
 type UpdateOnCallTeamRes interface {

@@ -2,7 +2,7 @@
 openapi: 3.1.0
 info:
   title: Waroom V0 Public API
-  version: 0.6.0
+  version: 0.7.0
   description: Public API for Waroom incident management
 servers:
 - url: https://api.app.waroom.com
@@ -188,6 +188,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '422':
           description: Validation error
           content:
@@ -238,6 +250,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -578,6 +602,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -945,6 +981,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -1001,6 +1049,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -1102,6 +1162,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -1185,6 +1257,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -1340,6 +1424,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -1429,6 +1525,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -1765,6 +1873,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -2087,6 +2207,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -2150,6 +2282,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -2247,6 +2391,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -2365,6 +2521,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -2457,6 +2625,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -2663,6 +2843,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -2835,6 +3027,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -2893,6 +3097,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -3046,6 +3262,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -3104,6 +3332,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -3347,6 +3587,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -3467,6 +3719,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -3529,6 +3793,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -3801,6 +4077,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -3938,6 +4226,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -4000,6 +4300,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -4562,6 +4874,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '422':
           description: Validation error
           content:
@@ -4851,6 +5175,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -4906,6 +5242,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -5018,6 +5366,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -5231,6 +5591,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '422':
           description: Validation error
           content:
@@ -5433,6 +5805,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -5489,6 +5873,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -5703,6 +6099,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '422':
           description: Validation error
           content:
@@ -5890,6 +6298,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -5946,6 +6366,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -6087,6 +6519,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '422':
           description: Validation error
           content:
@@ -6128,6 +6572,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -6424,6 +6880,18 @@ paths:
         '402':
           description: Payment required. The V0 Public API is not available on the
             Free plan.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -7004,6 +7472,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '422':
           description: 'Validation error.
 
@@ -7476,6 +7956,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -7538,6 +8030,18 @@ paths:
           description: Payment required. The on-call API requires the on-call plan
             or the on-call option, or the plan's limit (teams, escalation policies
             or responders) has been reached.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -8685,9 +9189,9 @@ paths:
       - On-Call
       operationId: createOnCallTeam
       summary: Create an on-call team
-      description: 'オンコールのチームを、ローテーションつきで作る。
-
-        '
+      description: |
+        オンコールのチームを作る。rotations を省略するか空の配列にすると、ローテーション 0 件のチームを作る
+        （ローテーションは POST /api/v0/on_call/teams/{uuid}/rotations で 1 件ずつ足せる）。
       security:
       - bearerAuth: []
       requestBody:
@@ -8704,7 +9208,6 @@ paths:
                   required:
                   - name
                   - color
-                  - rotations
                   properties:
                     name:
                       type: string
@@ -8713,8 +9216,7 @@ paths:
                       description: 色（6 桁の 16 進数、# なし）
                     rotations:
                       type: array
-                      minItems: 1
-                      description: 'ローテーション。1 つ以上必要で、配列の順が並び順になる
+                      description: 'ローテーション。配列の順が並び順になる。省略するか空の配列なら 0 件
 
                         '
                       items:
@@ -9385,6 +9887,18 @@ paths:
           description: Payment required. The on-call API requires the on-call plan
             or the on-call option, or the plan's limit (teams, escalation policies
             or responders) has been reached.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -10797,6 +11311,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -10863,6 +11389,1113 @@ paths:
           description: Payment required. The on-call API requires the on-call plan
             or the on-call option, or the plan's limit (teams, escalation policies
             or responders) has been reached.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '422':
+          description: 'Validation error.
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+  "/api/v0/on_call/teams/{uuid}/rotations":
+    post:
+      tags:
+      - On-Call
+      operationId: createOnCallRotation
+      summary: Add a rotation to an on-call team
+      description: |
+        チームにローテーションを 1 件足す。並び順はチームの末尾になる。
+        並び順を変えるときは PUT /api/v0/on_call/teams/{uuid}/rotation_order を使う。
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: uuid
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: On-call team UUID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - rotation
+              properties:
+                rotation:
+                  type: object
+                  required:
+                  - timezone
+                  - started_at
+                  - shift_handoff_time
+                  description: 'チームに足すローテーションの入力。並び順はチームの末尾になる
+
+                    '
+                  properties:
+                    timezone:
+                      type: string
+                      description: ローテーションの基準になるタイムゾーン（IANA 形式。例 Asia/Tokyo）
+                    started_at:
+                      type: string
+                      description: |
+                        最初のシフトの基準日時（ISO 8601）。shift_handoff_wday / shift_handoff_time に合わせて補正して保存する。
+                        interval_days が 7 の倍数のときは、この日時以前で直近の交代の曜日・時刻に、それ以外は同じ日の交代の時刻にする
+                    shift_handoff_time:
+                      type: string
+                      description: 交代の時刻（HH:MM）。timezone における時刻
+                    shift_handoff_wday:
+                      type:
+                      - integer
+                      - 'null'
+                      description: 交代の曜日（0 が日曜、6 が土曜）。interval_days が 7 の倍数のときは必須
+                    interval_days:
+                      type: integer
+                      minimum: 1
+                      maximum: 14
+                      description: 交代の間隔（日数、1〜14）。省略すると 7
+                    participants:
+                      type: array
+                      description: |
+                        参加者。送ると丸ごと置き換える（空の配列なら参加者なし）。省略すると、作成では参加者なし、更新では今の参加者のまま。
+                        電話番号の確認が済んでいるユーザーだけを指定できる
+                      items:
+                        type: object
+                        required:
+                        - user_sub
+                        - position
+                        properties:
+                          user_sub:
+                            type: string
+                            description: ユーザーの sub（GET /api/v0/users で調べられる）
+                          position:
+                            type: integer
+                            description: 当番の順番（0 から）
+                    time_slots:
+                      type: array
+                      description: '有効な曜日・時間。送ると丸ごと置き換える（空の配列なら、いつでも有効）。省略すると、作成ではいつでも有効、更新では今のまま
+
+                        '
+                      items:
+                        type: object
+                        required:
+                        - day_of_week
+                        - start_time
+                        - end_time
+                        properties:
+                          day_of_week:
+                            type: integer
+                            description: 0 が日曜、6 が土曜
+                          start_time:
+                            type: string
+                            description: 開始時刻（HH:MM）
+                          end_time:
+                            type: string
+                            description: 終了時刻（HH:MM）。start_time より前なら翌日まで続く。23:59
+                              は日末までを含む
+      responses:
+        '201':
+          description: Rotation created
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - rotation
+                properties:
+                  rotation:
+                    description: 'ローテーション 1 件。チームのレスポンスのローテーションに、属するチームの uuid を足したもの
+
+                      '
+                    allOf:
+                    - type: object
+                      required:
+                      - uuid
+                      - position
+                      - timezone
+                      - started_at
+                      - interval_days
+                      - shift_handoff_wday
+                      - shift_handoff_time
+                      - time_slots
+                      - participants
+                      - on_duty_participant
+                      properties:
+                        uuid:
+                          type: string
+                          format: uuid
+                        position:
+                          type: integer
+                          minimum: 0
+                          description: 同じチームの中の並び順。有効な時間が重なったときは小さい方のローテーションの当番が呼ばれる
+                        timezone:
+                          type: string
+                          description: ローテーションの基準になるタイムゾーン（IANA 形式）。started_at のオフセットもこれに従う
+                        started_at:
+                          type: string
+                          format: date-time
+                          description: 最初のシフトが始まった日時。ここから引き継ぎの曜日と時刻が決まる
+                        interval_days:
+                          type: integer
+                          minimum: 1
+                          maximum: 14
+                          description: 交代の間隔（日数）。started_at から interval_days 日ごとに次の参加者へ引き継ぐ。7
+                            なら毎週
+                        shift_handoff_wday:
+                          type:
+                          - integer
+                          - 'null'
+                          minimum: 0
+                          maximum: 6
+                          description: |
+                            引き継ぎの曜日。0 が日曜、6 が土曜。
+                            interval_days が 7 の倍数でないときは、引き継ぎの曜日が毎回変わるため null になる
+                        shift_handoff_time:
+                          type: string
+                          description: 引き継ぎの時刻（HH:MM）。timezone における時刻
+                        time_slots:
+                          type: array
+                          description: |
+                            このローテーションが有効な曜日・時間。day_of_week、start_time の昇順。
+                            空のときはいつでも有効
+                          items:
+                            type: object
+                            required:
+                            - uuid
+                            - day_of_week
+                            - start_time
+                            - end_time
+                            properties:
+                              uuid:
+                                type: string
+                                format: uuid
+                              day_of_week:
+                                type: integer
+                                minimum: 0
+                                maximum: 6
+                                description: 0 が日曜、6 が土曜
+                              start_time:
+                                type: string
+                                description: 開始時刻（HH:MM）。ローテーションの timezone における時刻
+                              end_time:
+                                type: string
+                                description: |
+                                  終了時刻（HH:MM）。ローテーションの timezone における時刻。
+                                  start_time より前の値のときは翌日まで続く時間帯を表す（例 22:00-02:00）。
+                                  23:59 は日末（翌日 00:00 の直前）までを含む。
+                        participants:
+                          type: array
+                          description: position の昇順
+                          items:
+                            type: object
+                            required:
+                            - uuid
+                            - position
+                            - role
+                            - absent
+                            - user
+                            properties:
+                              uuid:
+                                type: string
+                                format: uuid
+                              position:
+                                type:
+                                - integer
+                                - 'null'
+                                description: ローテーションの順番。0 から始まる。代役（role が substitute）は順番を持たないので
+                                  null
+                              role:
+                                type: string
+                                enum:
+                                - member
+                                - substitute
+                                description: |
+                                  member: ローテーションの順番に入るメンバー。
+                                  substitute: 代役として登録された期間だけ当番になる人。on_duty_participant にだけ現れ、participants には含まれない
+                              absent:
+                                type: boolean
+                                description: 現在、不在として登録されているかどうか
+                              user:
+                                type: object
+                                required:
+                                - sub
+                                - nickname
+                                - picture
+                                - status
+                                - slack_user
+                                - phone_verified
+                                - created_at
+                                properties:
+                                  sub:
+                                    type: string
+                                  nickname:
+                                    type: string
+                                  picture:
+                                    type: string
+                                  status:
+                                    type: string
+                                    enum:
+                                    - active
+                                    - inactive
+                                    - invited
+                                    - invitation_pending
+                                    - invitation_failed
+                                    - deactivated
+                                  slack_user:
+                                    oneOf:
+                                    - type: object
+                                      required:
+                                      - key
+                                      properties:
+                                        key:
+                                          type: string
+                                    - type: 'null'
+                                  phone_verified:
+                                    type: boolean
+                                    description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                                  created_at:
+                                    type: string
+                                    format: date-time
+                        on_duty_participant:
+                          description: |
+                            現在の当番。次の場合は null になる。
+                            参加者が全員不在のとき / ローテーションがまだ始まっていないとき / 参加者が 1 人もいないとき /
+                            今がこのローテーションの有効な曜日・時間（time_slots）の外のとき。
+                            participants のいずれかと同じ要素が入るため、absent は常に false になる。
+                          oneOf:
+                          - type: object
+                            required:
+                            - uuid
+                            - position
+                            - role
+                            - absent
+                            - user
+                            properties:
+                              uuid:
+                                type: string
+                                format: uuid
+                              position:
+                                type:
+                                - integer
+                                - 'null'
+                                description: ローテーションの順番。0 から始まる。代役（role が substitute）は順番を持たないので
+                                  null
+                              role:
+                                type: string
+                                enum:
+                                - member
+                                - substitute
+                                description: |
+                                  member: ローテーションの順番に入るメンバー。
+                                  substitute: 代役として登録された期間だけ当番になる人。on_duty_participant にだけ現れ、participants には含まれない
+                              absent:
+                                type: boolean
+                                description: 現在、不在として登録されているかどうか
+                              user:
+                                type: object
+                                required:
+                                - sub
+                                - nickname
+                                - picture
+                                - status
+                                - slack_user
+                                - phone_verified
+                                - created_at
+                                properties:
+                                  sub:
+                                    type: string
+                                  nickname:
+                                    type: string
+                                  picture:
+                                    type: string
+                                  status:
+                                    type: string
+                                    enum:
+                                    - active
+                                    - inactive
+                                    - invited
+                                    - invitation_pending
+                                    - invitation_failed
+                                    - deactivated
+                                  slack_user:
+                                    oneOf:
+                                    - type: object
+                                      required:
+                                      - key
+                                      properties:
+                                        key:
+                                          type: string
+                                    - type: 'null'
+                                  phone_verified:
+                                    type: boolean
+                                    description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                                  created_at:
+                                    type: string
+                                    format: date-time
+                          - type: 'null'
+                    - type: object
+                      required:
+                      - team_uuid
+                      properties:
+                        team_uuid:
+                          type: string
+                          format: uuid
+                          description: ローテーションが属するチームの uuid
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+        '402':
+          description: Payment required. The on-call API requires the on-call plan
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '422':
+          description: 'Validation error.
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+  "/api/v0/on_call/teams/{uuid}/rotation_order":
+    put:
+      tags:
+      - On-Call
+      operationId: updateOnCallRotationOrder
+      summary: Reorder the rotations of an on-call team
+      description: |
+        チームのローテーションの並び順だけを変える。ローテーションの追加・削除や、参加者・有効な時間帯の変更はしない。
+        並び順は、有効な時間が重なったときの優先順になる（position が小さい方の当番が呼ばれる）。
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: uuid
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: On-call team UUID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - rotation_order
+              properties:
+                rotation_order:
+                  type: object
+                  required:
+                  - rotation_uuids
+                  properties:
+                    rotation_uuids:
+                      type: array
+                      description: |
+                        チームの全てのローテーションの uuid を、新しい並び順で 1 回ずつ入れる。
+                        過不足や重複があるとき（ほかのチームのローテーションの uuid を含むときも）は 422 になり、並び順は変わらない
+                      items:
+                        type: string
+                        format: uuid
+      responses:
+        '200':
+          description: Rotations reordered
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - team
+                properties:
+                  team:
+                    type: object
+                    required:
+                    - uuid
+                    - name
+                    - color
+                    - rotation
+                    - rotations
+                    - on_duty_participant
+                    properties:
+                      uuid:
+                        type: string
+                        format: uuid
+                      name:
+                        type: string
+                      color:
+                        type: string
+                        description: 6 桁の 16 進数（# なし）
+                      rotation:
+                        description: |
+                          並び順（position）が最初のローテーション。ローテーションが設定されていないチームでは null になる。
+                          1 つのチームに複数のローテーション（平日・土日など）を持てるため、すべてを扱うときは rotations を使う
+                        oneOf:
+                        - type: object
+                          required:
+                          - uuid
+                          - position
+                          - timezone
+                          - started_at
+                          - interval_days
+                          - shift_handoff_wday
+                          - shift_handoff_time
+                          - time_slots
+                          - participants
+                          - on_duty_participant
+                          properties:
+                            uuid:
+                              type: string
+                              format: uuid
+                            position:
+                              type: integer
+                              minimum: 0
+                              description: 同じチームの中の並び順。有効な時間が重なったときは小さい方のローテーションの当番が呼ばれる
+                            timezone:
+                              type: string
+                              description: ローテーションの基準になるタイムゾーン（IANA 形式）。started_at
+                                のオフセットもこれに従う
+                            started_at:
+                              type: string
+                              format: date-time
+                              description: 最初のシフトが始まった日時。ここから引き継ぎの曜日と時刻が決まる
+                            interval_days:
+                              type: integer
+                              minimum: 1
+                              maximum: 14
+                              description: 交代の間隔（日数）。started_at から interval_days 日ごとに次の参加者へ引き継ぐ。7
+                                なら毎週
+                            shift_handoff_wday:
+                              type:
+                              - integer
+                              - 'null'
+                              minimum: 0
+                              maximum: 6
+                              description: |
+                                引き継ぎの曜日。0 が日曜、6 が土曜。
+                                interval_days が 7 の倍数でないときは、引き継ぎの曜日が毎回変わるため null になる
+                            shift_handoff_time:
+                              type: string
+                              description: 引き継ぎの時刻（HH:MM）。timezone における時刻
+                            time_slots:
+                              type: array
+                              description: |
+                                このローテーションが有効な曜日・時間。day_of_week、start_time の昇順。
+                                空のときはいつでも有効
+                              items:
+                                type: object
+                                required:
+                                - uuid
+                                - day_of_week
+                                - start_time
+                                - end_time
+                                properties:
+                                  uuid:
+                                    type: string
+                                    format: uuid
+                                  day_of_week:
+                                    type: integer
+                                    minimum: 0
+                                    maximum: 6
+                                    description: 0 が日曜、6 が土曜
+                                  start_time:
+                                    type: string
+                                    description: 開始時刻（HH:MM）。ローテーションの timezone における時刻
+                                  end_time:
+                                    type: string
+                                    description: |
+                                      終了時刻（HH:MM）。ローテーションの timezone における時刻。
+                                      start_time より前の値のときは翌日まで続く時間帯を表す（例 22:00-02:00）。
+                                      23:59 は日末（翌日 00:00 の直前）までを含む。
+                            participants:
+                              type: array
+                              description: position の昇順
+                              items:
+                                type: object
+                                required:
+                                - uuid
+                                - position
+                                - role
+                                - absent
+                                - user
+                                properties:
+                                  uuid:
+                                    type: string
+                                    format: uuid
+                                  position:
+                                    type:
+                                    - integer
+                                    - 'null'
+                                    description: ローテーションの順番。0 から始まる。代役（role が substitute）は順番を持たないので
+                                      null
+                                  role:
+                                    type: string
+                                    enum:
+                                    - member
+                                    - substitute
+                                    description: |
+                                      member: ローテーションの順番に入るメンバー。
+                                      substitute: 代役として登録された期間だけ当番になる人。on_duty_participant にだけ現れ、participants には含まれない
+                                  absent:
+                                    type: boolean
+                                    description: 現在、不在として登録されているかどうか
+                                  user:
+                                    type: object
+                                    required:
+                                    - sub
+                                    - nickname
+                                    - picture
+                                    - status
+                                    - slack_user
+                                    - phone_verified
+                                    - created_at
+                                    properties:
+                                      sub:
+                                        type: string
+                                      nickname:
+                                        type: string
+                                      picture:
+                                        type: string
+                                      status:
+                                        type: string
+                                        enum:
+                                        - active
+                                        - inactive
+                                        - invited
+                                        - invitation_pending
+                                        - invitation_failed
+                                        - deactivated
+                                      slack_user:
+                                        oneOf:
+                                        - type: object
+                                          required:
+                                          - key
+                                          properties:
+                                            key:
+                                              type: string
+                                        - type: 'null'
+                                      phone_verified:
+                                        type: boolean
+                                        description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                                      created_at:
+                                        type: string
+                                        format: date-time
+                            on_duty_participant:
+                              description: |
+                                現在の当番。次の場合は null になる。
+                                参加者が全員不在のとき / ローテーションがまだ始まっていないとき / 参加者が 1 人もいないとき /
+                                今がこのローテーションの有効な曜日・時間（time_slots）の外のとき。
+                                participants のいずれかと同じ要素が入るため、absent は常に false になる。
+                              oneOf:
+                              - type: object
+                                required:
+                                - uuid
+                                - position
+                                - role
+                                - absent
+                                - user
+                                properties:
+                                  uuid:
+                                    type: string
+                                    format: uuid
+                                  position:
+                                    type:
+                                    - integer
+                                    - 'null'
+                                    description: ローテーションの順番。0 から始まる。代役（role が substitute）は順番を持たないので
+                                      null
+                                  role:
+                                    type: string
+                                    enum:
+                                    - member
+                                    - substitute
+                                    description: |
+                                      member: ローテーションの順番に入るメンバー。
+                                      substitute: 代役として登録された期間だけ当番になる人。on_duty_participant にだけ現れ、participants には含まれない
+                                  absent:
+                                    type: boolean
+                                    description: 現在、不在として登録されているかどうか
+                                  user:
+                                    type: object
+                                    required:
+                                    - sub
+                                    - nickname
+                                    - picture
+                                    - status
+                                    - slack_user
+                                    - phone_verified
+                                    - created_at
+                                    properties:
+                                      sub:
+                                        type: string
+                                      nickname:
+                                        type: string
+                                      picture:
+                                        type: string
+                                      status:
+                                        type: string
+                                        enum:
+                                        - active
+                                        - inactive
+                                        - invited
+                                        - invitation_pending
+                                        - invitation_failed
+                                        - deactivated
+                                      slack_user:
+                                        oneOf:
+                                        - type: object
+                                          required:
+                                          - key
+                                          properties:
+                                            key:
+                                              type: string
+                                        - type: 'null'
+                                      phone_verified:
+                                        type: boolean
+                                        description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                                      created_at:
+                                        type: string
+                                        format: date-time
+                              - type: 'null'
+                        - type: 'null'
+                      rotations:
+                        type: array
+                        description: チームのローテーション。position の昇順
+                        items:
+                          type: object
+                          required:
+                          - uuid
+                          - position
+                          - timezone
+                          - started_at
+                          - interval_days
+                          - shift_handoff_wday
+                          - shift_handoff_time
+                          - time_slots
+                          - participants
+                          - on_duty_participant
+                          properties:
+                            uuid:
+                              type: string
+                              format: uuid
+                            position:
+                              type: integer
+                              minimum: 0
+                              description: 同じチームの中の並び順。有効な時間が重なったときは小さい方のローテーションの当番が呼ばれる
+                            timezone:
+                              type: string
+                              description: ローテーションの基準になるタイムゾーン（IANA 形式）。started_at
+                                のオフセットもこれに従う
+                            started_at:
+                              type: string
+                              format: date-time
+                              description: 最初のシフトが始まった日時。ここから引き継ぎの曜日と時刻が決まる
+                            interval_days:
+                              type: integer
+                              minimum: 1
+                              maximum: 14
+                              description: 交代の間隔（日数）。started_at から interval_days 日ごとに次の参加者へ引き継ぐ。7
+                                なら毎週
+                            shift_handoff_wday:
+                              type:
+                              - integer
+                              - 'null'
+                              minimum: 0
+                              maximum: 6
+                              description: |
+                                引き継ぎの曜日。0 が日曜、6 が土曜。
+                                interval_days が 7 の倍数でないときは、引き継ぎの曜日が毎回変わるため null になる
+                            shift_handoff_time:
+                              type: string
+                              description: 引き継ぎの時刻（HH:MM）。timezone における時刻
+                            time_slots:
+                              type: array
+                              description: |
+                                このローテーションが有効な曜日・時間。day_of_week、start_time の昇順。
+                                空のときはいつでも有効
+                              items:
+                                type: object
+                                required:
+                                - uuid
+                                - day_of_week
+                                - start_time
+                                - end_time
+                                properties:
+                                  uuid:
+                                    type: string
+                                    format: uuid
+                                  day_of_week:
+                                    type: integer
+                                    minimum: 0
+                                    maximum: 6
+                                    description: 0 が日曜、6 が土曜
+                                  start_time:
+                                    type: string
+                                    description: 開始時刻（HH:MM）。ローテーションの timezone における時刻
+                                  end_time:
+                                    type: string
+                                    description: |
+                                      終了時刻（HH:MM）。ローテーションの timezone における時刻。
+                                      start_time より前の値のときは翌日まで続く時間帯を表す（例 22:00-02:00）。
+                                      23:59 は日末（翌日 00:00 の直前）までを含む。
+                            participants:
+                              type: array
+                              description: position の昇順
+                              items:
+                                type: object
+                                required:
+                                - uuid
+                                - position
+                                - role
+                                - absent
+                                - user
+                                properties:
+                                  uuid:
+                                    type: string
+                                    format: uuid
+                                  position:
+                                    type:
+                                    - integer
+                                    - 'null'
+                                    description: ローテーションの順番。0 から始まる。代役（role が substitute）は順番を持たないので
+                                      null
+                                  role:
+                                    type: string
+                                    enum:
+                                    - member
+                                    - substitute
+                                    description: |
+                                      member: ローテーションの順番に入るメンバー。
+                                      substitute: 代役として登録された期間だけ当番になる人。on_duty_participant にだけ現れ、participants には含まれない
+                                  absent:
+                                    type: boolean
+                                    description: 現在、不在として登録されているかどうか
+                                  user:
+                                    type: object
+                                    required:
+                                    - sub
+                                    - nickname
+                                    - picture
+                                    - status
+                                    - slack_user
+                                    - phone_verified
+                                    - created_at
+                                    properties:
+                                      sub:
+                                        type: string
+                                      nickname:
+                                        type: string
+                                      picture:
+                                        type: string
+                                      status:
+                                        type: string
+                                        enum:
+                                        - active
+                                        - inactive
+                                        - invited
+                                        - invitation_pending
+                                        - invitation_failed
+                                        - deactivated
+                                      slack_user:
+                                        oneOf:
+                                        - type: object
+                                          required:
+                                          - key
+                                          properties:
+                                            key:
+                                              type: string
+                                        - type: 'null'
+                                      phone_verified:
+                                        type: boolean
+                                        description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                                      created_at:
+                                        type: string
+                                        format: date-time
+                            on_duty_participant:
+                              description: |
+                                現在の当番。次の場合は null になる。
+                                参加者が全員不在のとき / ローテーションがまだ始まっていないとき / 参加者が 1 人もいないとき /
+                                今がこのローテーションの有効な曜日・時間（time_slots）の外のとき。
+                                participants のいずれかと同じ要素が入るため、absent は常に false になる。
+                              oneOf:
+                              - type: object
+                                required:
+                                - uuid
+                                - position
+                                - role
+                                - absent
+                                - user
+                                properties:
+                                  uuid:
+                                    type: string
+                                    format: uuid
+                                  position:
+                                    type:
+                                    - integer
+                                    - 'null'
+                                    description: ローテーションの順番。0 から始まる。代役（role が substitute）は順番を持たないので
+                                      null
+                                  role:
+                                    type: string
+                                    enum:
+                                    - member
+                                    - substitute
+                                    description: |
+                                      member: ローテーションの順番に入るメンバー。
+                                      substitute: 代役として登録された期間だけ当番になる人。on_duty_participant にだけ現れ、participants には含まれない
+                                  absent:
+                                    type: boolean
+                                    description: 現在、不在として登録されているかどうか
+                                  user:
+                                    type: object
+                                    required:
+                                    - sub
+                                    - nickname
+                                    - picture
+                                    - status
+                                    - slack_user
+                                    - phone_verified
+                                    - created_at
+                                    properties:
+                                      sub:
+                                        type: string
+                                      nickname:
+                                        type: string
+                                      picture:
+                                        type: string
+                                      status:
+                                        type: string
+                                        enum:
+                                        - active
+                                        - inactive
+                                        - invited
+                                        - invitation_pending
+                                        - invitation_failed
+                                        - deactivated
+                                      slack_user:
+                                        oneOf:
+                                        - type: object
+                                          required:
+                                          - key
+                                          properties:
+                                            key:
+                                              type: string
+                                        - type: 'null'
+                                      phone_verified:
+                                        type: boolean
+                                        description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                                      created_at:
+                                        type: string
+                                        format: date-time
+                              - type: 'null'
+                      on_duty_participant:
+                        description: |
+                          このチームで今呼ばれる人。今有効なローテーションのうち、position が最も小さいものの当番。
+                          そのローテーションの当番が null のとき（参加者が全員不在など）は、ほかのローテーションには回さず null になる。
+                          どのローテーションも有効でないときも null になる
+                        oneOf:
+                        - type: object
+                          required:
+                          - uuid
+                          - position
+                          - role
+                          - absent
+                          - user
+                          properties:
+                            uuid:
+                              type: string
+                              format: uuid
+                            position:
+                              type:
+                              - integer
+                              - 'null'
+                              description: ローテーションの順番。0 から始まる。代役（role が substitute）は順番を持たないので
+                                null
+                            role:
+                              type: string
+                              enum:
+                              - member
+                              - substitute
+                              description: |
+                                member: ローテーションの順番に入るメンバー。
+                                substitute: 代役として登録された期間だけ当番になる人。on_duty_participant にだけ現れ、participants には含まれない
+                            absent:
+                              type: boolean
+                              description: 現在、不在として登録されているかどうか
+                            user:
+                              type: object
+                              required:
+                              - sub
+                              - nickname
+                              - picture
+                              - status
+                              - slack_user
+                              - phone_verified
+                              - created_at
+                              properties:
+                                sub:
+                                  type: string
+                                nickname:
+                                  type: string
+                                picture:
+                                  type: string
+                                status:
+                                  type: string
+                                  enum:
+                                  - active
+                                  - inactive
+                                  - invited
+                                  - invitation_pending
+                                  - invitation_failed
+                                  - deactivated
+                                slack_user:
+                                  oneOf:
+                                  - type: object
+                                    required:
+                                    - key
+                                    properties:
+                                      key:
+                                        type: string
+                                  - type: 'null'
+                                phone_verified:
+                                  type: boolean
+                                  description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                                created_at:
+                                  type: string
+                                  format: date-time
+                        - type: 'null'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+        '402':
+          description: Payment required. The on-call API requires the on-call plan
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -12010,6 +13643,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '422':
           description: 'Validation error.
 
@@ -12351,6 +13996,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -12413,6 +14070,801 @@ paths:
           description: Payment required. The on-call API requires the on-call plan
             or the on-call option, or the plan's limit (teams, escalation policies
             or responders) has been reached.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+  "/api/v0/on_call/rotations/{uuid}":
+    get:
+      tags:
+      - On-Call
+      operationId: getOnCallRotation
+      summary: Get a rotation
+      description: 'ローテーションを、属するチームの uuid と現在の当番つきで返す。
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: uuid
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Rotation UUID
+      responses:
+        '200':
+          description: Rotation
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - rotation
+                properties:
+                  rotation:
+                    description: 'ローテーション 1 件。チームのレスポンスのローテーションに、属するチームの uuid を足したもの
+
+                      '
+                    allOf:
+                    - type: object
+                      required:
+                      - uuid
+                      - position
+                      - timezone
+                      - started_at
+                      - interval_days
+                      - shift_handoff_wday
+                      - shift_handoff_time
+                      - time_slots
+                      - participants
+                      - on_duty_participant
+                      properties:
+                        uuid:
+                          type: string
+                          format: uuid
+                        position:
+                          type: integer
+                          minimum: 0
+                          description: 同じチームの中の並び順。有効な時間が重なったときは小さい方のローテーションの当番が呼ばれる
+                        timezone:
+                          type: string
+                          description: ローテーションの基準になるタイムゾーン（IANA 形式）。started_at のオフセットもこれに従う
+                        started_at:
+                          type: string
+                          format: date-time
+                          description: 最初のシフトが始まった日時。ここから引き継ぎの曜日と時刻が決まる
+                        interval_days:
+                          type: integer
+                          minimum: 1
+                          maximum: 14
+                          description: 交代の間隔（日数）。started_at から interval_days 日ごとに次の参加者へ引き継ぐ。7
+                            なら毎週
+                        shift_handoff_wday:
+                          type:
+                          - integer
+                          - 'null'
+                          minimum: 0
+                          maximum: 6
+                          description: |
+                            引き継ぎの曜日。0 が日曜、6 が土曜。
+                            interval_days が 7 の倍数でないときは、引き継ぎの曜日が毎回変わるため null になる
+                        shift_handoff_time:
+                          type: string
+                          description: 引き継ぎの時刻（HH:MM）。timezone における時刻
+                        time_slots:
+                          type: array
+                          description: |
+                            このローテーションが有効な曜日・時間。day_of_week、start_time の昇順。
+                            空のときはいつでも有効
+                          items:
+                            type: object
+                            required:
+                            - uuid
+                            - day_of_week
+                            - start_time
+                            - end_time
+                            properties:
+                              uuid:
+                                type: string
+                                format: uuid
+                              day_of_week:
+                                type: integer
+                                minimum: 0
+                                maximum: 6
+                                description: 0 が日曜、6 が土曜
+                              start_time:
+                                type: string
+                                description: 開始時刻（HH:MM）。ローテーションの timezone における時刻
+                              end_time:
+                                type: string
+                                description: |
+                                  終了時刻（HH:MM）。ローテーションの timezone における時刻。
+                                  start_time より前の値のときは翌日まで続く時間帯を表す（例 22:00-02:00）。
+                                  23:59 は日末（翌日 00:00 の直前）までを含む。
+                        participants:
+                          type: array
+                          description: position の昇順
+                          items:
+                            type: object
+                            required:
+                            - uuid
+                            - position
+                            - role
+                            - absent
+                            - user
+                            properties:
+                              uuid:
+                                type: string
+                                format: uuid
+                              position:
+                                type:
+                                - integer
+                                - 'null'
+                                description: ローテーションの順番。0 から始まる。代役（role が substitute）は順番を持たないので
+                                  null
+                              role:
+                                type: string
+                                enum:
+                                - member
+                                - substitute
+                                description: |
+                                  member: ローテーションの順番に入るメンバー。
+                                  substitute: 代役として登録された期間だけ当番になる人。on_duty_participant にだけ現れ、participants には含まれない
+                              absent:
+                                type: boolean
+                                description: 現在、不在として登録されているかどうか
+                              user:
+                                type: object
+                                required:
+                                - sub
+                                - nickname
+                                - picture
+                                - status
+                                - slack_user
+                                - phone_verified
+                                - created_at
+                                properties:
+                                  sub:
+                                    type: string
+                                  nickname:
+                                    type: string
+                                  picture:
+                                    type: string
+                                  status:
+                                    type: string
+                                    enum:
+                                    - active
+                                    - inactive
+                                    - invited
+                                    - invitation_pending
+                                    - invitation_failed
+                                    - deactivated
+                                  slack_user:
+                                    oneOf:
+                                    - type: object
+                                      required:
+                                      - key
+                                      properties:
+                                        key:
+                                          type: string
+                                    - type: 'null'
+                                  phone_verified:
+                                    type: boolean
+                                    description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                                  created_at:
+                                    type: string
+                                    format: date-time
+                        on_duty_participant:
+                          description: |
+                            現在の当番。次の場合は null になる。
+                            参加者が全員不在のとき / ローテーションがまだ始まっていないとき / 参加者が 1 人もいないとき /
+                            今がこのローテーションの有効な曜日・時間（time_slots）の外のとき。
+                            participants のいずれかと同じ要素が入るため、absent は常に false になる。
+                          oneOf:
+                          - type: object
+                            required:
+                            - uuid
+                            - position
+                            - role
+                            - absent
+                            - user
+                            properties:
+                              uuid:
+                                type: string
+                                format: uuid
+                              position:
+                                type:
+                                - integer
+                                - 'null'
+                                description: ローテーションの順番。0 から始まる。代役（role が substitute）は順番を持たないので
+                                  null
+                              role:
+                                type: string
+                                enum:
+                                - member
+                                - substitute
+                                description: |
+                                  member: ローテーションの順番に入るメンバー。
+                                  substitute: 代役として登録された期間だけ当番になる人。on_duty_participant にだけ現れ、participants には含まれない
+                              absent:
+                                type: boolean
+                                description: 現在、不在として登録されているかどうか
+                              user:
+                                type: object
+                                required:
+                                - sub
+                                - nickname
+                                - picture
+                                - status
+                                - slack_user
+                                - phone_verified
+                                - created_at
+                                properties:
+                                  sub:
+                                    type: string
+                                  nickname:
+                                    type: string
+                                  picture:
+                                    type: string
+                                  status:
+                                    type: string
+                                    enum:
+                                    - active
+                                    - inactive
+                                    - invited
+                                    - invitation_pending
+                                    - invitation_failed
+                                    - deactivated
+                                  slack_user:
+                                    oneOf:
+                                    - type: object
+                                      required:
+                                      - key
+                                      properties:
+                                        key:
+                                          type: string
+                                    - type: 'null'
+                                  phone_verified:
+                                    type: boolean
+                                    description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                                  created_at:
+                                    type: string
+                                    format: date-time
+                          - type: 'null'
+                    - type: object
+                      required:
+                      - team_uuid
+                      properties:
+                        team_uuid:
+                          type: string
+                          format: uuid
+                          description: ローテーションが属するチームの uuid
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+        '402':
+          description: Payment required. The on-call API requires the on-call plan
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+    patch:
+      tags:
+      - On-Call
+      operationId: updateOnCallRotation
+      summary: Update a rotation
+      description: |
+        送った項目だけを更新する。participants / time_slots は送ったときだけ置き換える。
+        並び順は変わらない（変えるときは PUT /api/v0/on_call/teams/{uuid}/rotation_order を使う）。
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: uuid
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Rotation UUID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - rotation
+              properties:
+                rotation:
+                  type: object
+                  description: |
+                    ローテーションの更新の入力。送った項目だけを更新する。
+                    timezone / started_at / shift_handoff_time / shift_handoff_wday / interval_days のどれかを送ったときは、
+                    送らなかった項目を今の値で補って started_at を補正し直す。どれも送らなければ今のまま残す
+                  properties:
+                    timezone:
+                      type: string
+                      description: ローテーションの基準になるタイムゾーン（IANA 形式。例 Asia/Tokyo）
+                    started_at:
+                      type: string
+                      description: |
+                        最初のシフトの基準日時（ISO 8601）。shift_handoff_wday / shift_handoff_time に合わせて補正して保存する。
+                        interval_days が 7 の倍数のときは、この日時以前で直近の交代の曜日・時刻に、それ以外は同じ日の交代の時刻にする
+                    shift_handoff_time:
+                      type: string
+                      description: 交代の時刻（HH:MM）。timezone における時刻
+                    shift_handoff_wday:
+                      type:
+                      - integer
+                      - 'null'
+                      description: 交代の曜日（0 が日曜、6 が土曜）。interval_days が 7 の倍数のときは必須
+                    interval_days:
+                      type: integer
+                      minimum: 1
+                      maximum: 14
+                      description: 交代の間隔（日数、1〜14）
+                    participants:
+                      type: array
+                      description: |
+                        参加者。送ると丸ごと置き換える（空の配列なら参加者なし）。省略すると、作成では参加者なし、更新では今の参加者のまま。
+                        電話番号の確認が済んでいるユーザーだけを指定できる
+                      items:
+                        type: object
+                        required:
+                        - user_sub
+                        - position
+                        properties:
+                          user_sub:
+                            type: string
+                            description: ユーザーの sub（GET /api/v0/users で調べられる）
+                          position:
+                            type: integer
+                            description: 当番の順番（0 から）
+                    time_slots:
+                      type: array
+                      description: '有効な曜日・時間。送ると丸ごと置き換える（空の配列なら、いつでも有効）。省略すると、作成ではいつでも有効、更新では今のまま
+
+                        '
+                      items:
+                        type: object
+                        required:
+                        - day_of_week
+                        - start_time
+                        - end_time
+                        properties:
+                          day_of_week:
+                            type: integer
+                            description: 0 が日曜、6 が土曜
+                          start_time:
+                            type: string
+                            description: 開始時刻（HH:MM）
+                          end_time:
+                            type: string
+                            description: 終了時刻（HH:MM）。start_time より前なら翌日まで続く。23:59
+                              は日末までを含む
+      responses:
+        '200':
+          description: Rotation updated
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - rotation
+                properties:
+                  rotation:
+                    description: 'ローテーション 1 件。チームのレスポンスのローテーションに、属するチームの uuid を足したもの
+
+                      '
+                    allOf:
+                    - type: object
+                      required:
+                      - uuid
+                      - position
+                      - timezone
+                      - started_at
+                      - interval_days
+                      - shift_handoff_wday
+                      - shift_handoff_time
+                      - time_slots
+                      - participants
+                      - on_duty_participant
+                      properties:
+                        uuid:
+                          type: string
+                          format: uuid
+                        position:
+                          type: integer
+                          minimum: 0
+                          description: 同じチームの中の並び順。有効な時間が重なったときは小さい方のローテーションの当番が呼ばれる
+                        timezone:
+                          type: string
+                          description: ローテーションの基準になるタイムゾーン（IANA 形式）。started_at のオフセットもこれに従う
+                        started_at:
+                          type: string
+                          format: date-time
+                          description: 最初のシフトが始まった日時。ここから引き継ぎの曜日と時刻が決まる
+                        interval_days:
+                          type: integer
+                          minimum: 1
+                          maximum: 14
+                          description: 交代の間隔（日数）。started_at から interval_days 日ごとに次の参加者へ引き継ぐ。7
+                            なら毎週
+                        shift_handoff_wday:
+                          type:
+                          - integer
+                          - 'null'
+                          minimum: 0
+                          maximum: 6
+                          description: |
+                            引き継ぎの曜日。0 が日曜、6 が土曜。
+                            interval_days が 7 の倍数でないときは、引き継ぎの曜日が毎回変わるため null になる
+                        shift_handoff_time:
+                          type: string
+                          description: 引き継ぎの時刻（HH:MM）。timezone における時刻
+                        time_slots:
+                          type: array
+                          description: |
+                            このローテーションが有効な曜日・時間。day_of_week、start_time の昇順。
+                            空のときはいつでも有効
+                          items:
+                            type: object
+                            required:
+                            - uuid
+                            - day_of_week
+                            - start_time
+                            - end_time
+                            properties:
+                              uuid:
+                                type: string
+                                format: uuid
+                              day_of_week:
+                                type: integer
+                                minimum: 0
+                                maximum: 6
+                                description: 0 が日曜、6 が土曜
+                              start_time:
+                                type: string
+                                description: 開始時刻（HH:MM）。ローテーションの timezone における時刻
+                              end_time:
+                                type: string
+                                description: |
+                                  終了時刻（HH:MM）。ローテーションの timezone における時刻。
+                                  start_time より前の値のときは翌日まで続く時間帯を表す（例 22:00-02:00）。
+                                  23:59 は日末（翌日 00:00 の直前）までを含む。
+                        participants:
+                          type: array
+                          description: position の昇順
+                          items:
+                            type: object
+                            required:
+                            - uuid
+                            - position
+                            - role
+                            - absent
+                            - user
+                            properties:
+                              uuid:
+                                type: string
+                                format: uuid
+                              position:
+                                type:
+                                - integer
+                                - 'null'
+                                description: ローテーションの順番。0 から始まる。代役（role が substitute）は順番を持たないので
+                                  null
+                              role:
+                                type: string
+                                enum:
+                                - member
+                                - substitute
+                                description: |
+                                  member: ローテーションの順番に入るメンバー。
+                                  substitute: 代役として登録された期間だけ当番になる人。on_duty_participant にだけ現れ、participants には含まれない
+                              absent:
+                                type: boolean
+                                description: 現在、不在として登録されているかどうか
+                              user:
+                                type: object
+                                required:
+                                - sub
+                                - nickname
+                                - picture
+                                - status
+                                - slack_user
+                                - phone_verified
+                                - created_at
+                                properties:
+                                  sub:
+                                    type: string
+                                  nickname:
+                                    type: string
+                                  picture:
+                                    type: string
+                                  status:
+                                    type: string
+                                    enum:
+                                    - active
+                                    - inactive
+                                    - invited
+                                    - invitation_pending
+                                    - invitation_failed
+                                    - deactivated
+                                  slack_user:
+                                    oneOf:
+                                    - type: object
+                                      required:
+                                      - key
+                                      properties:
+                                        key:
+                                          type: string
+                                    - type: 'null'
+                                  phone_verified:
+                                    type: boolean
+                                    description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                                  created_at:
+                                    type: string
+                                    format: date-time
+                        on_duty_participant:
+                          description: |
+                            現在の当番。次の場合は null になる。
+                            参加者が全員不在のとき / ローテーションがまだ始まっていないとき / 参加者が 1 人もいないとき /
+                            今がこのローテーションの有効な曜日・時間（time_slots）の外のとき。
+                            participants のいずれかと同じ要素が入るため、absent は常に false になる。
+                          oneOf:
+                          - type: object
+                            required:
+                            - uuid
+                            - position
+                            - role
+                            - absent
+                            - user
+                            properties:
+                              uuid:
+                                type: string
+                                format: uuid
+                              position:
+                                type:
+                                - integer
+                                - 'null'
+                                description: ローテーションの順番。0 から始まる。代役（role が substitute）は順番を持たないので
+                                  null
+                              role:
+                                type: string
+                                enum:
+                                - member
+                                - substitute
+                                description: |
+                                  member: ローテーションの順番に入るメンバー。
+                                  substitute: 代役として登録された期間だけ当番になる人。on_duty_participant にだけ現れ、participants には含まれない
+                              absent:
+                                type: boolean
+                                description: 現在、不在として登録されているかどうか
+                              user:
+                                type: object
+                                required:
+                                - sub
+                                - nickname
+                                - picture
+                                - status
+                                - slack_user
+                                - phone_verified
+                                - created_at
+                                properties:
+                                  sub:
+                                    type: string
+                                  nickname:
+                                    type: string
+                                  picture:
+                                    type: string
+                                  status:
+                                    type: string
+                                    enum:
+                                    - active
+                                    - inactive
+                                    - invited
+                                    - invitation_pending
+                                    - invitation_failed
+                                    - deactivated
+                                  slack_user:
+                                    oneOf:
+                                    - type: object
+                                      required:
+                                      - key
+                                      properties:
+                                        key:
+                                          type: string
+                                    - type: 'null'
+                                  phone_verified:
+                                    type: boolean
+                                    description: 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。
+                                  created_at:
+                                    type: string
+                                    format: date-time
+                          - type: 'null'
+                    - type: object
+                      required:
+                      - team_uuid
+                      properties:
+                        team_uuid:
+                          type: string
+                          format: uuid
+                          description: ローテーションが属するチームの uuid
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+        '402':
+          description: Payment required. The on-call API requires the on-call plan
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '422':
+          description: 'Validation error.
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+    delete:
+      tags:
+      - On-Call
+      operationId: deleteOnCallRotation
+      summary: Delete a rotation
+      description: |
+        ローテーションを、参加者・有効な時間帯・代役の登録ごと削除する。後ろのローテーションの並び順は 1 つずつ詰める。
+        チームの最後のローテーションも削除でき、ローテーション 0 件のチームになる。
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: uuid
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Rotation UUID
+      responses:
+        '204':
+          description: Rotation deleted
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - errors
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+        '402':
+          description: Payment required. The on-call API requires the on-call plan
+            or the on-call option, or the plan's limit (teams, escalation policies
+            or responders) has been reached.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -12882,6 +15334,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -13322,6 +15786,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -13391,6 +15867,18 @@ paths:
           description: Payment required. The on-call API requires the on-call plan
             or the on-call option, or the plan's limit (teams, escalation policies
             or responders) has been reached.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
           content:
             application/json:
               schema:
@@ -13674,6 +16162,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -13931,6 +16431,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -14008,6 +16520,18 @@ paths:
                 properties:
                   error:
                     type: string
+        '403':
+          description: Forbidden. The API key is read only and cannot be used for
+            requests other than GET.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string
         '404':
           description: Resource not found
           content:
@@ -14022,4 +16546,5 @@ components:
     bearerAuth:
       type: http
       scheme: bearer
-      description: API key authentication via Bearer token
+      description: API key authentication via Bearer token. A read only API key can
+        be used only for GET requests; other requests return 403.

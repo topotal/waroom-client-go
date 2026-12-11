@@ -343,6 +343,22 @@ func (s *CreateIncidentActionItemCreatedActionItemStatus) UnmarshalText(data []b
 	}
 }
 
+type CreateIncidentActionItemForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreateIncidentActionItemForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreateIncidentActionItemForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*CreateIncidentActionItemForbidden) createIncidentActionItemRes() {}
+
 type CreateIncidentActionItemNotFound struct {
 	Error OptString `json:"error"`
 }
@@ -707,6 +723,22 @@ func (s *CreateIncidentCreatedService) SetName(val string) {
 	s.Name = val
 }
 
+type CreateIncidentForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreateIncidentForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreateIncidentForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*CreateIncidentForbidden) createIncidentRes() {}
+
 type CreateIncidentMetricsBadRequest struct {
 	Error OptString `json:"error"`
 }
@@ -722,6 +754,22 @@ func (s *CreateIncidentMetricsBadRequest) SetError(val OptString) {
 }
 
 func (*CreateIncidentMetricsBadRequest) createIncidentMetricsRes() {}
+
+type CreateIncidentMetricsForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreateIncidentMetricsForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreateIncidentMetricsForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*CreateIncidentMetricsForbidden) createIncidentMetricsRes() {}
 
 type CreateIncidentMetricsNotFound struct {
 	Error OptString `json:"error"`
@@ -1575,6 +1623,22 @@ func (s *CreateOnCallEscalationPolicyCreatedEscalationPolicyTimeSlotsItem) SetEn
 	s.EndTime = val
 }
 
+type CreateOnCallEscalationPolicyForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreateOnCallEscalationPolicyForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreateOnCallEscalationPolicyForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*CreateOnCallEscalationPolicyForbidden) createOnCallEscalationPolicyRes() {}
+
 type CreateOnCallEscalationPolicyPaymentRequired struct {
 	Error string `json:"error"`
 }
@@ -1878,6 +1942,811 @@ func (s *CreateOnCallEscalationPolicyUnprocessableEntity) SetErrors(val []string
 }
 
 func (*CreateOnCallEscalationPolicyUnprocessableEntity) createOnCallEscalationPolicyRes() {}
+
+type CreateOnCallRotationBadRequest struct {
+	Error OptString `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreateOnCallRotationBadRequest) GetError() OptString {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreateOnCallRotationBadRequest) SetError(val OptString) {
+	s.Error = val
+}
+
+func (*CreateOnCallRotationBadRequest) createOnCallRotationRes() {}
+
+type CreateOnCallRotationCreated struct {
+	// ローテーション 1
+	// 件。チームのレスポンスのローテーションに、属するチームの uuid
+	// を足したもの.
+	Rotation CreateOnCallRotationCreatedRotation `json:"rotation"`
+}
+
+// GetRotation returns the value of Rotation.
+func (s *CreateOnCallRotationCreated) GetRotation() CreateOnCallRotationCreatedRotation {
+	return s.Rotation
+}
+
+// SetRotation sets the value of Rotation.
+func (s *CreateOnCallRotationCreated) SetRotation(val CreateOnCallRotationCreatedRotation) {
+	s.Rotation = val
+}
+
+func (*CreateOnCallRotationCreated) createOnCallRotationRes() {}
+
+// Merged schema.
+type CreateOnCallRotationCreatedRotation struct {
+	UUID uuid.UUID `json:"uuid"`
+	// 同じチームの中の並び順。有効な時間が重なったときは小さい方のローテーションの当番が呼ばれる.
+	Position int `json:"position"`
+	// ローテーションの基準になるタイムゾーン（IANA 形式）。started_at
+	// のオフセットもこれに従う.
+	Timezone string `json:"timezone"`
+	// 最初のシフトが始まった日時。ここから引き継ぎの曜日と時刻が決まる.
+	StartedAt time.Time `json:"started_at"`
+	// 交代の間隔（日数）。started_at から interval_days
+	// 日ごとに次の参加者へ引き継ぐ。7 なら毎週.
+	IntervalDays int `json:"interval_days"`
+	// 引き継ぎの曜日。0 が日曜、6 が土曜。 interval_days が 7
+	// の倍数でないときは、引き継ぎの曜日が毎回変わるため null になる.
+	ShiftHandoffWday NilInt `json:"shift_handoff_wday"`
+	// 引き継ぎの時刻（HH:MM）。timezone における時刻.
+	ShiftHandoffTime string `json:"shift_handoff_time"`
+	// このローテーションが有効な曜日・時間。day_of_week、start_time の昇順。
+	// 空のときはいつでも有効.
+	TimeSlots []CreateOnCallRotationCreatedRotationTimeSlotsItem `json:"time_slots"`
+	// Position の昇順.
+	Participants []CreateOnCallRotationCreatedRotationParticipantsItem `json:"participants"`
+	// 現在の当番。次の場合は null になる。 参加者が全員不在のとき /
+	// ローテーションがまだ始まっていないとき / 参加者が 1 人もいないとき /
+	// 今がこのローテーションの有効な曜日・時間（time_slots）の外のとき。
+	// participants のいずれかと同じ要素が入るため、absent は常に false になる。.
+	OnDutyParticipant NilCreateOnCallRotationCreatedRotationOnDutyParticipant `json:"on_duty_participant"`
+	// ローテーションが属するチームの uuid.
+	TeamUUID uuid.UUID `json:"team_uuid"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *CreateOnCallRotationCreatedRotation) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetPosition returns the value of Position.
+func (s *CreateOnCallRotationCreatedRotation) GetPosition() int {
+	return s.Position
+}
+
+// GetTimezone returns the value of Timezone.
+func (s *CreateOnCallRotationCreatedRotation) GetTimezone() string {
+	return s.Timezone
+}
+
+// GetStartedAt returns the value of StartedAt.
+func (s *CreateOnCallRotationCreatedRotation) GetStartedAt() time.Time {
+	return s.StartedAt
+}
+
+// GetIntervalDays returns the value of IntervalDays.
+func (s *CreateOnCallRotationCreatedRotation) GetIntervalDays() int {
+	return s.IntervalDays
+}
+
+// GetShiftHandoffWday returns the value of ShiftHandoffWday.
+func (s *CreateOnCallRotationCreatedRotation) GetShiftHandoffWday() NilInt {
+	return s.ShiftHandoffWday
+}
+
+// GetShiftHandoffTime returns the value of ShiftHandoffTime.
+func (s *CreateOnCallRotationCreatedRotation) GetShiftHandoffTime() string {
+	return s.ShiftHandoffTime
+}
+
+// GetTimeSlots returns the value of TimeSlots.
+func (s *CreateOnCallRotationCreatedRotation) GetTimeSlots() []CreateOnCallRotationCreatedRotationTimeSlotsItem {
+	return s.TimeSlots
+}
+
+// GetParticipants returns the value of Participants.
+func (s *CreateOnCallRotationCreatedRotation) GetParticipants() []CreateOnCallRotationCreatedRotationParticipantsItem {
+	return s.Participants
+}
+
+// GetOnDutyParticipant returns the value of OnDutyParticipant.
+func (s *CreateOnCallRotationCreatedRotation) GetOnDutyParticipant() NilCreateOnCallRotationCreatedRotationOnDutyParticipant {
+	return s.OnDutyParticipant
+}
+
+// GetTeamUUID returns the value of TeamUUID.
+func (s *CreateOnCallRotationCreatedRotation) GetTeamUUID() uuid.UUID {
+	return s.TeamUUID
+}
+
+// SetUUID sets the value of UUID.
+func (s *CreateOnCallRotationCreatedRotation) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetPosition sets the value of Position.
+func (s *CreateOnCallRotationCreatedRotation) SetPosition(val int) {
+	s.Position = val
+}
+
+// SetTimezone sets the value of Timezone.
+func (s *CreateOnCallRotationCreatedRotation) SetTimezone(val string) {
+	s.Timezone = val
+}
+
+// SetStartedAt sets the value of StartedAt.
+func (s *CreateOnCallRotationCreatedRotation) SetStartedAt(val time.Time) {
+	s.StartedAt = val
+}
+
+// SetIntervalDays sets the value of IntervalDays.
+func (s *CreateOnCallRotationCreatedRotation) SetIntervalDays(val int) {
+	s.IntervalDays = val
+}
+
+// SetShiftHandoffWday sets the value of ShiftHandoffWday.
+func (s *CreateOnCallRotationCreatedRotation) SetShiftHandoffWday(val NilInt) {
+	s.ShiftHandoffWday = val
+}
+
+// SetShiftHandoffTime sets the value of ShiftHandoffTime.
+func (s *CreateOnCallRotationCreatedRotation) SetShiftHandoffTime(val string) {
+	s.ShiftHandoffTime = val
+}
+
+// SetTimeSlots sets the value of TimeSlots.
+func (s *CreateOnCallRotationCreatedRotation) SetTimeSlots(val []CreateOnCallRotationCreatedRotationTimeSlotsItem) {
+	s.TimeSlots = val
+}
+
+// SetParticipants sets the value of Participants.
+func (s *CreateOnCallRotationCreatedRotation) SetParticipants(val []CreateOnCallRotationCreatedRotationParticipantsItem) {
+	s.Participants = val
+}
+
+// SetOnDutyParticipant sets the value of OnDutyParticipant.
+func (s *CreateOnCallRotationCreatedRotation) SetOnDutyParticipant(val NilCreateOnCallRotationCreatedRotationOnDutyParticipant) {
+	s.OnDutyParticipant = val
+}
+
+// SetTeamUUID sets the value of TeamUUID.
+func (s *CreateOnCallRotationCreatedRotation) SetTeamUUID(val uuid.UUID) {
+	s.TeamUUID = val
+}
+
+type CreateOnCallRotationCreatedRotationOnDutyParticipant struct {
+	UUID uuid.UUID `json:"uuid"`
+	// ローテーションの順番。0 から始まる。代役（role が
+	// substitute）は順番を持たないので null.
+	Position NilInt `json:"position"`
+	// Member: ローテーションの順番に入るメンバー。 substitute:
+	// 代役として登録された期間だけ当番になる人。on_duty_participant
+	// にだけ現れ、participants には含まれない.
+	Role CreateOnCallRotationCreatedRotationOnDutyParticipantRole `json:"role"`
+	// 現在、不在として登録されているかどうか.
+	Absent bool                                                     `json:"absent"`
+	User   CreateOnCallRotationCreatedRotationOnDutyParticipantUser `json:"user"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipant) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetPosition returns the value of Position.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipant) GetPosition() NilInt {
+	return s.Position
+}
+
+// GetRole returns the value of Role.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipant) GetRole() CreateOnCallRotationCreatedRotationOnDutyParticipantRole {
+	return s.Role
+}
+
+// GetAbsent returns the value of Absent.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipant) GetAbsent() bool {
+	return s.Absent
+}
+
+// GetUser returns the value of User.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipant) GetUser() CreateOnCallRotationCreatedRotationOnDutyParticipantUser {
+	return s.User
+}
+
+// SetUUID sets the value of UUID.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipant) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetPosition sets the value of Position.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipant) SetPosition(val NilInt) {
+	s.Position = val
+}
+
+// SetRole sets the value of Role.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipant) SetRole(val CreateOnCallRotationCreatedRotationOnDutyParticipantRole) {
+	s.Role = val
+}
+
+// SetAbsent sets the value of Absent.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipant) SetAbsent(val bool) {
+	s.Absent = val
+}
+
+// SetUser sets the value of User.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipant) SetUser(val CreateOnCallRotationCreatedRotationOnDutyParticipantUser) {
+	s.User = val
+}
+
+// Member: ローテーションの順番に入るメンバー。 substitute:
+// 代役として登録された期間だけ当番になる人。on_duty_participant
+// にだけ現れ、participants には含まれない.
+type CreateOnCallRotationCreatedRotationOnDutyParticipantRole string
+
+const (
+	CreateOnCallRotationCreatedRotationOnDutyParticipantRoleMember     CreateOnCallRotationCreatedRotationOnDutyParticipantRole = "member"
+	CreateOnCallRotationCreatedRotationOnDutyParticipantRoleSubstitute CreateOnCallRotationCreatedRotationOnDutyParticipantRole = "substitute"
+)
+
+// AllValues returns all CreateOnCallRotationCreatedRotationOnDutyParticipantRole values.
+func (CreateOnCallRotationCreatedRotationOnDutyParticipantRole) AllValues() []CreateOnCallRotationCreatedRotationOnDutyParticipantRole {
+	return []CreateOnCallRotationCreatedRotationOnDutyParticipantRole{
+		CreateOnCallRotationCreatedRotationOnDutyParticipantRoleMember,
+		CreateOnCallRotationCreatedRotationOnDutyParticipantRoleSubstitute,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s CreateOnCallRotationCreatedRotationOnDutyParticipantRole) MarshalText() ([]byte, error) {
+	switch s {
+	case CreateOnCallRotationCreatedRotationOnDutyParticipantRoleMember:
+		return []byte(s), nil
+	case CreateOnCallRotationCreatedRotationOnDutyParticipantRoleSubstitute:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantRole) UnmarshalText(data []byte) error {
+	switch CreateOnCallRotationCreatedRotationOnDutyParticipantRole(data) {
+	case CreateOnCallRotationCreatedRotationOnDutyParticipantRoleMember:
+		*s = CreateOnCallRotationCreatedRotationOnDutyParticipantRoleMember
+		return nil
+	case CreateOnCallRotationCreatedRotationOnDutyParticipantRoleSubstitute:
+		*s = CreateOnCallRotationCreatedRotationOnDutyParticipantRoleSubstitute
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type CreateOnCallRotationCreatedRotationOnDutyParticipantUser struct {
+	Sub       string                                                               `json:"sub"`
+	Nickname  string                                                               `json:"nickname"`
+	Picture   string                                                               `json:"picture"`
+	Status    CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatus       `json:"status"`
+	SlackUser NilCreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser `json:"slack_user"`
+	// 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。.
+	PhoneVerified bool      `json:"phone_verified"`
+	CreatedAt     time.Time `json:"created_at"`
+}
+
+// GetSub returns the value of Sub.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantUser) GetSub() string {
+	return s.Sub
+}
+
+// GetNickname returns the value of Nickname.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantUser) GetNickname() string {
+	return s.Nickname
+}
+
+// GetPicture returns the value of Picture.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantUser) GetPicture() string {
+	return s.Picture
+}
+
+// GetStatus returns the value of Status.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantUser) GetStatus() CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatus {
+	return s.Status
+}
+
+// GetSlackUser returns the value of SlackUser.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantUser) GetSlackUser() NilCreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser {
+	return s.SlackUser
+}
+
+// GetPhoneVerified returns the value of PhoneVerified.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantUser) GetPhoneVerified() bool {
+	return s.PhoneVerified
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantUser) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// SetSub sets the value of Sub.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantUser) SetSub(val string) {
+	s.Sub = val
+}
+
+// SetNickname sets the value of Nickname.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantUser) SetNickname(val string) {
+	s.Nickname = val
+}
+
+// SetPicture sets the value of Picture.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantUser) SetPicture(val string) {
+	s.Picture = val
+}
+
+// SetStatus sets the value of Status.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantUser) SetStatus(val CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatus) {
+	s.Status = val
+}
+
+// SetSlackUser sets the value of SlackUser.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantUser) SetSlackUser(val NilCreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser) {
+	s.SlackUser = val
+}
+
+// SetPhoneVerified sets the value of PhoneVerified.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantUser) SetPhoneVerified(val bool) {
+	s.PhoneVerified = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantUser) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+type CreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser struct {
+	Key string `json:"key"`
+}
+
+// GetKey returns the value of Key.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser) GetKey() string {
+	return s.Key
+}
+
+// SetKey sets the value of Key.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser) SetKey(val string) {
+	s.Key = val
+}
+
+type CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatus string
+
+const (
+	CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusActive            CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatus = "active"
+	CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInactive          CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatus = "inactive"
+	CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInvited           CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatus = "invited"
+	CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInvitationPending CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatus = "invitation_pending"
+	CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInvitationFailed  CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatus = "invitation_failed"
+	CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusDeactivated       CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatus = "deactivated"
+)
+
+// AllValues returns all CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatus values.
+func (CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatus) AllValues() []CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatus {
+	return []CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatus{
+		CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusActive,
+		CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInactive,
+		CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInvited,
+		CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInvitationPending,
+		CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInvitationFailed,
+		CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusDeactivated,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusActive:
+		return []byte(s), nil
+	case CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInactive:
+		return []byte(s), nil
+	case CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInvited:
+		return []byte(s), nil
+	case CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInvitationPending:
+		return []byte(s), nil
+	case CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInvitationFailed:
+		return []byte(s), nil
+	case CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusDeactivated:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatus) UnmarshalText(data []byte) error {
+	switch CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatus(data) {
+	case CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusActive:
+		*s = CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusActive
+		return nil
+	case CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInactive:
+		*s = CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInactive
+		return nil
+	case CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInvited:
+		*s = CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInvited
+		return nil
+	case CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInvitationPending:
+		*s = CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInvitationPending
+		return nil
+	case CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInvitationFailed:
+		*s = CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusInvitationFailed
+		return nil
+	case CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusDeactivated:
+		*s = CreateOnCallRotationCreatedRotationOnDutyParticipantUserStatusDeactivated
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type CreateOnCallRotationCreatedRotationParticipantsItem struct {
+	UUID uuid.UUID `json:"uuid"`
+	// ローテーションの順番。0 から始まる。代役（role が
+	// substitute）は順番を持たないので null.
+	Position NilInt `json:"position"`
+	// Member: ローテーションの順番に入るメンバー。 substitute:
+	// 代役として登録された期間だけ当番になる人。on_duty_participant
+	// にだけ現れ、participants には含まれない.
+	Role CreateOnCallRotationCreatedRotationParticipantsItemRole `json:"role"`
+	// 現在、不在として登録されているかどうか.
+	Absent bool                                                    `json:"absent"`
+	User   CreateOnCallRotationCreatedRotationParticipantsItemUser `json:"user"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItem) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetPosition returns the value of Position.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItem) GetPosition() NilInt {
+	return s.Position
+}
+
+// GetRole returns the value of Role.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItem) GetRole() CreateOnCallRotationCreatedRotationParticipantsItemRole {
+	return s.Role
+}
+
+// GetAbsent returns the value of Absent.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItem) GetAbsent() bool {
+	return s.Absent
+}
+
+// GetUser returns the value of User.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItem) GetUser() CreateOnCallRotationCreatedRotationParticipantsItemUser {
+	return s.User
+}
+
+// SetUUID sets the value of UUID.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItem) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetPosition sets the value of Position.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItem) SetPosition(val NilInt) {
+	s.Position = val
+}
+
+// SetRole sets the value of Role.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItem) SetRole(val CreateOnCallRotationCreatedRotationParticipantsItemRole) {
+	s.Role = val
+}
+
+// SetAbsent sets the value of Absent.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItem) SetAbsent(val bool) {
+	s.Absent = val
+}
+
+// SetUser sets the value of User.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItem) SetUser(val CreateOnCallRotationCreatedRotationParticipantsItemUser) {
+	s.User = val
+}
+
+// Member: ローテーションの順番に入るメンバー。 substitute:
+// 代役として登録された期間だけ当番になる人。on_duty_participant
+// にだけ現れ、participants には含まれない.
+type CreateOnCallRotationCreatedRotationParticipantsItemRole string
+
+const (
+	CreateOnCallRotationCreatedRotationParticipantsItemRoleMember     CreateOnCallRotationCreatedRotationParticipantsItemRole = "member"
+	CreateOnCallRotationCreatedRotationParticipantsItemRoleSubstitute CreateOnCallRotationCreatedRotationParticipantsItemRole = "substitute"
+)
+
+// AllValues returns all CreateOnCallRotationCreatedRotationParticipantsItemRole values.
+func (CreateOnCallRotationCreatedRotationParticipantsItemRole) AllValues() []CreateOnCallRotationCreatedRotationParticipantsItemRole {
+	return []CreateOnCallRotationCreatedRotationParticipantsItemRole{
+		CreateOnCallRotationCreatedRotationParticipantsItemRoleMember,
+		CreateOnCallRotationCreatedRotationParticipantsItemRoleSubstitute,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s CreateOnCallRotationCreatedRotationParticipantsItemRole) MarshalText() ([]byte, error) {
+	switch s {
+	case CreateOnCallRotationCreatedRotationParticipantsItemRoleMember:
+		return []byte(s), nil
+	case CreateOnCallRotationCreatedRotationParticipantsItemRoleSubstitute:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemRole) UnmarshalText(data []byte) error {
+	switch CreateOnCallRotationCreatedRotationParticipantsItemRole(data) {
+	case CreateOnCallRotationCreatedRotationParticipantsItemRoleMember:
+		*s = CreateOnCallRotationCreatedRotationParticipantsItemRoleMember
+		return nil
+	case CreateOnCallRotationCreatedRotationParticipantsItemRoleSubstitute:
+		*s = CreateOnCallRotationCreatedRotationParticipantsItemRoleSubstitute
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type CreateOnCallRotationCreatedRotationParticipantsItemUser struct {
+	Sub       string                                                              `json:"sub"`
+	Nickname  string                                                              `json:"nickname"`
+	Picture   string                                                              `json:"picture"`
+	Status    CreateOnCallRotationCreatedRotationParticipantsItemUserStatus       `json:"status"`
+	SlackUser NilCreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser `json:"slack_user"`
+	// 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。.
+	PhoneVerified bool      `json:"phone_verified"`
+	CreatedAt     time.Time `json:"created_at"`
+}
+
+// GetSub returns the value of Sub.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemUser) GetSub() string {
+	return s.Sub
+}
+
+// GetNickname returns the value of Nickname.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemUser) GetNickname() string {
+	return s.Nickname
+}
+
+// GetPicture returns the value of Picture.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemUser) GetPicture() string {
+	return s.Picture
+}
+
+// GetStatus returns the value of Status.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemUser) GetStatus() CreateOnCallRotationCreatedRotationParticipantsItemUserStatus {
+	return s.Status
+}
+
+// GetSlackUser returns the value of SlackUser.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemUser) GetSlackUser() NilCreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser {
+	return s.SlackUser
+}
+
+// GetPhoneVerified returns the value of PhoneVerified.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemUser) GetPhoneVerified() bool {
+	return s.PhoneVerified
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemUser) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// SetSub sets the value of Sub.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemUser) SetSub(val string) {
+	s.Sub = val
+}
+
+// SetNickname sets the value of Nickname.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemUser) SetNickname(val string) {
+	s.Nickname = val
+}
+
+// SetPicture sets the value of Picture.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemUser) SetPicture(val string) {
+	s.Picture = val
+}
+
+// SetStatus sets the value of Status.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemUser) SetStatus(val CreateOnCallRotationCreatedRotationParticipantsItemUserStatus) {
+	s.Status = val
+}
+
+// SetSlackUser sets the value of SlackUser.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemUser) SetSlackUser(val NilCreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser) {
+	s.SlackUser = val
+}
+
+// SetPhoneVerified sets the value of PhoneVerified.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemUser) SetPhoneVerified(val bool) {
+	s.PhoneVerified = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemUser) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+type CreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser struct {
+	Key string `json:"key"`
+}
+
+// GetKey returns the value of Key.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser) GetKey() string {
+	return s.Key
+}
+
+// SetKey sets the value of Key.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser) SetKey(val string) {
+	s.Key = val
+}
+
+type CreateOnCallRotationCreatedRotationParticipantsItemUserStatus string
+
+const (
+	CreateOnCallRotationCreatedRotationParticipantsItemUserStatusActive            CreateOnCallRotationCreatedRotationParticipantsItemUserStatus = "active"
+	CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInactive          CreateOnCallRotationCreatedRotationParticipantsItemUserStatus = "inactive"
+	CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInvited           CreateOnCallRotationCreatedRotationParticipantsItemUserStatus = "invited"
+	CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInvitationPending CreateOnCallRotationCreatedRotationParticipantsItemUserStatus = "invitation_pending"
+	CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInvitationFailed  CreateOnCallRotationCreatedRotationParticipantsItemUserStatus = "invitation_failed"
+	CreateOnCallRotationCreatedRotationParticipantsItemUserStatusDeactivated       CreateOnCallRotationCreatedRotationParticipantsItemUserStatus = "deactivated"
+)
+
+// AllValues returns all CreateOnCallRotationCreatedRotationParticipantsItemUserStatus values.
+func (CreateOnCallRotationCreatedRotationParticipantsItemUserStatus) AllValues() []CreateOnCallRotationCreatedRotationParticipantsItemUserStatus {
+	return []CreateOnCallRotationCreatedRotationParticipantsItemUserStatus{
+		CreateOnCallRotationCreatedRotationParticipantsItemUserStatusActive,
+		CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInactive,
+		CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInvited,
+		CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInvitationPending,
+		CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInvitationFailed,
+		CreateOnCallRotationCreatedRotationParticipantsItemUserStatusDeactivated,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s CreateOnCallRotationCreatedRotationParticipantsItemUserStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case CreateOnCallRotationCreatedRotationParticipantsItemUserStatusActive:
+		return []byte(s), nil
+	case CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInactive:
+		return []byte(s), nil
+	case CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInvited:
+		return []byte(s), nil
+	case CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInvitationPending:
+		return []byte(s), nil
+	case CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInvitationFailed:
+		return []byte(s), nil
+	case CreateOnCallRotationCreatedRotationParticipantsItemUserStatusDeactivated:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *CreateOnCallRotationCreatedRotationParticipantsItemUserStatus) UnmarshalText(data []byte) error {
+	switch CreateOnCallRotationCreatedRotationParticipantsItemUserStatus(data) {
+	case CreateOnCallRotationCreatedRotationParticipantsItemUserStatusActive:
+		*s = CreateOnCallRotationCreatedRotationParticipantsItemUserStatusActive
+		return nil
+	case CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInactive:
+		*s = CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInactive
+		return nil
+	case CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInvited:
+		*s = CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInvited
+		return nil
+	case CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInvitationPending:
+		*s = CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInvitationPending
+		return nil
+	case CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInvitationFailed:
+		*s = CreateOnCallRotationCreatedRotationParticipantsItemUserStatusInvitationFailed
+		return nil
+	case CreateOnCallRotationCreatedRotationParticipantsItemUserStatusDeactivated:
+		*s = CreateOnCallRotationCreatedRotationParticipantsItemUserStatusDeactivated
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type CreateOnCallRotationCreatedRotationTimeSlotsItem struct {
+	UUID uuid.UUID `json:"uuid"`
+	// 0 が日曜、6 が土曜.
+	DayOfWeek int `json:"day_of_week"`
+	// 開始時刻（HH:MM）。ローテーションの timezone における時刻.
+	StartTime string `json:"start_time"`
+	// 終了時刻（HH:MM）。ローテーションの timezone における時刻。 start_time
+	// より前の値のときは翌日まで続く時間帯を表す（例 22:00-02:00）。 23:59
+	// は日末（翌日 00:00 の直前）までを含む。.
+	EndTime string `json:"end_time"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *CreateOnCallRotationCreatedRotationTimeSlotsItem) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetDayOfWeek returns the value of DayOfWeek.
+func (s *CreateOnCallRotationCreatedRotationTimeSlotsItem) GetDayOfWeek() int {
+	return s.DayOfWeek
+}
+
+// GetStartTime returns the value of StartTime.
+func (s *CreateOnCallRotationCreatedRotationTimeSlotsItem) GetStartTime() string {
+	return s.StartTime
+}
+
+// GetEndTime returns the value of EndTime.
+func (s *CreateOnCallRotationCreatedRotationTimeSlotsItem) GetEndTime() string {
+	return s.EndTime
+}
+
+// SetUUID sets the value of UUID.
+func (s *CreateOnCallRotationCreatedRotationTimeSlotsItem) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetDayOfWeek sets the value of DayOfWeek.
+func (s *CreateOnCallRotationCreatedRotationTimeSlotsItem) SetDayOfWeek(val int) {
+	s.DayOfWeek = val
+}
+
+// SetStartTime sets the value of StartTime.
+func (s *CreateOnCallRotationCreatedRotationTimeSlotsItem) SetStartTime(val string) {
+	s.StartTime = val
+}
+
+// SetEndTime sets the value of EndTime.
+func (s *CreateOnCallRotationCreatedRotationTimeSlotsItem) SetEndTime(val string) {
+	s.EndTime = val
+}
+
+type CreateOnCallRotationForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreateOnCallRotationForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreateOnCallRotationForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*CreateOnCallRotationForbidden) createOnCallRotationRes() {}
+
+type CreateOnCallRotationNotFound struct {
+	Error OptString `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreateOnCallRotationNotFound) GetError() OptString {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreateOnCallRotationNotFound) SetError(val OptString) {
+	s.Error = val
+}
+
+func (*CreateOnCallRotationNotFound) createOnCallRotationRes() {}
 
 type CreateOnCallRotationOverrideBadRequest struct {
 	Error OptString `json:"error"`
@@ -2345,6 +3214,22 @@ func (s *CreateOnCallRotationOverrideCreatedOverrideUserStatus) UnmarshalText(da
 	}
 }
 
+type CreateOnCallRotationOverrideForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreateOnCallRotationOverrideForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreateOnCallRotationOverrideForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*CreateOnCallRotationOverrideForbidden) createOnCallRotationOverrideRes() {}
+
 type CreateOnCallRotationOverrideNotFound struct {
 	Error OptString `json:"error"`
 }
@@ -2472,6 +3357,227 @@ func (s *CreateOnCallRotationOverrideUnprocessableEntity) SetErrors(val []string
 }
 
 func (*CreateOnCallRotationOverrideUnprocessableEntity) createOnCallRotationOverrideRes() {}
+
+type CreateOnCallRotationPaymentRequired struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreateOnCallRotationPaymentRequired) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreateOnCallRotationPaymentRequired) SetError(val string) {
+	s.Error = val
+}
+
+func (*CreateOnCallRotationPaymentRequired) createOnCallRotationRes() {}
+
+type CreateOnCallRotationReq struct {
+	// チームに足すローテーションの入力。並び順はチームの末尾になる.
+	Rotation CreateOnCallRotationReqRotation `json:"rotation"`
+}
+
+// GetRotation returns the value of Rotation.
+func (s *CreateOnCallRotationReq) GetRotation() CreateOnCallRotationReqRotation {
+	return s.Rotation
+}
+
+// SetRotation sets the value of Rotation.
+func (s *CreateOnCallRotationReq) SetRotation(val CreateOnCallRotationReqRotation) {
+	s.Rotation = val
+}
+
+// チームに足すローテーションの入力。並び順はチームの末尾になる.
+type CreateOnCallRotationReqRotation struct {
+	// ローテーションの基準になるタイムゾーン（IANA 形式。例 Asia/Tokyo）.
+	Timezone string `json:"timezone"`
+	// 最初のシフトの基準日時（ISO 8601）。shift_handoff_wday / shift_handoff_time
+	// に合わせて補正して保存する。 interval_days が 7
+	// の倍数のときは、この日時以前で直近の交代の曜日・時刻に、それ以外は同じ日の交代の時刻にする.
+	StartedAt string `json:"started_at"`
+	// 交代の時刻（HH:MM）。timezone における時刻.
+	ShiftHandoffTime string `json:"shift_handoff_time"`
+	// 交代の曜日（0 が日曜、6 が土曜）。interval_days が 7 の倍数のときは必須.
+	ShiftHandoffWday OptNilInt `json:"shift_handoff_wday"`
+	// 交代の間隔（日数、1〜14）。省略すると 7.
+	IntervalDays OptInt `json:"interval_days"`
+	// 参加者。送ると丸ごと置き換える（空の配列なら参加者なし）。省略すると、作成では参加者なし、更新では今の参加者のまま。
+	// 電話番号の確認が済んでいるユーザーだけを指定できる.
+	Participants []CreateOnCallRotationReqRotationParticipantsItem `json:"participants"`
+	// 有効な曜日・時間。送ると丸ごと置き換える（空の配列なら、いつでも有効）。省略すると、作成ではいつでも有効、更新では今のまま.
+	TimeSlots []CreateOnCallRotationReqRotationTimeSlotsItem `json:"time_slots"`
+}
+
+// GetTimezone returns the value of Timezone.
+func (s *CreateOnCallRotationReqRotation) GetTimezone() string {
+	return s.Timezone
+}
+
+// GetStartedAt returns the value of StartedAt.
+func (s *CreateOnCallRotationReqRotation) GetStartedAt() string {
+	return s.StartedAt
+}
+
+// GetShiftHandoffTime returns the value of ShiftHandoffTime.
+func (s *CreateOnCallRotationReqRotation) GetShiftHandoffTime() string {
+	return s.ShiftHandoffTime
+}
+
+// GetShiftHandoffWday returns the value of ShiftHandoffWday.
+func (s *CreateOnCallRotationReqRotation) GetShiftHandoffWday() OptNilInt {
+	return s.ShiftHandoffWday
+}
+
+// GetIntervalDays returns the value of IntervalDays.
+func (s *CreateOnCallRotationReqRotation) GetIntervalDays() OptInt {
+	return s.IntervalDays
+}
+
+// GetParticipants returns the value of Participants.
+func (s *CreateOnCallRotationReqRotation) GetParticipants() []CreateOnCallRotationReqRotationParticipantsItem {
+	return s.Participants
+}
+
+// GetTimeSlots returns the value of TimeSlots.
+func (s *CreateOnCallRotationReqRotation) GetTimeSlots() []CreateOnCallRotationReqRotationTimeSlotsItem {
+	return s.TimeSlots
+}
+
+// SetTimezone sets the value of Timezone.
+func (s *CreateOnCallRotationReqRotation) SetTimezone(val string) {
+	s.Timezone = val
+}
+
+// SetStartedAt sets the value of StartedAt.
+func (s *CreateOnCallRotationReqRotation) SetStartedAt(val string) {
+	s.StartedAt = val
+}
+
+// SetShiftHandoffTime sets the value of ShiftHandoffTime.
+func (s *CreateOnCallRotationReqRotation) SetShiftHandoffTime(val string) {
+	s.ShiftHandoffTime = val
+}
+
+// SetShiftHandoffWday sets the value of ShiftHandoffWday.
+func (s *CreateOnCallRotationReqRotation) SetShiftHandoffWday(val OptNilInt) {
+	s.ShiftHandoffWday = val
+}
+
+// SetIntervalDays sets the value of IntervalDays.
+func (s *CreateOnCallRotationReqRotation) SetIntervalDays(val OptInt) {
+	s.IntervalDays = val
+}
+
+// SetParticipants sets the value of Participants.
+func (s *CreateOnCallRotationReqRotation) SetParticipants(val []CreateOnCallRotationReqRotationParticipantsItem) {
+	s.Participants = val
+}
+
+// SetTimeSlots sets the value of TimeSlots.
+func (s *CreateOnCallRotationReqRotation) SetTimeSlots(val []CreateOnCallRotationReqRotationTimeSlotsItem) {
+	s.TimeSlots = val
+}
+
+type CreateOnCallRotationReqRotationParticipantsItem struct {
+	// ユーザーの sub（GET /api/v0/users で調べられる）.
+	UserSub string `json:"user_sub"`
+	// 当番の順番（0 から）.
+	Position int `json:"position"`
+}
+
+// GetUserSub returns the value of UserSub.
+func (s *CreateOnCallRotationReqRotationParticipantsItem) GetUserSub() string {
+	return s.UserSub
+}
+
+// GetPosition returns the value of Position.
+func (s *CreateOnCallRotationReqRotationParticipantsItem) GetPosition() int {
+	return s.Position
+}
+
+// SetUserSub sets the value of UserSub.
+func (s *CreateOnCallRotationReqRotationParticipantsItem) SetUserSub(val string) {
+	s.UserSub = val
+}
+
+// SetPosition sets the value of Position.
+func (s *CreateOnCallRotationReqRotationParticipantsItem) SetPosition(val int) {
+	s.Position = val
+}
+
+type CreateOnCallRotationReqRotationTimeSlotsItem struct {
+	// 0 が日曜、6 が土曜.
+	DayOfWeek int `json:"day_of_week"`
+	// 開始時刻（HH:MM）.
+	StartTime string `json:"start_time"`
+	// 終了時刻（HH:MM）。start_time より前なら翌日まで続く。23:59
+	// は日末までを含む.
+	EndTime string `json:"end_time"`
+}
+
+// GetDayOfWeek returns the value of DayOfWeek.
+func (s *CreateOnCallRotationReqRotationTimeSlotsItem) GetDayOfWeek() int {
+	return s.DayOfWeek
+}
+
+// GetStartTime returns the value of StartTime.
+func (s *CreateOnCallRotationReqRotationTimeSlotsItem) GetStartTime() string {
+	return s.StartTime
+}
+
+// GetEndTime returns the value of EndTime.
+func (s *CreateOnCallRotationReqRotationTimeSlotsItem) GetEndTime() string {
+	return s.EndTime
+}
+
+// SetDayOfWeek sets the value of DayOfWeek.
+func (s *CreateOnCallRotationReqRotationTimeSlotsItem) SetDayOfWeek(val int) {
+	s.DayOfWeek = val
+}
+
+// SetStartTime sets the value of StartTime.
+func (s *CreateOnCallRotationReqRotationTimeSlotsItem) SetStartTime(val string) {
+	s.StartTime = val
+}
+
+// SetEndTime sets the value of EndTime.
+func (s *CreateOnCallRotationReqRotationTimeSlotsItem) SetEndTime(val string) {
+	s.EndTime = val
+}
+
+type CreateOnCallRotationUnauthorized struct {
+	Errors []string `json:"errors"`
+}
+
+// GetErrors returns the value of Errors.
+func (s *CreateOnCallRotationUnauthorized) GetErrors() []string {
+	return s.Errors
+}
+
+// SetErrors sets the value of Errors.
+func (s *CreateOnCallRotationUnauthorized) SetErrors(val []string) {
+	s.Errors = val
+}
+
+func (*CreateOnCallRotationUnauthorized) createOnCallRotationRes() {}
+
+type CreateOnCallRotationUnprocessableEntity struct {
+	Errors []string `json:"errors"`
+}
+
+// GetErrors returns the value of Errors.
+func (s *CreateOnCallRotationUnprocessableEntity) GetErrors() []string {
+	return s.Errors
+}
+
+// SetErrors sets the value of Errors.
+func (s *CreateOnCallRotationUnprocessableEntity) SetErrors(val []string) {
+	s.Errors = val
+}
+
+func (*CreateOnCallRotationUnprocessableEntity) createOnCallRotationRes() {}
 
 type CreateOnCallTeamBadRequest struct {
 	Error OptString `json:"error"`
@@ -4306,6 +5412,22 @@ func (s *CreateOnCallTeamCreatedTeamRotationsItemTimeSlotsItem) SetEndTime(val s
 	s.EndTime = val
 }
 
+type CreateOnCallTeamForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreateOnCallTeamForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreateOnCallTeamForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*CreateOnCallTeamForbidden) createOnCallTeamRes() {}
+
 type CreateOnCallTeamPaymentRequired struct {
 	Error string `json:"error"`
 }
@@ -4340,7 +5462,7 @@ type CreateOnCallTeamReqTeam struct {
 	Name string `json:"name"`
 	// 色（6 桁の 16 進数、# なし）.
 	Color string `json:"color"`
-	// ローテーション。1 つ以上必要で、配列の順が並び順になる.
+	// ローテーション。配列の順が並び順になる。省略するか空の配列なら 0 件.
 	Rotations []CreateOnCallTeamReqTeamRotationsItem `json:"rotations"`
 }
 
@@ -4916,6 +6038,22 @@ func (s *CreateOnCallTriggerCreatedTriggerSourceFiltersItem) UnmarshalText(data 
 	}
 }
 
+type CreateOnCallTriggerForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreateOnCallTriggerForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreateOnCallTriggerForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*CreateOnCallTriggerForbidden) createOnCallTriggerRes() {}
+
 type CreateOnCallTriggerPaymentRequired struct {
 	Error string `json:"error"`
 }
@@ -5365,6 +6503,22 @@ func (s *CreateOnCallUserAbsenceCreatedAbsenceRepeatType) UnmarshalText(data []b
 	}
 }
 
+type CreateOnCallUserAbsenceForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreateOnCallUserAbsenceForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreateOnCallUserAbsenceForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*CreateOnCallUserAbsenceForbidden) createOnCallUserAbsenceRes() {}
+
 type CreateOnCallUserAbsenceNotFound struct {
 	Error OptString `json:"error"`
 }
@@ -5541,6 +6695,22 @@ func (s *CreateOnCallUserAbsenceUnprocessableEntity) SetErrors(val []string) {
 }
 
 func (*CreateOnCallUserAbsenceUnprocessableEntity) createOnCallUserAbsenceRes() {}
+
+type CreatePostmortemForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreatePostmortemForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreatePostmortemForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*CreatePostmortemForbidden) createPostmortemRes() {}
 
 type CreatePostmortemOK struct {
 	UUID  uuid.UUID `json:"uuid"`
@@ -5994,6 +7164,22 @@ func (s *CreatePostmortemTemplateCreatedPostmortemTemplate) SetUpdatedAt(val tim
 	s.UpdatedAt = val
 }
 
+type CreatePostmortemTemplateForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreatePostmortemTemplateForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreatePostmortemTemplateForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*CreatePostmortemTemplateForbidden) createPostmortemTemplateRes() {}
+
 type CreatePostmortemTemplatePaymentRequired struct {
 	Error string `json:"error"`
 }
@@ -6180,6 +7366,22 @@ func (s *CreateRunbookCreatedRunbook) SetUpdatedAt(val OptDateTime) {
 	s.UpdatedAt = val
 }
 
+type CreateRunbookForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreateRunbookForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreateRunbookForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*CreateRunbookForbidden) createRunbookRes() {}
+
 type CreateRunbookPaymentRequired struct {
 	Error string `json:"error"`
 }
@@ -6337,6 +7539,22 @@ func (s *CreateServiceCreatedService) SetName(val string) {
 	s.Name = val
 }
 
+type CreateServiceForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreateServiceForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreateServiceForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*CreateServiceForbidden) createServiceRes() {}
+
 type CreateServiceLabelCreated struct {
 	Label CreateServiceLabelCreatedLabel `json:"label"`
 }
@@ -6411,6 +7629,22 @@ func (s *CreateServiceLabelCreatedLabel) SetCreatedAt(val time.Time) {
 func (s *CreateServiceLabelCreatedLabel) SetUpdatedAt(val time.Time) {
 	s.UpdatedAt = val
 }
+
+type CreateServiceLabelForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreateServiceLabelForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreateServiceLabelForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*CreateServiceLabelForbidden) createServiceLabelRes() {}
 
 type CreateServiceLabelNotFound struct {
 	Error OptString `json:"error"`
@@ -6689,6 +7923,22 @@ func (s *CreateServiceRunbookRuleCreatedTarget) UnmarshalText(data []byte) error
 	}
 }
 
+type CreateServiceRunbookRuleForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *CreateServiceRunbookRuleForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *CreateServiceRunbookRuleForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*CreateServiceRunbookRuleForbidden) createServiceRunbookRuleRes() {}
+
 type CreateServiceRunbookRuleNotFound struct {
 	Error OptString `json:"error"`
 }
@@ -6892,6 +8142,22 @@ func (s *CreateServiceUnprocessableEntity) SetErrors(val []string) {
 
 func (*CreateServiceUnprocessableEntity) createServiceRes() {}
 
+type DeleteIncidentActionItemForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteIncidentActionItemForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteIncidentActionItemForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeleteIncidentActionItemForbidden) deleteIncidentActionItemRes() {}
+
 // DeleteIncidentActionItemNoContent is response for DeleteIncidentActionItem operation.
 type DeleteIncidentActionItemNoContent struct{}
 
@@ -6945,6 +8211,22 @@ func (s *DeleteIncidentActionItemUnauthorized) SetErrors(val []string) {
 
 func (*DeleteIncidentActionItemUnauthorized) deleteIncidentActionItemRes() {}
 
+type DeleteIncidentDescriptionTemplateForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteIncidentDescriptionTemplateForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteIncidentDescriptionTemplateForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeleteIncidentDescriptionTemplateForbidden) deleteIncidentDescriptionTemplateRes() {}
+
 // DeleteIncidentDescriptionTemplateNoContent is response for DeleteIncidentDescriptionTemplate operation.
 type DeleteIncidentDescriptionTemplateNoContent struct{}
 
@@ -6997,6 +8279,22 @@ func (s *DeleteIncidentDescriptionTemplateUnprocessableEntity) SetErrors(val []s
 }
 
 func (*DeleteIncidentDescriptionTemplateUnprocessableEntity) deleteIncidentDescriptionTemplateRes() {}
+
+type DeleteIncidentDocumentTemplateForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteIncidentDocumentTemplateForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteIncidentDocumentTemplateForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeleteIncidentDocumentTemplateForbidden) deleteIncidentDocumentTemplateRes() {}
 
 // DeleteIncidentDocumentTemplateNoContent is response for DeleteIncidentDocumentTemplate operation.
 type DeleteIncidentDocumentTemplateNoContent struct{}
@@ -7067,6 +8365,22 @@ func (s *DeleteIncidentDocumentTemplateUnprocessableEntity) SetErrors(val []stri
 
 func (*DeleteIncidentDocumentTemplateUnprocessableEntity) deleteIncidentDocumentTemplateRes() {}
 
+type DeleteIncidentForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteIncidentForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteIncidentForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeleteIncidentForbidden) deleteIncidentRes() {}
+
 // DeleteIncidentNoContent is response for DeleteIncident operation.
 type DeleteIncidentNoContent struct{}
 
@@ -7119,6 +8433,22 @@ func (s *DeleteIncidentUnauthorized) SetErrors(val []string) {
 }
 
 func (*DeleteIncidentUnauthorized) deleteIncidentRes() {}
+
+type DeleteOnCallEscalationPolicyForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteOnCallEscalationPolicyForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteOnCallEscalationPolicyForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeleteOnCallEscalationPolicyForbidden) deleteOnCallEscalationPolicyRes() {}
 
 // DeleteOnCallEscalationPolicyNoContent is response for DeleteOnCallEscalationPolicy operation.
 type DeleteOnCallEscalationPolicyNoContent struct{}
@@ -7189,6 +8519,59 @@ func (s *DeleteOnCallEscalationPolicyUnprocessableEntity) SetErrors(val []string
 
 func (*DeleteOnCallEscalationPolicyUnprocessableEntity) deleteOnCallEscalationPolicyRes() {}
 
+type DeleteOnCallRotationForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteOnCallRotationForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteOnCallRotationForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeleteOnCallRotationForbidden) deleteOnCallRotationRes() {}
+
+// DeleteOnCallRotationNoContent is response for DeleteOnCallRotation operation.
+type DeleteOnCallRotationNoContent struct{}
+
+func (*DeleteOnCallRotationNoContent) deleteOnCallRotationRes() {}
+
+type DeleteOnCallRotationNotFound struct {
+	Error OptString `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteOnCallRotationNotFound) GetError() OptString {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteOnCallRotationNotFound) SetError(val OptString) {
+	s.Error = val
+}
+
+func (*DeleteOnCallRotationNotFound) deleteOnCallRotationRes() {}
+
+type DeleteOnCallRotationOverrideForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteOnCallRotationOverrideForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteOnCallRotationOverrideForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeleteOnCallRotationOverrideForbidden) deleteOnCallRotationOverrideRes() {}
+
 // DeleteOnCallRotationOverrideNoContent is response for DeleteOnCallRotationOverride operation.
 type DeleteOnCallRotationOverrideNoContent struct{}
 
@@ -7241,6 +8624,54 @@ func (s *DeleteOnCallRotationOverrideUnauthorized) SetErrors(val []string) {
 }
 
 func (*DeleteOnCallRotationOverrideUnauthorized) deleteOnCallRotationOverrideRes() {}
+
+type DeleteOnCallRotationPaymentRequired struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteOnCallRotationPaymentRequired) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteOnCallRotationPaymentRequired) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeleteOnCallRotationPaymentRequired) deleteOnCallRotationRes() {}
+
+type DeleteOnCallRotationUnauthorized struct {
+	Errors []string `json:"errors"`
+}
+
+// GetErrors returns the value of Errors.
+func (s *DeleteOnCallRotationUnauthorized) GetErrors() []string {
+	return s.Errors
+}
+
+// SetErrors sets the value of Errors.
+func (s *DeleteOnCallRotationUnauthorized) SetErrors(val []string) {
+	s.Errors = val
+}
+
+func (*DeleteOnCallRotationUnauthorized) deleteOnCallRotationRes() {}
+
+type DeleteOnCallTeamForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteOnCallTeamForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteOnCallTeamForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeleteOnCallTeamForbidden) deleteOnCallTeamRes() {}
 
 // DeleteOnCallTeamNoContent is response for DeleteOnCallTeam operation.
 type DeleteOnCallTeamNoContent struct{}
@@ -7311,6 +8742,22 @@ func (s *DeleteOnCallTeamUnprocessableEntity) SetErrors(val []string) {
 
 func (*DeleteOnCallTeamUnprocessableEntity) deleteOnCallTeamRes() {}
 
+type DeleteOnCallTriggerForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteOnCallTriggerForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteOnCallTriggerForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeleteOnCallTriggerForbidden) deleteOnCallTriggerRes() {}
+
 // DeleteOnCallTriggerNoContent is response for DeleteOnCallTrigger operation.
 type DeleteOnCallTriggerNoContent struct{}
 
@@ -7363,6 +8810,22 @@ func (s *DeleteOnCallTriggerUnauthorized) SetErrors(val []string) {
 }
 
 func (*DeleteOnCallTriggerUnauthorized) deleteOnCallTriggerRes() {}
+
+type DeleteOnCallUserAbsenceForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteOnCallUserAbsenceForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteOnCallUserAbsenceForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeleteOnCallUserAbsenceForbidden) deleteOnCallUserAbsenceRes() {}
 
 // DeleteOnCallUserAbsenceNoContent is response for DeleteOnCallUserAbsence operation.
 type DeleteOnCallUserAbsenceNoContent struct{}
@@ -7417,6 +8880,22 @@ func (s *DeleteOnCallUserAbsenceUnauthorized) SetErrors(val []string) {
 
 func (*DeleteOnCallUserAbsenceUnauthorized) deleteOnCallUserAbsenceRes() {}
 
+type DeletePostmortemForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeletePostmortemForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeletePostmortemForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeletePostmortemForbidden) deletePostmortemRes() {}
+
 // DeletePostmortemNoContent is response for DeletePostmortem operation.
 type DeletePostmortemNoContent struct{}
 
@@ -7453,6 +8932,22 @@ func (s *DeletePostmortemPaymentRequired) SetError(val string) {
 }
 
 func (*DeletePostmortemPaymentRequired) deletePostmortemRes() {}
+
+type DeletePostmortemTemplateByUuidForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeletePostmortemTemplateByUuidForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeletePostmortemTemplateByUuidForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeletePostmortemTemplateByUuidForbidden) deletePostmortemTemplateByUuidRes() {}
 
 // DeletePostmortemTemplateByUuidNoContent is response for DeletePostmortemTemplateByUuid operation.
 type DeletePostmortemTemplateByUuidNoContent struct{}
@@ -7523,6 +9018,22 @@ func (s *DeletePostmortemUnauthorized) SetErrors(val []string) {
 
 func (*DeletePostmortemUnauthorized) deletePostmortemRes() {}
 
+type DeleteRunbookForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteRunbookForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteRunbookForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeleteRunbookForbidden) deleteRunbookRes() {}
+
 // DeleteRunbookNoContent is response for DeleteRunbook operation.
 type DeleteRunbookNoContent struct{}
 
@@ -7591,6 +9102,38 @@ func (s *DeleteRunbookUnprocessableEntity) SetErrors(val []string) {
 }
 
 func (*DeleteRunbookUnprocessableEntity) deleteRunbookRes() {}
+
+type DeleteServiceForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteServiceForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteServiceForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeleteServiceForbidden) deleteServiceRes() {}
+
+type DeleteServiceLabelForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteServiceLabelForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteServiceLabelForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeleteServiceLabelForbidden) deleteServiceLabelRes() {}
 
 // DeleteServiceLabelNoContent is response for DeleteServiceLabel operation.
 type DeleteServiceLabelNoContent struct{}
@@ -7666,6 +9209,22 @@ func (s *DeleteServiceNotFound) SetError(val OptString) {
 
 func (*DeleteServiceNotFound) deleteServiceRes() {}
 
+type DeleteServiceNotificationSlackChannelForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteServiceNotificationSlackChannelForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteServiceNotificationSlackChannelForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeleteServiceNotificationSlackChannelForbidden) deleteServiceNotificationSlackChannelRes() {}
+
 // DeleteServiceNotificationSlackChannelNoContent is response for DeleteServiceNotificationSlackChannel operation.
 type DeleteServiceNotificationSlackChannelNoContent struct{}
 
@@ -7736,6 +9295,22 @@ func (s *DeleteServicePaymentRequired) SetError(val string) {
 }
 
 func (*DeleteServicePaymentRequired) deleteServiceRes() {}
+
+type DeleteServiceRunbookRuleForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *DeleteServiceRunbookRuleForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *DeleteServiceRunbookRuleForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*DeleteServiceRunbookRuleForbidden) deleteServiceRunbookRuleRes() {}
 
 // DeleteServiceRunbookRuleNoContent is response for DeleteServiceRunbookRule operation.
 type DeleteServiceRunbookRuleNoContent struct{}
@@ -10138,6 +11713,779 @@ func (s *GetOnCallEscalationPolicyUnauthorized) SetErrors(val []string) {
 
 func (*GetOnCallEscalationPolicyUnauthorized) getOnCallEscalationPolicyRes() {}
 
+type GetOnCallRotationNotFound struct {
+	Error OptString `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *GetOnCallRotationNotFound) GetError() OptString {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *GetOnCallRotationNotFound) SetError(val OptString) {
+	s.Error = val
+}
+
+func (*GetOnCallRotationNotFound) getOnCallRotationRes() {}
+
+type GetOnCallRotationOK struct {
+	// ローテーション 1
+	// 件。チームのレスポンスのローテーションに、属するチームの uuid
+	// を足したもの.
+	Rotation GetOnCallRotationOKRotation `json:"rotation"`
+}
+
+// GetRotation returns the value of Rotation.
+func (s *GetOnCallRotationOK) GetRotation() GetOnCallRotationOKRotation {
+	return s.Rotation
+}
+
+// SetRotation sets the value of Rotation.
+func (s *GetOnCallRotationOK) SetRotation(val GetOnCallRotationOKRotation) {
+	s.Rotation = val
+}
+
+func (*GetOnCallRotationOK) getOnCallRotationRes() {}
+
+// Merged schema.
+type GetOnCallRotationOKRotation struct {
+	UUID uuid.UUID `json:"uuid"`
+	// 同じチームの中の並び順。有効な時間が重なったときは小さい方のローテーションの当番が呼ばれる.
+	Position int `json:"position"`
+	// ローテーションの基準になるタイムゾーン（IANA 形式）。started_at
+	// のオフセットもこれに従う.
+	Timezone string `json:"timezone"`
+	// 最初のシフトが始まった日時。ここから引き継ぎの曜日と時刻が決まる.
+	StartedAt time.Time `json:"started_at"`
+	// 交代の間隔（日数）。started_at から interval_days
+	// 日ごとに次の参加者へ引き継ぐ。7 なら毎週.
+	IntervalDays int `json:"interval_days"`
+	// 引き継ぎの曜日。0 が日曜、6 が土曜。 interval_days が 7
+	// の倍数でないときは、引き継ぎの曜日が毎回変わるため null になる.
+	ShiftHandoffWday NilInt `json:"shift_handoff_wday"`
+	// 引き継ぎの時刻（HH:MM）。timezone における時刻.
+	ShiftHandoffTime string `json:"shift_handoff_time"`
+	// このローテーションが有効な曜日・時間。day_of_week、start_time の昇順。
+	// 空のときはいつでも有効.
+	TimeSlots []GetOnCallRotationOKRotationTimeSlotsItem `json:"time_slots"`
+	// Position の昇順.
+	Participants []GetOnCallRotationOKRotationParticipantsItem `json:"participants"`
+	// 現在の当番。次の場合は null になる。 参加者が全員不在のとき /
+	// ローテーションがまだ始まっていないとき / 参加者が 1 人もいないとき /
+	// 今がこのローテーションの有効な曜日・時間（time_slots）の外のとき。
+	// participants のいずれかと同じ要素が入るため、absent は常に false になる。.
+	OnDutyParticipant NilGetOnCallRotationOKRotationOnDutyParticipant `json:"on_duty_participant"`
+	// ローテーションが属するチームの uuid.
+	TeamUUID uuid.UUID `json:"team_uuid"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *GetOnCallRotationOKRotation) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetPosition returns the value of Position.
+func (s *GetOnCallRotationOKRotation) GetPosition() int {
+	return s.Position
+}
+
+// GetTimezone returns the value of Timezone.
+func (s *GetOnCallRotationOKRotation) GetTimezone() string {
+	return s.Timezone
+}
+
+// GetStartedAt returns the value of StartedAt.
+func (s *GetOnCallRotationOKRotation) GetStartedAt() time.Time {
+	return s.StartedAt
+}
+
+// GetIntervalDays returns the value of IntervalDays.
+func (s *GetOnCallRotationOKRotation) GetIntervalDays() int {
+	return s.IntervalDays
+}
+
+// GetShiftHandoffWday returns the value of ShiftHandoffWday.
+func (s *GetOnCallRotationOKRotation) GetShiftHandoffWday() NilInt {
+	return s.ShiftHandoffWday
+}
+
+// GetShiftHandoffTime returns the value of ShiftHandoffTime.
+func (s *GetOnCallRotationOKRotation) GetShiftHandoffTime() string {
+	return s.ShiftHandoffTime
+}
+
+// GetTimeSlots returns the value of TimeSlots.
+func (s *GetOnCallRotationOKRotation) GetTimeSlots() []GetOnCallRotationOKRotationTimeSlotsItem {
+	return s.TimeSlots
+}
+
+// GetParticipants returns the value of Participants.
+func (s *GetOnCallRotationOKRotation) GetParticipants() []GetOnCallRotationOKRotationParticipantsItem {
+	return s.Participants
+}
+
+// GetOnDutyParticipant returns the value of OnDutyParticipant.
+func (s *GetOnCallRotationOKRotation) GetOnDutyParticipant() NilGetOnCallRotationOKRotationOnDutyParticipant {
+	return s.OnDutyParticipant
+}
+
+// GetTeamUUID returns the value of TeamUUID.
+func (s *GetOnCallRotationOKRotation) GetTeamUUID() uuid.UUID {
+	return s.TeamUUID
+}
+
+// SetUUID sets the value of UUID.
+func (s *GetOnCallRotationOKRotation) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetPosition sets the value of Position.
+func (s *GetOnCallRotationOKRotation) SetPosition(val int) {
+	s.Position = val
+}
+
+// SetTimezone sets the value of Timezone.
+func (s *GetOnCallRotationOKRotation) SetTimezone(val string) {
+	s.Timezone = val
+}
+
+// SetStartedAt sets the value of StartedAt.
+func (s *GetOnCallRotationOKRotation) SetStartedAt(val time.Time) {
+	s.StartedAt = val
+}
+
+// SetIntervalDays sets the value of IntervalDays.
+func (s *GetOnCallRotationOKRotation) SetIntervalDays(val int) {
+	s.IntervalDays = val
+}
+
+// SetShiftHandoffWday sets the value of ShiftHandoffWday.
+func (s *GetOnCallRotationOKRotation) SetShiftHandoffWday(val NilInt) {
+	s.ShiftHandoffWday = val
+}
+
+// SetShiftHandoffTime sets the value of ShiftHandoffTime.
+func (s *GetOnCallRotationOKRotation) SetShiftHandoffTime(val string) {
+	s.ShiftHandoffTime = val
+}
+
+// SetTimeSlots sets the value of TimeSlots.
+func (s *GetOnCallRotationOKRotation) SetTimeSlots(val []GetOnCallRotationOKRotationTimeSlotsItem) {
+	s.TimeSlots = val
+}
+
+// SetParticipants sets the value of Participants.
+func (s *GetOnCallRotationOKRotation) SetParticipants(val []GetOnCallRotationOKRotationParticipantsItem) {
+	s.Participants = val
+}
+
+// SetOnDutyParticipant sets the value of OnDutyParticipant.
+func (s *GetOnCallRotationOKRotation) SetOnDutyParticipant(val NilGetOnCallRotationOKRotationOnDutyParticipant) {
+	s.OnDutyParticipant = val
+}
+
+// SetTeamUUID sets the value of TeamUUID.
+func (s *GetOnCallRotationOKRotation) SetTeamUUID(val uuid.UUID) {
+	s.TeamUUID = val
+}
+
+type GetOnCallRotationOKRotationOnDutyParticipant struct {
+	UUID uuid.UUID `json:"uuid"`
+	// ローテーションの順番。0 から始まる。代役（role が
+	// substitute）は順番を持たないので null.
+	Position NilInt `json:"position"`
+	// Member: ローテーションの順番に入るメンバー。 substitute:
+	// 代役として登録された期間だけ当番になる人。on_duty_participant
+	// にだけ現れ、participants には含まれない.
+	Role GetOnCallRotationOKRotationOnDutyParticipantRole `json:"role"`
+	// 現在、不在として登録されているかどうか.
+	Absent bool                                             `json:"absent"`
+	User   GetOnCallRotationOKRotationOnDutyParticipantUser `json:"user"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *GetOnCallRotationOKRotationOnDutyParticipant) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetPosition returns the value of Position.
+func (s *GetOnCallRotationOKRotationOnDutyParticipant) GetPosition() NilInt {
+	return s.Position
+}
+
+// GetRole returns the value of Role.
+func (s *GetOnCallRotationOKRotationOnDutyParticipant) GetRole() GetOnCallRotationOKRotationOnDutyParticipantRole {
+	return s.Role
+}
+
+// GetAbsent returns the value of Absent.
+func (s *GetOnCallRotationOKRotationOnDutyParticipant) GetAbsent() bool {
+	return s.Absent
+}
+
+// GetUser returns the value of User.
+func (s *GetOnCallRotationOKRotationOnDutyParticipant) GetUser() GetOnCallRotationOKRotationOnDutyParticipantUser {
+	return s.User
+}
+
+// SetUUID sets the value of UUID.
+func (s *GetOnCallRotationOKRotationOnDutyParticipant) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetPosition sets the value of Position.
+func (s *GetOnCallRotationOKRotationOnDutyParticipant) SetPosition(val NilInt) {
+	s.Position = val
+}
+
+// SetRole sets the value of Role.
+func (s *GetOnCallRotationOKRotationOnDutyParticipant) SetRole(val GetOnCallRotationOKRotationOnDutyParticipantRole) {
+	s.Role = val
+}
+
+// SetAbsent sets the value of Absent.
+func (s *GetOnCallRotationOKRotationOnDutyParticipant) SetAbsent(val bool) {
+	s.Absent = val
+}
+
+// SetUser sets the value of User.
+func (s *GetOnCallRotationOKRotationOnDutyParticipant) SetUser(val GetOnCallRotationOKRotationOnDutyParticipantUser) {
+	s.User = val
+}
+
+// Member: ローテーションの順番に入るメンバー。 substitute:
+// 代役として登録された期間だけ当番になる人。on_duty_participant
+// にだけ現れ、participants には含まれない.
+type GetOnCallRotationOKRotationOnDutyParticipantRole string
+
+const (
+	GetOnCallRotationOKRotationOnDutyParticipantRoleMember     GetOnCallRotationOKRotationOnDutyParticipantRole = "member"
+	GetOnCallRotationOKRotationOnDutyParticipantRoleSubstitute GetOnCallRotationOKRotationOnDutyParticipantRole = "substitute"
+)
+
+// AllValues returns all GetOnCallRotationOKRotationOnDutyParticipantRole values.
+func (GetOnCallRotationOKRotationOnDutyParticipantRole) AllValues() []GetOnCallRotationOKRotationOnDutyParticipantRole {
+	return []GetOnCallRotationOKRotationOnDutyParticipantRole{
+		GetOnCallRotationOKRotationOnDutyParticipantRoleMember,
+		GetOnCallRotationOKRotationOnDutyParticipantRoleSubstitute,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s GetOnCallRotationOKRotationOnDutyParticipantRole) MarshalText() ([]byte, error) {
+	switch s {
+	case GetOnCallRotationOKRotationOnDutyParticipantRoleMember:
+		return []byte(s), nil
+	case GetOnCallRotationOKRotationOnDutyParticipantRoleSubstitute:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantRole) UnmarshalText(data []byte) error {
+	switch GetOnCallRotationOKRotationOnDutyParticipantRole(data) {
+	case GetOnCallRotationOKRotationOnDutyParticipantRoleMember:
+		*s = GetOnCallRotationOKRotationOnDutyParticipantRoleMember
+		return nil
+	case GetOnCallRotationOKRotationOnDutyParticipantRoleSubstitute:
+		*s = GetOnCallRotationOKRotationOnDutyParticipantRoleSubstitute
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type GetOnCallRotationOKRotationOnDutyParticipantUser struct {
+	Sub       string                                                       `json:"sub"`
+	Nickname  string                                                       `json:"nickname"`
+	Picture   string                                                       `json:"picture"`
+	Status    GetOnCallRotationOKRotationOnDutyParticipantUserStatus       `json:"status"`
+	SlackUser NilGetOnCallRotationOKRotationOnDutyParticipantUserSlackUser `json:"slack_user"`
+	// 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。.
+	PhoneVerified bool      `json:"phone_verified"`
+	CreatedAt     time.Time `json:"created_at"`
+}
+
+// GetSub returns the value of Sub.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantUser) GetSub() string {
+	return s.Sub
+}
+
+// GetNickname returns the value of Nickname.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantUser) GetNickname() string {
+	return s.Nickname
+}
+
+// GetPicture returns the value of Picture.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantUser) GetPicture() string {
+	return s.Picture
+}
+
+// GetStatus returns the value of Status.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantUser) GetStatus() GetOnCallRotationOKRotationOnDutyParticipantUserStatus {
+	return s.Status
+}
+
+// GetSlackUser returns the value of SlackUser.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantUser) GetSlackUser() NilGetOnCallRotationOKRotationOnDutyParticipantUserSlackUser {
+	return s.SlackUser
+}
+
+// GetPhoneVerified returns the value of PhoneVerified.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantUser) GetPhoneVerified() bool {
+	return s.PhoneVerified
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantUser) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// SetSub sets the value of Sub.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantUser) SetSub(val string) {
+	s.Sub = val
+}
+
+// SetNickname sets the value of Nickname.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantUser) SetNickname(val string) {
+	s.Nickname = val
+}
+
+// SetPicture sets the value of Picture.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantUser) SetPicture(val string) {
+	s.Picture = val
+}
+
+// SetStatus sets the value of Status.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantUser) SetStatus(val GetOnCallRotationOKRotationOnDutyParticipantUserStatus) {
+	s.Status = val
+}
+
+// SetSlackUser sets the value of SlackUser.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantUser) SetSlackUser(val NilGetOnCallRotationOKRotationOnDutyParticipantUserSlackUser) {
+	s.SlackUser = val
+}
+
+// SetPhoneVerified sets the value of PhoneVerified.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantUser) SetPhoneVerified(val bool) {
+	s.PhoneVerified = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantUser) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+type GetOnCallRotationOKRotationOnDutyParticipantUserSlackUser struct {
+	Key string `json:"key"`
+}
+
+// GetKey returns the value of Key.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantUserSlackUser) GetKey() string {
+	return s.Key
+}
+
+// SetKey sets the value of Key.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantUserSlackUser) SetKey(val string) {
+	s.Key = val
+}
+
+type GetOnCallRotationOKRotationOnDutyParticipantUserStatus string
+
+const (
+	GetOnCallRotationOKRotationOnDutyParticipantUserStatusActive            GetOnCallRotationOKRotationOnDutyParticipantUserStatus = "active"
+	GetOnCallRotationOKRotationOnDutyParticipantUserStatusInactive          GetOnCallRotationOKRotationOnDutyParticipantUserStatus = "inactive"
+	GetOnCallRotationOKRotationOnDutyParticipantUserStatusInvited           GetOnCallRotationOKRotationOnDutyParticipantUserStatus = "invited"
+	GetOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationPending GetOnCallRotationOKRotationOnDutyParticipantUserStatus = "invitation_pending"
+	GetOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationFailed  GetOnCallRotationOKRotationOnDutyParticipantUserStatus = "invitation_failed"
+	GetOnCallRotationOKRotationOnDutyParticipantUserStatusDeactivated       GetOnCallRotationOKRotationOnDutyParticipantUserStatus = "deactivated"
+)
+
+// AllValues returns all GetOnCallRotationOKRotationOnDutyParticipantUserStatus values.
+func (GetOnCallRotationOKRotationOnDutyParticipantUserStatus) AllValues() []GetOnCallRotationOKRotationOnDutyParticipantUserStatus {
+	return []GetOnCallRotationOKRotationOnDutyParticipantUserStatus{
+		GetOnCallRotationOKRotationOnDutyParticipantUserStatusActive,
+		GetOnCallRotationOKRotationOnDutyParticipantUserStatusInactive,
+		GetOnCallRotationOKRotationOnDutyParticipantUserStatusInvited,
+		GetOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationPending,
+		GetOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationFailed,
+		GetOnCallRotationOKRotationOnDutyParticipantUserStatusDeactivated,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s GetOnCallRotationOKRotationOnDutyParticipantUserStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case GetOnCallRotationOKRotationOnDutyParticipantUserStatusActive:
+		return []byte(s), nil
+	case GetOnCallRotationOKRotationOnDutyParticipantUserStatusInactive:
+		return []byte(s), nil
+	case GetOnCallRotationOKRotationOnDutyParticipantUserStatusInvited:
+		return []byte(s), nil
+	case GetOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationPending:
+		return []byte(s), nil
+	case GetOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationFailed:
+		return []byte(s), nil
+	case GetOnCallRotationOKRotationOnDutyParticipantUserStatusDeactivated:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *GetOnCallRotationOKRotationOnDutyParticipantUserStatus) UnmarshalText(data []byte) error {
+	switch GetOnCallRotationOKRotationOnDutyParticipantUserStatus(data) {
+	case GetOnCallRotationOKRotationOnDutyParticipantUserStatusActive:
+		*s = GetOnCallRotationOKRotationOnDutyParticipantUserStatusActive
+		return nil
+	case GetOnCallRotationOKRotationOnDutyParticipantUserStatusInactive:
+		*s = GetOnCallRotationOKRotationOnDutyParticipantUserStatusInactive
+		return nil
+	case GetOnCallRotationOKRotationOnDutyParticipantUserStatusInvited:
+		*s = GetOnCallRotationOKRotationOnDutyParticipantUserStatusInvited
+		return nil
+	case GetOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationPending:
+		*s = GetOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationPending
+		return nil
+	case GetOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationFailed:
+		*s = GetOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationFailed
+		return nil
+	case GetOnCallRotationOKRotationOnDutyParticipantUserStatusDeactivated:
+		*s = GetOnCallRotationOKRotationOnDutyParticipantUserStatusDeactivated
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type GetOnCallRotationOKRotationParticipantsItem struct {
+	UUID uuid.UUID `json:"uuid"`
+	// ローテーションの順番。0 から始まる。代役（role が
+	// substitute）は順番を持たないので null.
+	Position NilInt `json:"position"`
+	// Member: ローテーションの順番に入るメンバー。 substitute:
+	// 代役として登録された期間だけ当番になる人。on_duty_participant
+	// にだけ現れ、participants には含まれない.
+	Role GetOnCallRotationOKRotationParticipantsItemRole `json:"role"`
+	// 現在、不在として登録されているかどうか.
+	Absent bool                                            `json:"absent"`
+	User   GetOnCallRotationOKRotationParticipantsItemUser `json:"user"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *GetOnCallRotationOKRotationParticipantsItem) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetPosition returns the value of Position.
+func (s *GetOnCallRotationOKRotationParticipantsItem) GetPosition() NilInt {
+	return s.Position
+}
+
+// GetRole returns the value of Role.
+func (s *GetOnCallRotationOKRotationParticipantsItem) GetRole() GetOnCallRotationOKRotationParticipantsItemRole {
+	return s.Role
+}
+
+// GetAbsent returns the value of Absent.
+func (s *GetOnCallRotationOKRotationParticipantsItem) GetAbsent() bool {
+	return s.Absent
+}
+
+// GetUser returns the value of User.
+func (s *GetOnCallRotationOKRotationParticipantsItem) GetUser() GetOnCallRotationOKRotationParticipantsItemUser {
+	return s.User
+}
+
+// SetUUID sets the value of UUID.
+func (s *GetOnCallRotationOKRotationParticipantsItem) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetPosition sets the value of Position.
+func (s *GetOnCallRotationOKRotationParticipantsItem) SetPosition(val NilInt) {
+	s.Position = val
+}
+
+// SetRole sets the value of Role.
+func (s *GetOnCallRotationOKRotationParticipantsItem) SetRole(val GetOnCallRotationOKRotationParticipantsItemRole) {
+	s.Role = val
+}
+
+// SetAbsent sets the value of Absent.
+func (s *GetOnCallRotationOKRotationParticipantsItem) SetAbsent(val bool) {
+	s.Absent = val
+}
+
+// SetUser sets the value of User.
+func (s *GetOnCallRotationOKRotationParticipantsItem) SetUser(val GetOnCallRotationOKRotationParticipantsItemUser) {
+	s.User = val
+}
+
+// Member: ローテーションの順番に入るメンバー。 substitute:
+// 代役として登録された期間だけ当番になる人。on_duty_participant
+// にだけ現れ、participants には含まれない.
+type GetOnCallRotationOKRotationParticipantsItemRole string
+
+const (
+	GetOnCallRotationOKRotationParticipantsItemRoleMember     GetOnCallRotationOKRotationParticipantsItemRole = "member"
+	GetOnCallRotationOKRotationParticipantsItemRoleSubstitute GetOnCallRotationOKRotationParticipantsItemRole = "substitute"
+)
+
+// AllValues returns all GetOnCallRotationOKRotationParticipantsItemRole values.
+func (GetOnCallRotationOKRotationParticipantsItemRole) AllValues() []GetOnCallRotationOKRotationParticipantsItemRole {
+	return []GetOnCallRotationOKRotationParticipantsItemRole{
+		GetOnCallRotationOKRotationParticipantsItemRoleMember,
+		GetOnCallRotationOKRotationParticipantsItemRoleSubstitute,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s GetOnCallRotationOKRotationParticipantsItemRole) MarshalText() ([]byte, error) {
+	switch s {
+	case GetOnCallRotationOKRotationParticipantsItemRoleMember:
+		return []byte(s), nil
+	case GetOnCallRotationOKRotationParticipantsItemRoleSubstitute:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *GetOnCallRotationOKRotationParticipantsItemRole) UnmarshalText(data []byte) error {
+	switch GetOnCallRotationOKRotationParticipantsItemRole(data) {
+	case GetOnCallRotationOKRotationParticipantsItemRoleMember:
+		*s = GetOnCallRotationOKRotationParticipantsItemRoleMember
+		return nil
+	case GetOnCallRotationOKRotationParticipantsItemRoleSubstitute:
+		*s = GetOnCallRotationOKRotationParticipantsItemRoleSubstitute
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type GetOnCallRotationOKRotationParticipantsItemUser struct {
+	Sub       string                                                      `json:"sub"`
+	Nickname  string                                                      `json:"nickname"`
+	Picture   string                                                      `json:"picture"`
+	Status    GetOnCallRotationOKRotationParticipantsItemUserStatus       `json:"status"`
+	SlackUser NilGetOnCallRotationOKRotationParticipantsItemUserSlackUser `json:"slack_user"`
+	// 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。.
+	PhoneVerified bool      `json:"phone_verified"`
+	CreatedAt     time.Time `json:"created_at"`
+}
+
+// GetSub returns the value of Sub.
+func (s *GetOnCallRotationOKRotationParticipantsItemUser) GetSub() string {
+	return s.Sub
+}
+
+// GetNickname returns the value of Nickname.
+func (s *GetOnCallRotationOKRotationParticipantsItemUser) GetNickname() string {
+	return s.Nickname
+}
+
+// GetPicture returns the value of Picture.
+func (s *GetOnCallRotationOKRotationParticipantsItemUser) GetPicture() string {
+	return s.Picture
+}
+
+// GetStatus returns the value of Status.
+func (s *GetOnCallRotationOKRotationParticipantsItemUser) GetStatus() GetOnCallRotationOKRotationParticipantsItemUserStatus {
+	return s.Status
+}
+
+// GetSlackUser returns the value of SlackUser.
+func (s *GetOnCallRotationOKRotationParticipantsItemUser) GetSlackUser() NilGetOnCallRotationOKRotationParticipantsItemUserSlackUser {
+	return s.SlackUser
+}
+
+// GetPhoneVerified returns the value of PhoneVerified.
+func (s *GetOnCallRotationOKRotationParticipantsItemUser) GetPhoneVerified() bool {
+	return s.PhoneVerified
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *GetOnCallRotationOKRotationParticipantsItemUser) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// SetSub sets the value of Sub.
+func (s *GetOnCallRotationOKRotationParticipantsItemUser) SetSub(val string) {
+	s.Sub = val
+}
+
+// SetNickname sets the value of Nickname.
+func (s *GetOnCallRotationOKRotationParticipantsItemUser) SetNickname(val string) {
+	s.Nickname = val
+}
+
+// SetPicture sets the value of Picture.
+func (s *GetOnCallRotationOKRotationParticipantsItemUser) SetPicture(val string) {
+	s.Picture = val
+}
+
+// SetStatus sets the value of Status.
+func (s *GetOnCallRotationOKRotationParticipantsItemUser) SetStatus(val GetOnCallRotationOKRotationParticipantsItemUserStatus) {
+	s.Status = val
+}
+
+// SetSlackUser sets the value of SlackUser.
+func (s *GetOnCallRotationOKRotationParticipantsItemUser) SetSlackUser(val NilGetOnCallRotationOKRotationParticipantsItemUserSlackUser) {
+	s.SlackUser = val
+}
+
+// SetPhoneVerified sets the value of PhoneVerified.
+func (s *GetOnCallRotationOKRotationParticipantsItemUser) SetPhoneVerified(val bool) {
+	s.PhoneVerified = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *GetOnCallRotationOKRotationParticipantsItemUser) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+type GetOnCallRotationOKRotationParticipantsItemUserSlackUser struct {
+	Key string `json:"key"`
+}
+
+// GetKey returns the value of Key.
+func (s *GetOnCallRotationOKRotationParticipantsItemUserSlackUser) GetKey() string {
+	return s.Key
+}
+
+// SetKey sets the value of Key.
+func (s *GetOnCallRotationOKRotationParticipantsItemUserSlackUser) SetKey(val string) {
+	s.Key = val
+}
+
+type GetOnCallRotationOKRotationParticipantsItemUserStatus string
+
+const (
+	GetOnCallRotationOKRotationParticipantsItemUserStatusActive            GetOnCallRotationOKRotationParticipantsItemUserStatus = "active"
+	GetOnCallRotationOKRotationParticipantsItemUserStatusInactive          GetOnCallRotationOKRotationParticipantsItemUserStatus = "inactive"
+	GetOnCallRotationOKRotationParticipantsItemUserStatusInvited           GetOnCallRotationOKRotationParticipantsItemUserStatus = "invited"
+	GetOnCallRotationOKRotationParticipantsItemUserStatusInvitationPending GetOnCallRotationOKRotationParticipantsItemUserStatus = "invitation_pending"
+	GetOnCallRotationOKRotationParticipantsItemUserStatusInvitationFailed  GetOnCallRotationOKRotationParticipantsItemUserStatus = "invitation_failed"
+	GetOnCallRotationOKRotationParticipantsItemUserStatusDeactivated       GetOnCallRotationOKRotationParticipantsItemUserStatus = "deactivated"
+)
+
+// AllValues returns all GetOnCallRotationOKRotationParticipantsItemUserStatus values.
+func (GetOnCallRotationOKRotationParticipantsItemUserStatus) AllValues() []GetOnCallRotationOKRotationParticipantsItemUserStatus {
+	return []GetOnCallRotationOKRotationParticipantsItemUserStatus{
+		GetOnCallRotationOKRotationParticipantsItemUserStatusActive,
+		GetOnCallRotationOKRotationParticipantsItemUserStatusInactive,
+		GetOnCallRotationOKRotationParticipantsItemUserStatusInvited,
+		GetOnCallRotationOKRotationParticipantsItemUserStatusInvitationPending,
+		GetOnCallRotationOKRotationParticipantsItemUserStatusInvitationFailed,
+		GetOnCallRotationOKRotationParticipantsItemUserStatusDeactivated,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s GetOnCallRotationOKRotationParticipantsItemUserStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case GetOnCallRotationOKRotationParticipantsItemUserStatusActive:
+		return []byte(s), nil
+	case GetOnCallRotationOKRotationParticipantsItemUserStatusInactive:
+		return []byte(s), nil
+	case GetOnCallRotationOKRotationParticipantsItemUserStatusInvited:
+		return []byte(s), nil
+	case GetOnCallRotationOKRotationParticipantsItemUserStatusInvitationPending:
+		return []byte(s), nil
+	case GetOnCallRotationOKRotationParticipantsItemUserStatusInvitationFailed:
+		return []byte(s), nil
+	case GetOnCallRotationOKRotationParticipantsItemUserStatusDeactivated:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *GetOnCallRotationOKRotationParticipantsItemUserStatus) UnmarshalText(data []byte) error {
+	switch GetOnCallRotationOKRotationParticipantsItemUserStatus(data) {
+	case GetOnCallRotationOKRotationParticipantsItemUserStatusActive:
+		*s = GetOnCallRotationOKRotationParticipantsItemUserStatusActive
+		return nil
+	case GetOnCallRotationOKRotationParticipantsItemUserStatusInactive:
+		*s = GetOnCallRotationOKRotationParticipantsItemUserStatusInactive
+		return nil
+	case GetOnCallRotationOKRotationParticipantsItemUserStatusInvited:
+		*s = GetOnCallRotationOKRotationParticipantsItemUserStatusInvited
+		return nil
+	case GetOnCallRotationOKRotationParticipantsItemUserStatusInvitationPending:
+		*s = GetOnCallRotationOKRotationParticipantsItemUserStatusInvitationPending
+		return nil
+	case GetOnCallRotationOKRotationParticipantsItemUserStatusInvitationFailed:
+		*s = GetOnCallRotationOKRotationParticipantsItemUserStatusInvitationFailed
+		return nil
+	case GetOnCallRotationOKRotationParticipantsItemUserStatusDeactivated:
+		*s = GetOnCallRotationOKRotationParticipantsItemUserStatusDeactivated
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type GetOnCallRotationOKRotationTimeSlotsItem struct {
+	UUID uuid.UUID `json:"uuid"`
+	// 0 が日曜、6 が土曜.
+	DayOfWeek int `json:"day_of_week"`
+	// 開始時刻（HH:MM）。ローテーションの timezone における時刻.
+	StartTime string `json:"start_time"`
+	// 終了時刻（HH:MM）。ローテーションの timezone における時刻。 start_time
+	// より前の値のときは翌日まで続く時間帯を表す（例 22:00-02:00）。 23:59
+	// は日末（翌日 00:00 の直前）までを含む。.
+	EndTime string `json:"end_time"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *GetOnCallRotationOKRotationTimeSlotsItem) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetDayOfWeek returns the value of DayOfWeek.
+func (s *GetOnCallRotationOKRotationTimeSlotsItem) GetDayOfWeek() int {
+	return s.DayOfWeek
+}
+
+// GetStartTime returns the value of StartTime.
+func (s *GetOnCallRotationOKRotationTimeSlotsItem) GetStartTime() string {
+	return s.StartTime
+}
+
+// GetEndTime returns the value of EndTime.
+func (s *GetOnCallRotationOKRotationTimeSlotsItem) GetEndTime() string {
+	return s.EndTime
+}
+
+// SetUUID sets the value of UUID.
+func (s *GetOnCallRotationOKRotationTimeSlotsItem) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetDayOfWeek sets the value of DayOfWeek.
+func (s *GetOnCallRotationOKRotationTimeSlotsItem) SetDayOfWeek(val int) {
+	s.DayOfWeek = val
+}
+
+// SetStartTime sets the value of StartTime.
+func (s *GetOnCallRotationOKRotationTimeSlotsItem) SetStartTime(val string) {
+	s.StartTime = val
+}
+
+// SetEndTime sets the value of EndTime.
+func (s *GetOnCallRotationOKRotationTimeSlotsItem) SetEndTime(val string) {
+	s.EndTime = val
+}
+
 type GetOnCallRotationOverrideNotFound struct {
 	Error OptString `json:"error"`
 }
@@ -10635,6 +12983,38 @@ func (s *GetOnCallRotationOverrideUnauthorized) SetErrors(val []string) {
 }
 
 func (*GetOnCallRotationOverrideUnauthorized) getOnCallRotationOverrideRes() {}
+
+type GetOnCallRotationPaymentRequired struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *GetOnCallRotationPaymentRequired) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *GetOnCallRotationPaymentRequired) SetError(val string) {
+	s.Error = val
+}
+
+func (*GetOnCallRotationPaymentRequired) getOnCallRotationRes() {}
+
+type GetOnCallRotationUnauthorized struct {
+	Errors []string `json:"errors"`
+}
+
+// GetErrors returns the value of Errors.
+func (s *GetOnCallRotationUnauthorized) GetErrors() []string {
+	return s.Errors
+}
+
+// SetErrors sets the value of Errors.
+func (s *GetOnCallRotationUnauthorized) SetErrors(val []string) {
+	s.Errors = val
+}
+
+func (*GetOnCallRotationUnauthorized) getOnCallRotationRes() {}
 
 type GetOnCallSessionNotFound struct {
 	Error OptString `json:"error"`
@@ -16036,6 +18416,22 @@ func (s *InviteUsersConflict) SetErrors(val []string) {
 }
 
 func (*InviteUsersConflict) inviteUsersRes() {}
+
+type InviteUsersForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *InviteUsersForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *InviteUsersForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*InviteUsersForbidden) inviteUsersRes() {}
 
 type InviteUsersPaymentRequired struct {
 	Error string `json:"error"`
@@ -23524,6 +25920,145 @@ func (o NilCreateIncidentActionItemCreatedActionItemAssigneeSlackUser) Or(d Crea
 	return d
 }
 
+// NewNilCreateOnCallRotationCreatedRotationOnDutyParticipant returns new NilCreateOnCallRotationCreatedRotationOnDutyParticipant with value set to v.
+func NewNilCreateOnCallRotationCreatedRotationOnDutyParticipant(v CreateOnCallRotationCreatedRotationOnDutyParticipant) NilCreateOnCallRotationCreatedRotationOnDutyParticipant {
+	return NilCreateOnCallRotationCreatedRotationOnDutyParticipant{
+		Value: v,
+	}
+}
+
+// NilCreateOnCallRotationCreatedRotationOnDutyParticipant is nullable CreateOnCallRotationCreatedRotationOnDutyParticipant.
+type NilCreateOnCallRotationCreatedRotationOnDutyParticipant struct {
+	Value CreateOnCallRotationCreatedRotationOnDutyParticipant
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilCreateOnCallRotationCreatedRotationOnDutyParticipant) SetTo(v CreateOnCallRotationCreatedRotationOnDutyParticipant) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilCreateOnCallRotationCreatedRotationOnDutyParticipant) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilCreateOnCallRotationCreatedRotationOnDutyParticipant) SetToNull() {
+	o.Null = true
+	var v CreateOnCallRotationCreatedRotationOnDutyParticipant
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilCreateOnCallRotationCreatedRotationOnDutyParticipant) Get() (v CreateOnCallRotationCreatedRotationOnDutyParticipant, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilCreateOnCallRotationCreatedRotationOnDutyParticipant) Or(d CreateOnCallRotationCreatedRotationOnDutyParticipant) CreateOnCallRotationCreatedRotationOnDutyParticipant {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilCreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser returns new NilCreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser with value set to v.
+func NewNilCreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser(v CreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser) NilCreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser {
+	return NilCreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser{
+		Value: v,
+	}
+}
+
+// NilCreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser is nullable CreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser.
+type NilCreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser struct {
+	Value CreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilCreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser) SetTo(v CreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilCreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser) IsNull() bool {
+	return o.Null
+}
+
+// SetToNull sets value to null.
+func (o *NilCreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser) SetToNull() {
+	o.Null = true
+	var v CreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilCreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser) Get() (v CreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilCreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser) Or(d CreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser) CreateOnCallRotationCreatedRotationOnDutyParticipantUserSlackUser {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilCreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser returns new NilCreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser with value set to v.
+func NewNilCreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser(v CreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser) NilCreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser {
+	return NilCreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser{
+		Value: v,
+	}
+}
+
+// NilCreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser is nullable CreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser.
+type NilCreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser struct {
+	Value CreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilCreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser) SetTo(v CreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilCreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser) IsNull() bool {
+	return o.Null
+}
+
+// SetToNull sets value to null.
+func (o *NilCreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser) SetToNull() {
+	o.Null = true
+	var v CreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilCreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser) Get() (v CreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilCreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser) Or(d CreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser) CreateOnCallRotationCreatedRotationParticipantsItemUserSlackUser {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewNilCreateOnCallRotationOverrideCreatedOverrideReplacedUser returns new NilCreateOnCallRotationOverrideCreatedOverrideReplacedUser with value set to v.
 func NewNilCreateOnCallRotationOverrideCreatedOverrideReplacedUser(v CreateOnCallRotationOverrideCreatedOverrideReplacedUser) NilCreateOnCallRotationOverrideCreatedOverrideReplacedUser {
 	return NilCreateOnCallRotationOverrideCreatedOverrideReplacedUser{
@@ -24532,6 +27067,141 @@ func (o NilGetOnCallEscalationPolicyScheduleOKScheduleDaysItemEntriesItemSimulta
 
 // Or returns value if set, or given parameter if does not.
 func (o NilGetOnCallEscalationPolicyScheduleOKScheduleDaysItemEntriesItemSimultaneousCallUsersItemSlackUser) Or(d GetOnCallEscalationPolicyScheduleOKScheduleDaysItemEntriesItemSimultaneousCallUsersItemSlackUser) GetOnCallEscalationPolicyScheduleOKScheduleDaysItemEntriesItemSimultaneousCallUsersItemSlackUser {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilGetOnCallRotationOKRotationOnDutyParticipant returns new NilGetOnCallRotationOKRotationOnDutyParticipant with value set to v.
+func NewNilGetOnCallRotationOKRotationOnDutyParticipant(v GetOnCallRotationOKRotationOnDutyParticipant) NilGetOnCallRotationOKRotationOnDutyParticipant {
+	return NilGetOnCallRotationOKRotationOnDutyParticipant{
+		Value: v,
+	}
+}
+
+// NilGetOnCallRotationOKRotationOnDutyParticipant is nullable GetOnCallRotationOKRotationOnDutyParticipant.
+type NilGetOnCallRotationOKRotationOnDutyParticipant struct {
+	Value GetOnCallRotationOKRotationOnDutyParticipant
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilGetOnCallRotationOKRotationOnDutyParticipant) SetTo(v GetOnCallRotationOKRotationOnDutyParticipant) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilGetOnCallRotationOKRotationOnDutyParticipant) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilGetOnCallRotationOKRotationOnDutyParticipant) SetToNull() {
+	o.Null = true
+	var v GetOnCallRotationOKRotationOnDutyParticipant
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilGetOnCallRotationOKRotationOnDutyParticipant) Get() (v GetOnCallRotationOKRotationOnDutyParticipant, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilGetOnCallRotationOKRotationOnDutyParticipant) Or(d GetOnCallRotationOKRotationOnDutyParticipant) GetOnCallRotationOKRotationOnDutyParticipant {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilGetOnCallRotationOKRotationOnDutyParticipantUserSlackUser returns new NilGetOnCallRotationOKRotationOnDutyParticipantUserSlackUser with value set to v.
+func NewNilGetOnCallRotationOKRotationOnDutyParticipantUserSlackUser(v GetOnCallRotationOKRotationOnDutyParticipantUserSlackUser) NilGetOnCallRotationOKRotationOnDutyParticipantUserSlackUser {
+	return NilGetOnCallRotationOKRotationOnDutyParticipantUserSlackUser{
+		Value: v,
+	}
+}
+
+// NilGetOnCallRotationOKRotationOnDutyParticipantUserSlackUser is nullable GetOnCallRotationOKRotationOnDutyParticipantUserSlackUser.
+type NilGetOnCallRotationOKRotationOnDutyParticipantUserSlackUser struct {
+	Value GetOnCallRotationOKRotationOnDutyParticipantUserSlackUser
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilGetOnCallRotationOKRotationOnDutyParticipantUserSlackUser) SetTo(v GetOnCallRotationOKRotationOnDutyParticipantUserSlackUser) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilGetOnCallRotationOKRotationOnDutyParticipantUserSlackUser) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilGetOnCallRotationOKRotationOnDutyParticipantUserSlackUser) SetToNull() {
+	o.Null = true
+	var v GetOnCallRotationOKRotationOnDutyParticipantUserSlackUser
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilGetOnCallRotationOKRotationOnDutyParticipantUserSlackUser) Get() (v GetOnCallRotationOKRotationOnDutyParticipantUserSlackUser, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilGetOnCallRotationOKRotationOnDutyParticipantUserSlackUser) Or(d GetOnCallRotationOKRotationOnDutyParticipantUserSlackUser) GetOnCallRotationOKRotationOnDutyParticipantUserSlackUser {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilGetOnCallRotationOKRotationParticipantsItemUserSlackUser returns new NilGetOnCallRotationOKRotationParticipantsItemUserSlackUser with value set to v.
+func NewNilGetOnCallRotationOKRotationParticipantsItemUserSlackUser(v GetOnCallRotationOKRotationParticipantsItemUserSlackUser) NilGetOnCallRotationOKRotationParticipantsItemUserSlackUser {
+	return NilGetOnCallRotationOKRotationParticipantsItemUserSlackUser{
+		Value: v,
+	}
+}
+
+// NilGetOnCallRotationOKRotationParticipantsItemUserSlackUser is nullable GetOnCallRotationOKRotationParticipantsItemUserSlackUser.
+type NilGetOnCallRotationOKRotationParticipantsItemUserSlackUser struct {
+	Value GetOnCallRotationOKRotationParticipantsItemUserSlackUser
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilGetOnCallRotationOKRotationParticipantsItemUserSlackUser) SetTo(v GetOnCallRotationOKRotationParticipantsItemUserSlackUser) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilGetOnCallRotationOKRotationParticipantsItemUserSlackUser) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilGetOnCallRotationOKRotationParticipantsItemUserSlackUser) SetToNull() {
+	o.Null = true
+	var v GetOnCallRotationOKRotationParticipantsItemUserSlackUser
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilGetOnCallRotationOKRotationParticipantsItemUserSlackUser) Get() (v GetOnCallRotationOKRotationParticipantsItemUserSlackUser, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilGetOnCallRotationOKRotationParticipantsItemUserSlackUser) Or(d GetOnCallRotationOKRotationParticipantsItemUserSlackUser) GetOnCallRotationOKRotationParticipantsItemUserSlackUser {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -27027,6 +29697,558 @@ func (o NilUpdateIncidentCommanderOKCommander) Or(d UpdateIncidentCommanderOKCom
 	return d
 }
 
+// NewNilUpdateOnCallRotationOKRotationOnDutyParticipant returns new NilUpdateOnCallRotationOKRotationOnDutyParticipant with value set to v.
+func NewNilUpdateOnCallRotationOKRotationOnDutyParticipant(v UpdateOnCallRotationOKRotationOnDutyParticipant) NilUpdateOnCallRotationOKRotationOnDutyParticipant {
+	return NilUpdateOnCallRotationOKRotationOnDutyParticipant{
+		Value: v,
+	}
+}
+
+// NilUpdateOnCallRotationOKRotationOnDutyParticipant is nullable UpdateOnCallRotationOKRotationOnDutyParticipant.
+type NilUpdateOnCallRotationOKRotationOnDutyParticipant struct {
+	Value UpdateOnCallRotationOKRotationOnDutyParticipant
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilUpdateOnCallRotationOKRotationOnDutyParticipant) SetTo(v UpdateOnCallRotationOKRotationOnDutyParticipant) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilUpdateOnCallRotationOKRotationOnDutyParticipant) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilUpdateOnCallRotationOKRotationOnDutyParticipant) SetToNull() {
+	o.Null = true
+	var v UpdateOnCallRotationOKRotationOnDutyParticipant
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilUpdateOnCallRotationOKRotationOnDutyParticipant) Get() (v UpdateOnCallRotationOKRotationOnDutyParticipant, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilUpdateOnCallRotationOKRotationOnDutyParticipant) Or(d UpdateOnCallRotationOKRotationOnDutyParticipant) UpdateOnCallRotationOKRotationOnDutyParticipant {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilUpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser returns new NilUpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser with value set to v.
+func NewNilUpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser(v UpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser) NilUpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser {
+	return NilUpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser{
+		Value: v,
+	}
+}
+
+// NilUpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser is nullable UpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser.
+type NilUpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser struct {
+	Value UpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilUpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser) SetTo(v UpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilUpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilUpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser) SetToNull() {
+	o.Null = true
+	var v UpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilUpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser) Get() (v UpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilUpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser) Or(d UpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser) UpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilUpdateOnCallRotationOKRotationParticipantsItemUserSlackUser returns new NilUpdateOnCallRotationOKRotationParticipantsItemUserSlackUser with value set to v.
+func NewNilUpdateOnCallRotationOKRotationParticipantsItemUserSlackUser(v UpdateOnCallRotationOKRotationParticipantsItemUserSlackUser) NilUpdateOnCallRotationOKRotationParticipantsItemUserSlackUser {
+	return NilUpdateOnCallRotationOKRotationParticipantsItemUserSlackUser{
+		Value: v,
+	}
+}
+
+// NilUpdateOnCallRotationOKRotationParticipantsItemUserSlackUser is nullable UpdateOnCallRotationOKRotationParticipantsItemUserSlackUser.
+type NilUpdateOnCallRotationOKRotationParticipantsItemUserSlackUser struct {
+	Value UpdateOnCallRotationOKRotationParticipantsItemUserSlackUser
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilUpdateOnCallRotationOKRotationParticipantsItemUserSlackUser) SetTo(v UpdateOnCallRotationOKRotationParticipantsItemUserSlackUser) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilUpdateOnCallRotationOKRotationParticipantsItemUserSlackUser) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilUpdateOnCallRotationOKRotationParticipantsItemUserSlackUser) SetToNull() {
+	o.Null = true
+	var v UpdateOnCallRotationOKRotationParticipantsItemUserSlackUser
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilUpdateOnCallRotationOKRotationParticipantsItemUserSlackUser) Get() (v UpdateOnCallRotationOKRotationParticipantsItemUserSlackUser, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilUpdateOnCallRotationOKRotationParticipantsItemUserSlackUser) Or(d UpdateOnCallRotationOKRotationParticipantsItemUserSlackUser) UpdateOnCallRotationOKRotationParticipantsItemUserSlackUser {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilUpdateOnCallRotationOrderOKTeamOnDutyParticipant returns new NilUpdateOnCallRotationOrderOKTeamOnDutyParticipant with value set to v.
+func NewNilUpdateOnCallRotationOrderOKTeamOnDutyParticipant(v UpdateOnCallRotationOrderOKTeamOnDutyParticipant) NilUpdateOnCallRotationOrderOKTeamOnDutyParticipant {
+	return NilUpdateOnCallRotationOrderOKTeamOnDutyParticipant{
+		Value: v,
+	}
+}
+
+// NilUpdateOnCallRotationOrderOKTeamOnDutyParticipant is nullable UpdateOnCallRotationOrderOKTeamOnDutyParticipant.
+type NilUpdateOnCallRotationOrderOKTeamOnDutyParticipant struct {
+	Value UpdateOnCallRotationOrderOKTeamOnDutyParticipant
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilUpdateOnCallRotationOrderOKTeamOnDutyParticipant) SetTo(v UpdateOnCallRotationOrderOKTeamOnDutyParticipant) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilUpdateOnCallRotationOrderOKTeamOnDutyParticipant) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilUpdateOnCallRotationOrderOKTeamOnDutyParticipant) SetToNull() {
+	o.Null = true
+	var v UpdateOnCallRotationOrderOKTeamOnDutyParticipant
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilUpdateOnCallRotationOrderOKTeamOnDutyParticipant) Get() (v UpdateOnCallRotationOrderOKTeamOnDutyParticipant, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilUpdateOnCallRotationOrderOKTeamOnDutyParticipant) Or(d UpdateOnCallRotationOrderOKTeamOnDutyParticipant) UpdateOnCallRotationOrderOKTeamOnDutyParticipant {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilUpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser returns new NilUpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser with value set to v.
+func NewNilUpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser(v UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser) NilUpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser {
+	return NilUpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser{
+		Value: v,
+	}
+}
+
+// NilUpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser is nullable UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser.
+type NilUpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser struct {
+	Value UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilUpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser) SetTo(v UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilUpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser) IsNull() bool {
+	return o.Null
+}
+
+// SetToNull sets value to null.
+func (o *NilUpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser) SetToNull() {
+	o.Null = true
+	var v UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilUpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser) Get() (v UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilUpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser) Or(d UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser) UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilUpdateOnCallRotationOrderOKTeamRotation returns new NilUpdateOnCallRotationOrderOKTeamRotation with value set to v.
+func NewNilUpdateOnCallRotationOrderOKTeamRotation(v UpdateOnCallRotationOrderOKTeamRotation) NilUpdateOnCallRotationOrderOKTeamRotation {
+	return NilUpdateOnCallRotationOrderOKTeamRotation{
+		Value: v,
+	}
+}
+
+// NilUpdateOnCallRotationOrderOKTeamRotation is nullable UpdateOnCallRotationOrderOKTeamRotation.
+type NilUpdateOnCallRotationOrderOKTeamRotation struct {
+	Value UpdateOnCallRotationOrderOKTeamRotation
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilUpdateOnCallRotationOrderOKTeamRotation) SetTo(v UpdateOnCallRotationOrderOKTeamRotation) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilUpdateOnCallRotationOrderOKTeamRotation) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilUpdateOnCallRotationOrderOKTeamRotation) SetToNull() {
+	o.Null = true
+	var v UpdateOnCallRotationOrderOKTeamRotation
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilUpdateOnCallRotationOrderOKTeamRotation) Get() (v UpdateOnCallRotationOrderOKTeamRotation, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilUpdateOnCallRotationOrderOKTeamRotation) Or(d UpdateOnCallRotationOrderOKTeamRotation) UpdateOnCallRotationOrderOKTeamRotation {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant returns new NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant with value set to v.
+func NewNilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant(v UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant {
+	return NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant{
+		Value: v,
+	}
+}
+
+// NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant is nullable UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant.
+type NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant struct {
+	Value UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) SetTo(v UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) SetToNull() {
+	o.Null = true
+	var v UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) Get() (v UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) Or(d UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser returns new NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser with value set to v.
+func NewNilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser(v UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser) NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser {
+	return NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser{
+		Value: v,
+	}
+}
+
+// NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser is nullable UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser.
+type NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser struct {
+	Value UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser) SetTo(v UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser) IsNull() bool {
+	return o.Null
+}
+
+// SetToNull sets value to null.
+func (o *NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser) SetToNull() {
+	o.Null = true
+	var v UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser) Get() (v UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser) Or(d UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser) UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilUpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser returns new NilUpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser with value set to v.
+func NewNilUpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser(v UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser) NilUpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser {
+	return NilUpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser{
+		Value: v,
+	}
+}
+
+// NilUpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser is nullable UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser.
+type NilUpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser struct {
+	Value UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilUpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser) SetTo(v UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser) IsNull() bool {
+	return o.Null
+}
+
+// SetToNull sets value to null.
+func (o *NilUpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser) SetToNull() {
+	o.Null = true
+	var v UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser) Get() (v UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser) Or(d UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser) UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant returns new NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant with value set to v.
+func NewNilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant(v UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant {
+	return NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant{
+		Value: v,
+	}
+}
+
+// NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant is nullable UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant.
+type NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant struct {
+	Value UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) SetTo(v UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) IsNull() bool {
+	return o.Null
+}
+
+// SetToNull sets value to null.
+func (o *NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) SetToNull() {
+	o.Null = true
+	var v UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) Get() (v UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) Or(d UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser returns new NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser with value set to v.
+func NewNilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser(v UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser) NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser {
+	return NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser{
+		Value: v,
+	}
+}
+
+// NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser is nullable UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser.
+type NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser struct {
+	Value UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser) SetTo(v UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser) IsNull() bool {
+	return o.Null
+}
+
+// SetToNull sets value to null.
+func (o *NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser) SetToNull() {
+	o.Null = true
+	var v UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser) Get() (v UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser) Or(d UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser) UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewNilUpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser returns new NilUpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser with value set to v.
+func NewNilUpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser(v UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser) NilUpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser {
+	return NilUpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser{
+		Value: v,
+	}
+}
+
+// NilUpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser is nullable UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser.
+type NilUpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser struct {
+	Value UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilUpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser) SetTo(v UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser) IsNull() bool {
+	return o.Null
+}
+
+// SetToNull sets value to null.
+func (o *NilUpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser) SetToNull() {
+	o.Null = true
+	var v UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser) Get() (v UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilUpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser) Or(d UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser) UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewNilUpdateOnCallRotationOverrideOKOverrideReplacedUser returns new NilUpdateOnCallRotationOverrideOKOverrideReplacedUser with value set to v.
 func NewNilUpdateOnCallRotationOverrideOKOverrideReplacedUser(v UpdateOnCallRotationOverrideOKOverrideReplacedUser) NilUpdateOnCallRotationOverrideOKOverrideReplacedUser {
 	return NilUpdateOnCallRotationOverrideOKOverrideReplacedUser{
@@ -28927,6 +32149,22 @@ func (o OptUpdateServiceRunbookRuleReqRunbookRuleTarget) Or(d UpdateServiceRunbo
 	return d
 }
 
+type PutServiceNotificationSlackChannelForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *PutServiceNotificationSlackChannelForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *PutServiceNotificationSlackChannelForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*PutServiceNotificationSlackChannelForbidden) putServiceNotificationSlackChannelRes() {}
+
 type PutServiceNotificationSlackChannelNotFound struct {
 	Error OptString `json:"error"`
 }
@@ -29061,6 +32299,22 @@ func (s *PutServiceNotificationSlackChannelUnprocessableEntity) SetErrors(val []
 
 func (*PutServiceNotificationSlackChannelUnprocessableEntity) putServiceNotificationSlackChannelRes() {
 }
+
+type UpdateIncidentActionItemForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateIncidentActionItemForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateIncidentActionItemForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateIncidentActionItemForbidden) updateIncidentActionItemRes() {}
 
 type UpdateIncidentActionItemNotFound struct {
 	Error OptString `json:"error"`
@@ -29549,6 +32803,22 @@ func (s *UpdateIncidentCommanderBadRequest) SetError(val OptString) {
 
 func (*UpdateIncidentCommanderBadRequest) updateIncidentCommanderRes() {}
 
+type UpdateIncidentCommanderForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateIncidentCommanderForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateIncidentCommanderForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateIncidentCommanderForbidden) updateIncidentCommanderRes() {}
+
 type UpdateIncidentCommanderNotFound struct {
 	Error OptString `json:"error"`
 }
@@ -29672,6 +32942,22 @@ func (s *UpdateIncidentCommanderUnprocessableEntity) SetErrors(val []string) {
 
 func (*UpdateIncidentCommanderUnprocessableEntity) updateIncidentCommanderRes() {}
 
+type UpdateIncidentDescriptionTemplateForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateIncidentDescriptionTemplateForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateIncidentDescriptionTemplateForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateIncidentDescriptionTemplateForbidden) updateIncidentDescriptionTemplateRes() {}
+
 type UpdateIncidentDescriptionTemplateOK struct {
 	// Template content. Empty when not set.
 	Blob string `json:"blob"`
@@ -29767,6 +33053,22 @@ func (s *UpdateIncidentDescriptionTemplateUnprocessableEntity) SetErrors(val []s
 }
 
 func (*UpdateIncidentDescriptionTemplateUnprocessableEntity) updateIncidentDescriptionTemplateRes() {}
+
+type UpdateIncidentDocumentTemplateForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateIncidentDocumentTemplateForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateIncidentDocumentTemplateForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateIncidentDocumentTemplateForbidden) updateIncidentDocumentTemplateRes() {}
 
 type UpdateIncidentDocumentTemplateNotFound struct {
 	Error OptString `json:"error"`
@@ -29877,6 +33179,38 @@ func (s *UpdateIncidentDocumentTemplateUnprocessableEntity) SetErrors(val []stri
 }
 
 func (*UpdateIncidentDocumentTemplateUnprocessableEntity) updateIncidentDocumentTemplateRes() {}
+
+type UpdateIncidentForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateIncidentForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateIncidentForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateIncidentForbidden) updateIncidentRes() {}
+
+type UpdateIncidentLabelsForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateIncidentLabelsForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateIncidentLabelsForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateIncidentLabelsForbidden) updateIncidentLabelsRes() {}
 
 type UpdateIncidentLabelsNotFound struct {
 	Error OptString `json:"error"`
@@ -30370,6 +33704,22 @@ func (s *UpdateIncidentRespondersBadRequest) SetError(val OptString) {
 
 func (*UpdateIncidentRespondersBadRequest) updateIncidentRespondersRes() {}
 
+type UpdateIncidentRespondersForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateIncidentRespondersForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateIncidentRespondersForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateIncidentRespondersForbidden) updateIncidentRespondersRes() {}
+
 type UpdateIncidentRespondersNotFound struct {
 	Error OptString `json:"error"`
 }
@@ -30509,6 +33859,22 @@ func (s *UpdateIncidentServiceBadRequest) SetError(val OptString) {
 
 func (*UpdateIncidentServiceBadRequest) updateIncidentServiceRes() {}
 
+type UpdateIncidentServiceForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateIncidentServiceForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateIncidentServiceForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateIncidentServiceForbidden) updateIncidentServiceRes() {}
+
 type UpdateIncidentServiceNotFound struct {
 	Error OptString `json:"error"`
 }
@@ -30634,6 +34000,22 @@ func (s *UpdateIncidentSeverityBadRequest) SetError(val OptString) {
 }
 
 func (*UpdateIncidentSeverityBadRequest) updateIncidentSeverityRes() {}
+
+type UpdateIncidentSeverityForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateIncidentSeverityForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateIncidentSeverityForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateIncidentSeverityForbidden) updateIncidentSeverityRes() {}
 
 type UpdateIncidentSeverityNotFound struct {
 	Error OptString `json:"error"`
@@ -30803,6 +34185,22 @@ func (s *UpdateIncidentStatusBadRequest) SetError(val OptString) {
 }
 
 func (*UpdateIncidentStatusBadRequest) updateIncidentStatusRes() {}
+
+type UpdateIncidentStatusForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateIncidentStatusForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateIncidentStatusForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateIncidentStatusForbidden) updateIncidentStatusRes() {}
 
 type UpdateIncidentStatusNotFound struct {
 	Error OptString `json:"error"`
@@ -31004,6 +34402,22 @@ func (s *UpdateOnCallEscalationPolicyBadRequest) SetError(val OptString) {
 }
 
 func (*UpdateOnCallEscalationPolicyBadRequest) updateOnCallEscalationPolicyRes() {}
+
+type UpdateOnCallEscalationPolicyForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateOnCallEscalationPolicyForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateOnCallEscalationPolicyForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateOnCallEscalationPolicyForbidden) updateOnCallEscalationPolicyRes() {}
 
 type UpdateOnCallEscalationPolicyNotFound struct {
 	Error OptString `json:"error"`
@@ -31674,6 +35088,2756 @@ func (s *UpdateOnCallEscalationPolicyUnprocessableEntity) SetErrors(val []string
 
 func (*UpdateOnCallEscalationPolicyUnprocessableEntity) updateOnCallEscalationPolicyRes() {}
 
+type UpdateOnCallRotationBadRequest struct {
+	Error OptString `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateOnCallRotationBadRequest) GetError() OptString {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateOnCallRotationBadRequest) SetError(val OptString) {
+	s.Error = val
+}
+
+func (*UpdateOnCallRotationBadRequest) updateOnCallRotationRes() {}
+
+type UpdateOnCallRotationForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateOnCallRotationForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateOnCallRotationForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateOnCallRotationForbidden) updateOnCallRotationRes() {}
+
+type UpdateOnCallRotationNotFound struct {
+	Error OptString `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateOnCallRotationNotFound) GetError() OptString {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateOnCallRotationNotFound) SetError(val OptString) {
+	s.Error = val
+}
+
+func (*UpdateOnCallRotationNotFound) updateOnCallRotationRes() {}
+
+type UpdateOnCallRotationOK struct {
+	// ローテーション 1
+	// 件。チームのレスポンスのローテーションに、属するチームの uuid
+	// を足したもの.
+	Rotation UpdateOnCallRotationOKRotation `json:"rotation"`
+}
+
+// GetRotation returns the value of Rotation.
+func (s *UpdateOnCallRotationOK) GetRotation() UpdateOnCallRotationOKRotation {
+	return s.Rotation
+}
+
+// SetRotation sets the value of Rotation.
+func (s *UpdateOnCallRotationOK) SetRotation(val UpdateOnCallRotationOKRotation) {
+	s.Rotation = val
+}
+
+func (*UpdateOnCallRotationOK) updateOnCallRotationRes() {}
+
+// Merged schema.
+type UpdateOnCallRotationOKRotation struct {
+	UUID uuid.UUID `json:"uuid"`
+	// 同じチームの中の並び順。有効な時間が重なったときは小さい方のローテーションの当番が呼ばれる.
+	Position int `json:"position"`
+	// ローテーションの基準になるタイムゾーン（IANA 形式）。started_at
+	// のオフセットもこれに従う.
+	Timezone string `json:"timezone"`
+	// 最初のシフトが始まった日時。ここから引き継ぎの曜日と時刻が決まる.
+	StartedAt time.Time `json:"started_at"`
+	// 交代の間隔（日数）。started_at から interval_days
+	// 日ごとに次の参加者へ引き継ぐ。7 なら毎週.
+	IntervalDays int `json:"interval_days"`
+	// 引き継ぎの曜日。0 が日曜、6 が土曜。 interval_days が 7
+	// の倍数でないときは、引き継ぎの曜日が毎回変わるため null になる.
+	ShiftHandoffWday NilInt `json:"shift_handoff_wday"`
+	// 引き継ぎの時刻（HH:MM）。timezone における時刻.
+	ShiftHandoffTime string `json:"shift_handoff_time"`
+	// このローテーションが有効な曜日・時間。day_of_week、start_time の昇順。
+	// 空のときはいつでも有効.
+	TimeSlots []UpdateOnCallRotationOKRotationTimeSlotsItem `json:"time_slots"`
+	// Position の昇順.
+	Participants []UpdateOnCallRotationOKRotationParticipantsItem `json:"participants"`
+	// 現在の当番。次の場合は null になる。 参加者が全員不在のとき /
+	// ローテーションがまだ始まっていないとき / 参加者が 1 人もいないとき /
+	// 今がこのローテーションの有効な曜日・時間（time_slots）の外のとき。
+	// participants のいずれかと同じ要素が入るため、absent は常に false になる。.
+	OnDutyParticipant NilUpdateOnCallRotationOKRotationOnDutyParticipant `json:"on_duty_participant"`
+	// ローテーションが属するチームの uuid.
+	TeamUUID uuid.UUID `json:"team_uuid"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *UpdateOnCallRotationOKRotation) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetPosition returns the value of Position.
+func (s *UpdateOnCallRotationOKRotation) GetPosition() int {
+	return s.Position
+}
+
+// GetTimezone returns the value of Timezone.
+func (s *UpdateOnCallRotationOKRotation) GetTimezone() string {
+	return s.Timezone
+}
+
+// GetStartedAt returns the value of StartedAt.
+func (s *UpdateOnCallRotationOKRotation) GetStartedAt() time.Time {
+	return s.StartedAt
+}
+
+// GetIntervalDays returns the value of IntervalDays.
+func (s *UpdateOnCallRotationOKRotation) GetIntervalDays() int {
+	return s.IntervalDays
+}
+
+// GetShiftHandoffWday returns the value of ShiftHandoffWday.
+func (s *UpdateOnCallRotationOKRotation) GetShiftHandoffWday() NilInt {
+	return s.ShiftHandoffWday
+}
+
+// GetShiftHandoffTime returns the value of ShiftHandoffTime.
+func (s *UpdateOnCallRotationOKRotation) GetShiftHandoffTime() string {
+	return s.ShiftHandoffTime
+}
+
+// GetTimeSlots returns the value of TimeSlots.
+func (s *UpdateOnCallRotationOKRotation) GetTimeSlots() []UpdateOnCallRotationOKRotationTimeSlotsItem {
+	return s.TimeSlots
+}
+
+// GetParticipants returns the value of Participants.
+func (s *UpdateOnCallRotationOKRotation) GetParticipants() []UpdateOnCallRotationOKRotationParticipantsItem {
+	return s.Participants
+}
+
+// GetOnDutyParticipant returns the value of OnDutyParticipant.
+func (s *UpdateOnCallRotationOKRotation) GetOnDutyParticipant() NilUpdateOnCallRotationOKRotationOnDutyParticipant {
+	return s.OnDutyParticipant
+}
+
+// GetTeamUUID returns the value of TeamUUID.
+func (s *UpdateOnCallRotationOKRotation) GetTeamUUID() uuid.UUID {
+	return s.TeamUUID
+}
+
+// SetUUID sets the value of UUID.
+func (s *UpdateOnCallRotationOKRotation) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetPosition sets the value of Position.
+func (s *UpdateOnCallRotationOKRotation) SetPosition(val int) {
+	s.Position = val
+}
+
+// SetTimezone sets the value of Timezone.
+func (s *UpdateOnCallRotationOKRotation) SetTimezone(val string) {
+	s.Timezone = val
+}
+
+// SetStartedAt sets the value of StartedAt.
+func (s *UpdateOnCallRotationOKRotation) SetStartedAt(val time.Time) {
+	s.StartedAt = val
+}
+
+// SetIntervalDays sets the value of IntervalDays.
+func (s *UpdateOnCallRotationOKRotation) SetIntervalDays(val int) {
+	s.IntervalDays = val
+}
+
+// SetShiftHandoffWday sets the value of ShiftHandoffWday.
+func (s *UpdateOnCallRotationOKRotation) SetShiftHandoffWday(val NilInt) {
+	s.ShiftHandoffWday = val
+}
+
+// SetShiftHandoffTime sets the value of ShiftHandoffTime.
+func (s *UpdateOnCallRotationOKRotation) SetShiftHandoffTime(val string) {
+	s.ShiftHandoffTime = val
+}
+
+// SetTimeSlots sets the value of TimeSlots.
+func (s *UpdateOnCallRotationOKRotation) SetTimeSlots(val []UpdateOnCallRotationOKRotationTimeSlotsItem) {
+	s.TimeSlots = val
+}
+
+// SetParticipants sets the value of Participants.
+func (s *UpdateOnCallRotationOKRotation) SetParticipants(val []UpdateOnCallRotationOKRotationParticipantsItem) {
+	s.Participants = val
+}
+
+// SetOnDutyParticipant sets the value of OnDutyParticipant.
+func (s *UpdateOnCallRotationOKRotation) SetOnDutyParticipant(val NilUpdateOnCallRotationOKRotationOnDutyParticipant) {
+	s.OnDutyParticipant = val
+}
+
+// SetTeamUUID sets the value of TeamUUID.
+func (s *UpdateOnCallRotationOKRotation) SetTeamUUID(val uuid.UUID) {
+	s.TeamUUID = val
+}
+
+type UpdateOnCallRotationOKRotationOnDutyParticipant struct {
+	UUID uuid.UUID `json:"uuid"`
+	// ローテーションの順番。0 から始まる。代役（role が
+	// substitute）は順番を持たないので null.
+	Position NilInt `json:"position"`
+	// Member: ローテーションの順番に入るメンバー。 substitute:
+	// 代役として登録された期間だけ当番になる人。on_duty_participant
+	// にだけ現れ、participants には含まれない.
+	Role UpdateOnCallRotationOKRotationOnDutyParticipantRole `json:"role"`
+	// 現在、不在として登録されているかどうか.
+	Absent bool                                                `json:"absent"`
+	User   UpdateOnCallRotationOKRotationOnDutyParticipantUser `json:"user"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipant) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetPosition returns the value of Position.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipant) GetPosition() NilInt {
+	return s.Position
+}
+
+// GetRole returns the value of Role.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipant) GetRole() UpdateOnCallRotationOKRotationOnDutyParticipantRole {
+	return s.Role
+}
+
+// GetAbsent returns the value of Absent.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipant) GetAbsent() bool {
+	return s.Absent
+}
+
+// GetUser returns the value of User.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipant) GetUser() UpdateOnCallRotationOKRotationOnDutyParticipantUser {
+	return s.User
+}
+
+// SetUUID sets the value of UUID.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipant) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetPosition sets the value of Position.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipant) SetPosition(val NilInt) {
+	s.Position = val
+}
+
+// SetRole sets the value of Role.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipant) SetRole(val UpdateOnCallRotationOKRotationOnDutyParticipantRole) {
+	s.Role = val
+}
+
+// SetAbsent sets the value of Absent.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipant) SetAbsent(val bool) {
+	s.Absent = val
+}
+
+// SetUser sets the value of User.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipant) SetUser(val UpdateOnCallRotationOKRotationOnDutyParticipantUser) {
+	s.User = val
+}
+
+// Member: ローテーションの順番に入るメンバー。 substitute:
+// 代役として登録された期間だけ当番になる人。on_duty_participant
+// にだけ現れ、participants には含まれない.
+type UpdateOnCallRotationOKRotationOnDutyParticipantRole string
+
+const (
+	UpdateOnCallRotationOKRotationOnDutyParticipantRoleMember     UpdateOnCallRotationOKRotationOnDutyParticipantRole = "member"
+	UpdateOnCallRotationOKRotationOnDutyParticipantRoleSubstitute UpdateOnCallRotationOKRotationOnDutyParticipantRole = "substitute"
+)
+
+// AllValues returns all UpdateOnCallRotationOKRotationOnDutyParticipantRole values.
+func (UpdateOnCallRotationOKRotationOnDutyParticipantRole) AllValues() []UpdateOnCallRotationOKRotationOnDutyParticipantRole {
+	return []UpdateOnCallRotationOKRotationOnDutyParticipantRole{
+		UpdateOnCallRotationOKRotationOnDutyParticipantRoleMember,
+		UpdateOnCallRotationOKRotationOnDutyParticipantRoleSubstitute,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UpdateOnCallRotationOKRotationOnDutyParticipantRole) MarshalText() ([]byte, error) {
+	switch s {
+	case UpdateOnCallRotationOKRotationOnDutyParticipantRoleMember:
+		return []byte(s), nil
+	case UpdateOnCallRotationOKRotationOnDutyParticipantRoleSubstitute:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantRole) UnmarshalText(data []byte) error {
+	switch UpdateOnCallRotationOKRotationOnDutyParticipantRole(data) {
+	case UpdateOnCallRotationOKRotationOnDutyParticipantRoleMember:
+		*s = UpdateOnCallRotationOKRotationOnDutyParticipantRoleMember
+		return nil
+	case UpdateOnCallRotationOKRotationOnDutyParticipantRoleSubstitute:
+		*s = UpdateOnCallRotationOKRotationOnDutyParticipantRoleSubstitute
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type UpdateOnCallRotationOKRotationOnDutyParticipantUser struct {
+	Sub       string                                                          `json:"sub"`
+	Nickname  string                                                          `json:"nickname"`
+	Picture   string                                                          `json:"picture"`
+	Status    UpdateOnCallRotationOKRotationOnDutyParticipantUserStatus       `json:"status"`
+	SlackUser NilUpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser `json:"slack_user"`
+	// 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。.
+	PhoneVerified bool      `json:"phone_verified"`
+	CreatedAt     time.Time `json:"created_at"`
+}
+
+// GetSub returns the value of Sub.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantUser) GetSub() string {
+	return s.Sub
+}
+
+// GetNickname returns the value of Nickname.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantUser) GetNickname() string {
+	return s.Nickname
+}
+
+// GetPicture returns the value of Picture.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantUser) GetPicture() string {
+	return s.Picture
+}
+
+// GetStatus returns the value of Status.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantUser) GetStatus() UpdateOnCallRotationOKRotationOnDutyParticipantUserStatus {
+	return s.Status
+}
+
+// GetSlackUser returns the value of SlackUser.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantUser) GetSlackUser() NilUpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser {
+	return s.SlackUser
+}
+
+// GetPhoneVerified returns the value of PhoneVerified.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantUser) GetPhoneVerified() bool {
+	return s.PhoneVerified
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantUser) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// SetSub sets the value of Sub.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantUser) SetSub(val string) {
+	s.Sub = val
+}
+
+// SetNickname sets the value of Nickname.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantUser) SetNickname(val string) {
+	s.Nickname = val
+}
+
+// SetPicture sets the value of Picture.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantUser) SetPicture(val string) {
+	s.Picture = val
+}
+
+// SetStatus sets the value of Status.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantUser) SetStatus(val UpdateOnCallRotationOKRotationOnDutyParticipantUserStatus) {
+	s.Status = val
+}
+
+// SetSlackUser sets the value of SlackUser.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantUser) SetSlackUser(val NilUpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser) {
+	s.SlackUser = val
+}
+
+// SetPhoneVerified sets the value of PhoneVerified.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantUser) SetPhoneVerified(val bool) {
+	s.PhoneVerified = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantUser) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+type UpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser struct {
+	Key string `json:"key"`
+}
+
+// GetKey returns the value of Key.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser) GetKey() string {
+	return s.Key
+}
+
+// SetKey sets the value of Key.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantUserSlackUser) SetKey(val string) {
+	s.Key = val
+}
+
+type UpdateOnCallRotationOKRotationOnDutyParticipantUserStatus string
+
+const (
+	UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusActive            UpdateOnCallRotationOKRotationOnDutyParticipantUserStatus = "active"
+	UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInactive          UpdateOnCallRotationOKRotationOnDutyParticipantUserStatus = "inactive"
+	UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInvited           UpdateOnCallRotationOKRotationOnDutyParticipantUserStatus = "invited"
+	UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationPending UpdateOnCallRotationOKRotationOnDutyParticipantUserStatus = "invitation_pending"
+	UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationFailed  UpdateOnCallRotationOKRotationOnDutyParticipantUserStatus = "invitation_failed"
+	UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusDeactivated       UpdateOnCallRotationOKRotationOnDutyParticipantUserStatus = "deactivated"
+)
+
+// AllValues returns all UpdateOnCallRotationOKRotationOnDutyParticipantUserStatus values.
+func (UpdateOnCallRotationOKRotationOnDutyParticipantUserStatus) AllValues() []UpdateOnCallRotationOKRotationOnDutyParticipantUserStatus {
+	return []UpdateOnCallRotationOKRotationOnDutyParticipantUserStatus{
+		UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusActive,
+		UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInactive,
+		UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInvited,
+		UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationPending,
+		UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationFailed,
+		UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusDeactivated,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UpdateOnCallRotationOKRotationOnDutyParticipantUserStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusActive:
+		return []byte(s), nil
+	case UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInactive:
+		return []byte(s), nil
+	case UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInvited:
+		return []byte(s), nil
+	case UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationPending:
+		return []byte(s), nil
+	case UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationFailed:
+		return []byte(s), nil
+	case UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusDeactivated:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UpdateOnCallRotationOKRotationOnDutyParticipantUserStatus) UnmarshalText(data []byte) error {
+	switch UpdateOnCallRotationOKRotationOnDutyParticipantUserStatus(data) {
+	case UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusActive:
+		*s = UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusActive
+		return nil
+	case UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInactive:
+		*s = UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInactive
+		return nil
+	case UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInvited:
+		*s = UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInvited
+		return nil
+	case UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationPending:
+		*s = UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationPending
+		return nil
+	case UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationFailed:
+		*s = UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusInvitationFailed
+		return nil
+	case UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusDeactivated:
+		*s = UpdateOnCallRotationOKRotationOnDutyParticipantUserStatusDeactivated
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type UpdateOnCallRotationOKRotationParticipantsItem struct {
+	UUID uuid.UUID `json:"uuid"`
+	// ローテーションの順番。0 から始まる。代役（role が
+	// substitute）は順番を持たないので null.
+	Position NilInt `json:"position"`
+	// Member: ローテーションの順番に入るメンバー。 substitute:
+	// 代役として登録された期間だけ当番になる人。on_duty_participant
+	// にだけ現れ、participants には含まれない.
+	Role UpdateOnCallRotationOKRotationParticipantsItemRole `json:"role"`
+	// 現在、不在として登録されているかどうか.
+	Absent bool                                               `json:"absent"`
+	User   UpdateOnCallRotationOKRotationParticipantsItemUser `json:"user"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *UpdateOnCallRotationOKRotationParticipantsItem) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetPosition returns the value of Position.
+func (s *UpdateOnCallRotationOKRotationParticipantsItem) GetPosition() NilInt {
+	return s.Position
+}
+
+// GetRole returns the value of Role.
+func (s *UpdateOnCallRotationOKRotationParticipantsItem) GetRole() UpdateOnCallRotationOKRotationParticipantsItemRole {
+	return s.Role
+}
+
+// GetAbsent returns the value of Absent.
+func (s *UpdateOnCallRotationOKRotationParticipantsItem) GetAbsent() bool {
+	return s.Absent
+}
+
+// GetUser returns the value of User.
+func (s *UpdateOnCallRotationOKRotationParticipantsItem) GetUser() UpdateOnCallRotationOKRotationParticipantsItemUser {
+	return s.User
+}
+
+// SetUUID sets the value of UUID.
+func (s *UpdateOnCallRotationOKRotationParticipantsItem) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetPosition sets the value of Position.
+func (s *UpdateOnCallRotationOKRotationParticipantsItem) SetPosition(val NilInt) {
+	s.Position = val
+}
+
+// SetRole sets the value of Role.
+func (s *UpdateOnCallRotationOKRotationParticipantsItem) SetRole(val UpdateOnCallRotationOKRotationParticipantsItemRole) {
+	s.Role = val
+}
+
+// SetAbsent sets the value of Absent.
+func (s *UpdateOnCallRotationOKRotationParticipantsItem) SetAbsent(val bool) {
+	s.Absent = val
+}
+
+// SetUser sets the value of User.
+func (s *UpdateOnCallRotationOKRotationParticipantsItem) SetUser(val UpdateOnCallRotationOKRotationParticipantsItemUser) {
+	s.User = val
+}
+
+// Member: ローテーションの順番に入るメンバー。 substitute:
+// 代役として登録された期間だけ当番になる人。on_duty_participant
+// にだけ現れ、participants には含まれない.
+type UpdateOnCallRotationOKRotationParticipantsItemRole string
+
+const (
+	UpdateOnCallRotationOKRotationParticipantsItemRoleMember     UpdateOnCallRotationOKRotationParticipantsItemRole = "member"
+	UpdateOnCallRotationOKRotationParticipantsItemRoleSubstitute UpdateOnCallRotationOKRotationParticipantsItemRole = "substitute"
+)
+
+// AllValues returns all UpdateOnCallRotationOKRotationParticipantsItemRole values.
+func (UpdateOnCallRotationOKRotationParticipantsItemRole) AllValues() []UpdateOnCallRotationOKRotationParticipantsItemRole {
+	return []UpdateOnCallRotationOKRotationParticipantsItemRole{
+		UpdateOnCallRotationOKRotationParticipantsItemRoleMember,
+		UpdateOnCallRotationOKRotationParticipantsItemRoleSubstitute,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UpdateOnCallRotationOKRotationParticipantsItemRole) MarshalText() ([]byte, error) {
+	switch s {
+	case UpdateOnCallRotationOKRotationParticipantsItemRoleMember:
+		return []byte(s), nil
+	case UpdateOnCallRotationOKRotationParticipantsItemRoleSubstitute:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemRole) UnmarshalText(data []byte) error {
+	switch UpdateOnCallRotationOKRotationParticipantsItemRole(data) {
+	case UpdateOnCallRotationOKRotationParticipantsItemRoleMember:
+		*s = UpdateOnCallRotationOKRotationParticipantsItemRoleMember
+		return nil
+	case UpdateOnCallRotationOKRotationParticipantsItemRoleSubstitute:
+		*s = UpdateOnCallRotationOKRotationParticipantsItemRoleSubstitute
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type UpdateOnCallRotationOKRotationParticipantsItemUser struct {
+	Sub       string                                                         `json:"sub"`
+	Nickname  string                                                         `json:"nickname"`
+	Picture   string                                                         `json:"picture"`
+	Status    UpdateOnCallRotationOKRotationParticipantsItemUserStatus       `json:"status"`
+	SlackUser NilUpdateOnCallRotationOKRotationParticipantsItemUserSlackUser `json:"slack_user"`
+	// 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。.
+	PhoneVerified bool      `json:"phone_verified"`
+	CreatedAt     time.Time `json:"created_at"`
+}
+
+// GetSub returns the value of Sub.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemUser) GetSub() string {
+	return s.Sub
+}
+
+// GetNickname returns the value of Nickname.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemUser) GetNickname() string {
+	return s.Nickname
+}
+
+// GetPicture returns the value of Picture.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemUser) GetPicture() string {
+	return s.Picture
+}
+
+// GetStatus returns the value of Status.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemUser) GetStatus() UpdateOnCallRotationOKRotationParticipantsItemUserStatus {
+	return s.Status
+}
+
+// GetSlackUser returns the value of SlackUser.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemUser) GetSlackUser() NilUpdateOnCallRotationOKRotationParticipantsItemUserSlackUser {
+	return s.SlackUser
+}
+
+// GetPhoneVerified returns the value of PhoneVerified.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemUser) GetPhoneVerified() bool {
+	return s.PhoneVerified
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemUser) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// SetSub sets the value of Sub.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemUser) SetSub(val string) {
+	s.Sub = val
+}
+
+// SetNickname sets the value of Nickname.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemUser) SetNickname(val string) {
+	s.Nickname = val
+}
+
+// SetPicture sets the value of Picture.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemUser) SetPicture(val string) {
+	s.Picture = val
+}
+
+// SetStatus sets the value of Status.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemUser) SetStatus(val UpdateOnCallRotationOKRotationParticipantsItemUserStatus) {
+	s.Status = val
+}
+
+// SetSlackUser sets the value of SlackUser.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemUser) SetSlackUser(val NilUpdateOnCallRotationOKRotationParticipantsItemUserSlackUser) {
+	s.SlackUser = val
+}
+
+// SetPhoneVerified sets the value of PhoneVerified.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemUser) SetPhoneVerified(val bool) {
+	s.PhoneVerified = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemUser) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+type UpdateOnCallRotationOKRotationParticipantsItemUserSlackUser struct {
+	Key string `json:"key"`
+}
+
+// GetKey returns the value of Key.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemUserSlackUser) GetKey() string {
+	return s.Key
+}
+
+// SetKey sets the value of Key.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemUserSlackUser) SetKey(val string) {
+	s.Key = val
+}
+
+type UpdateOnCallRotationOKRotationParticipantsItemUserStatus string
+
+const (
+	UpdateOnCallRotationOKRotationParticipantsItemUserStatusActive            UpdateOnCallRotationOKRotationParticipantsItemUserStatus = "active"
+	UpdateOnCallRotationOKRotationParticipantsItemUserStatusInactive          UpdateOnCallRotationOKRotationParticipantsItemUserStatus = "inactive"
+	UpdateOnCallRotationOKRotationParticipantsItemUserStatusInvited           UpdateOnCallRotationOKRotationParticipantsItemUserStatus = "invited"
+	UpdateOnCallRotationOKRotationParticipantsItemUserStatusInvitationPending UpdateOnCallRotationOKRotationParticipantsItemUserStatus = "invitation_pending"
+	UpdateOnCallRotationOKRotationParticipantsItemUserStatusInvitationFailed  UpdateOnCallRotationOKRotationParticipantsItemUserStatus = "invitation_failed"
+	UpdateOnCallRotationOKRotationParticipantsItemUserStatusDeactivated       UpdateOnCallRotationOKRotationParticipantsItemUserStatus = "deactivated"
+)
+
+// AllValues returns all UpdateOnCallRotationOKRotationParticipantsItemUserStatus values.
+func (UpdateOnCallRotationOKRotationParticipantsItemUserStatus) AllValues() []UpdateOnCallRotationOKRotationParticipantsItemUserStatus {
+	return []UpdateOnCallRotationOKRotationParticipantsItemUserStatus{
+		UpdateOnCallRotationOKRotationParticipantsItemUserStatusActive,
+		UpdateOnCallRotationOKRotationParticipantsItemUserStatusInactive,
+		UpdateOnCallRotationOKRotationParticipantsItemUserStatusInvited,
+		UpdateOnCallRotationOKRotationParticipantsItemUserStatusInvitationPending,
+		UpdateOnCallRotationOKRotationParticipantsItemUserStatusInvitationFailed,
+		UpdateOnCallRotationOKRotationParticipantsItemUserStatusDeactivated,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UpdateOnCallRotationOKRotationParticipantsItemUserStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case UpdateOnCallRotationOKRotationParticipantsItemUserStatusActive:
+		return []byte(s), nil
+	case UpdateOnCallRotationOKRotationParticipantsItemUserStatusInactive:
+		return []byte(s), nil
+	case UpdateOnCallRotationOKRotationParticipantsItemUserStatusInvited:
+		return []byte(s), nil
+	case UpdateOnCallRotationOKRotationParticipantsItemUserStatusInvitationPending:
+		return []byte(s), nil
+	case UpdateOnCallRotationOKRotationParticipantsItemUserStatusInvitationFailed:
+		return []byte(s), nil
+	case UpdateOnCallRotationOKRotationParticipantsItemUserStatusDeactivated:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UpdateOnCallRotationOKRotationParticipantsItemUserStatus) UnmarshalText(data []byte) error {
+	switch UpdateOnCallRotationOKRotationParticipantsItemUserStatus(data) {
+	case UpdateOnCallRotationOKRotationParticipantsItemUserStatusActive:
+		*s = UpdateOnCallRotationOKRotationParticipantsItemUserStatusActive
+		return nil
+	case UpdateOnCallRotationOKRotationParticipantsItemUserStatusInactive:
+		*s = UpdateOnCallRotationOKRotationParticipantsItemUserStatusInactive
+		return nil
+	case UpdateOnCallRotationOKRotationParticipantsItemUserStatusInvited:
+		*s = UpdateOnCallRotationOKRotationParticipantsItemUserStatusInvited
+		return nil
+	case UpdateOnCallRotationOKRotationParticipantsItemUserStatusInvitationPending:
+		*s = UpdateOnCallRotationOKRotationParticipantsItemUserStatusInvitationPending
+		return nil
+	case UpdateOnCallRotationOKRotationParticipantsItemUserStatusInvitationFailed:
+		*s = UpdateOnCallRotationOKRotationParticipantsItemUserStatusInvitationFailed
+		return nil
+	case UpdateOnCallRotationOKRotationParticipantsItemUserStatusDeactivated:
+		*s = UpdateOnCallRotationOKRotationParticipantsItemUserStatusDeactivated
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type UpdateOnCallRotationOKRotationTimeSlotsItem struct {
+	UUID uuid.UUID `json:"uuid"`
+	// 0 が日曜、6 が土曜.
+	DayOfWeek int `json:"day_of_week"`
+	// 開始時刻（HH:MM）。ローテーションの timezone における時刻.
+	StartTime string `json:"start_time"`
+	// 終了時刻（HH:MM）。ローテーションの timezone における時刻。 start_time
+	// より前の値のときは翌日まで続く時間帯を表す（例 22:00-02:00）。 23:59
+	// は日末（翌日 00:00 の直前）までを含む。.
+	EndTime string `json:"end_time"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *UpdateOnCallRotationOKRotationTimeSlotsItem) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetDayOfWeek returns the value of DayOfWeek.
+func (s *UpdateOnCallRotationOKRotationTimeSlotsItem) GetDayOfWeek() int {
+	return s.DayOfWeek
+}
+
+// GetStartTime returns the value of StartTime.
+func (s *UpdateOnCallRotationOKRotationTimeSlotsItem) GetStartTime() string {
+	return s.StartTime
+}
+
+// GetEndTime returns the value of EndTime.
+func (s *UpdateOnCallRotationOKRotationTimeSlotsItem) GetEndTime() string {
+	return s.EndTime
+}
+
+// SetUUID sets the value of UUID.
+func (s *UpdateOnCallRotationOKRotationTimeSlotsItem) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetDayOfWeek sets the value of DayOfWeek.
+func (s *UpdateOnCallRotationOKRotationTimeSlotsItem) SetDayOfWeek(val int) {
+	s.DayOfWeek = val
+}
+
+// SetStartTime sets the value of StartTime.
+func (s *UpdateOnCallRotationOKRotationTimeSlotsItem) SetStartTime(val string) {
+	s.StartTime = val
+}
+
+// SetEndTime sets the value of EndTime.
+func (s *UpdateOnCallRotationOKRotationTimeSlotsItem) SetEndTime(val string) {
+	s.EndTime = val
+}
+
+type UpdateOnCallRotationOrderBadRequest struct {
+	Error OptString `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateOnCallRotationOrderBadRequest) GetError() OptString {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateOnCallRotationOrderBadRequest) SetError(val OptString) {
+	s.Error = val
+}
+
+func (*UpdateOnCallRotationOrderBadRequest) updateOnCallRotationOrderRes() {}
+
+type UpdateOnCallRotationOrderForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateOnCallRotationOrderForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateOnCallRotationOrderForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateOnCallRotationOrderForbidden) updateOnCallRotationOrderRes() {}
+
+type UpdateOnCallRotationOrderNotFound struct {
+	Error OptString `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateOnCallRotationOrderNotFound) GetError() OptString {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateOnCallRotationOrderNotFound) SetError(val OptString) {
+	s.Error = val
+}
+
+func (*UpdateOnCallRotationOrderNotFound) updateOnCallRotationOrderRes() {}
+
+type UpdateOnCallRotationOrderOK struct {
+	Team UpdateOnCallRotationOrderOKTeam `json:"team"`
+}
+
+// GetTeam returns the value of Team.
+func (s *UpdateOnCallRotationOrderOK) GetTeam() UpdateOnCallRotationOrderOKTeam {
+	return s.Team
+}
+
+// SetTeam sets the value of Team.
+func (s *UpdateOnCallRotationOrderOK) SetTeam(val UpdateOnCallRotationOrderOKTeam) {
+	s.Team = val
+}
+
+func (*UpdateOnCallRotationOrderOK) updateOnCallRotationOrderRes() {}
+
+type UpdateOnCallRotationOrderOKTeam struct {
+	UUID uuid.UUID `json:"uuid"`
+	Name string    `json:"name"`
+	// 6 桁の 16 進数（# なし）.
+	Color string `json:"color"`
+	// 並び順（position）が最初のローテーション。ローテーションが設定されていないチームでは
+	// null になる。 1
+	// つのチームに複数のローテーション（平日・土日など）を持てるため、すべてを扱うときは
+	// rotations を使う.
+	Rotation NilUpdateOnCallRotationOrderOKTeamRotation `json:"rotation"`
+	// チームのローテーション。position の昇順.
+	Rotations []UpdateOnCallRotationOrderOKTeamRotationsItem `json:"rotations"`
+	// このチームで今呼ばれる人。今有効なローテーションのうち、position
+	// が最も小さいものの当番。 そのローテーションの当番が null
+	// のとき（参加者が全員不在など）は、ほかのローテーションには回さず
+	// null になる。 どのローテーションも有効でないときも null になる.
+	OnDutyParticipant NilUpdateOnCallRotationOrderOKTeamOnDutyParticipant `json:"on_duty_participant"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeam) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetName returns the value of Name.
+func (s *UpdateOnCallRotationOrderOKTeam) GetName() string {
+	return s.Name
+}
+
+// GetColor returns the value of Color.
+func (s *UpdateOnCallRotationOrderOKTeam) GetColor() string {
+	return s.Color
+}
+
+// GetRotation returns the value of Rotation.
+func (s *UpdateOnCallRotationOrderOKTeam) GetRotation() NilUpdateOnCallRotationOrderOKTeamRotation {
+	return s.Rotation
+}
+
+// GetRotations returns the value of Rotations.
+func (s *UpdateOnCallRotationOrderOKTeam) GetRotations() []UpdateOnCallRotationOrderOKTeamRotationsItem {
+	return s.Rotations
+}
+
+// GetOnDutyParticipant returns the value of OnDutyParticipant.
+func (s *UpdateOnCallRotationOrderOKTeam) GetOnDutyParticipant() NilUpdateOnCallRotationOrderOKTeamOnDutyParticipant {
+	return s.OnDutyParticipant
+}
+
+// SetUUID sets the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeam) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetName sets the value of Name.
+func (s *UpdateOnCallRotationOrderOKTeam) SetName(val string) {
+	s.Name = val
+}
+
+// SetColor sets the value of Color.
+func (s *UpdateOnCallRotationOrderOKTeam) SetColor(val string) {
+	s.Color = val
+}
+
+// SetRotation sets the value of Rotation.
+func (s *UpdateOnCallRotationOrderOKTeam) SetRotation(val NilUpdateOnCallRotationOrderOKTeamRotation) {
+	s.Rotation = val
+}
+
+// SetRotations sets the value of Rotations.
+func (s *UpdateOnCallRotationOrderOKTeam) SetRotations(val []UpdateOnCallRotationOrderOKTeamRotationsItem) {
+	s.Rotations = val
+}
+
+// SetOnDutyParticipant sets the value of OnDutyParticipant.
+func (s *UpdateOnCallRotationOrderOKTeam) SetOnDutyParticipant(val NilUpdateOnCallRotationOrderOKTeamOnDutyParticipant) {
+	s.OnDutyParticipant = val
+}
+
+type UpdateOnCallRotationOrderOKTeamOnDutyParticipant struct {
+	UUID uuid.UUID `json:"uuid"`
+	// ローテーションの順番。0 から始まる。代役（role が
+	// substitute）は順番を持たないので null.
+	Position NilInt `json:"position"`
+	// Member: ローテーションの順番に入るメンバー。 substitute:
+	// 代役として登録された期間だけ当番になる人。on_duty_participant
+	// にだけ現れ、participants には含まれない.
+	Role UpdateOnCallRotationOrderOKTeamOnDutyParticipantRole `json:"role"`
+	// 現在、不在として登録されているかどうか.
+	Absent bool                                                 `json:"absent"`
+	User   UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser `json:"user"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipant) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetPosition returns the value of Position.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipant) GetPosition() NilInt {
+	return s.Position
+}
+
+// GetRole returns the value of Role.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipant) GetRole() UpdateOnCallRotationOrderOKTeamOnDutyParticipantRole {
+	return s.Role
+}
+
+// GetAbsent returns the value of Absent.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipant) GetAbsent() bool {
+	return s.Absent
+}
+
+// GetUser returns the value of User.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipant) GetUser() UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser {
+	return s.User
+}
+
+// SetUUID sets the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipant) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetPosition sets the value of Position.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipant) SetPosition(val NilInt) {
+	s.Position = val
+}
+
+// SetRole sets the value of Role.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipant) SetRole(val UpdateOnCallRotationOrderOKTeamOnDutyParticipantRole) {
+	s.Role = val
+}
+
+// SetAbsent sets the value of Absent.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipant) SetAbsent(val bool) {
+	s.Absent = val
+}
+
+// SetUser sets the value of User.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipant) SetUser(val UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser) {
+	s.User = val
+}
+
+// Member: ローテーションの順番に入るメンバー。 substitute:
+// 代役として登録された期間だけ当番になる人。on_duty_participant
+// にだけ現れ、participants には含まれない.
+type UpdateOnCallRotationOrderOKTeamOnDutyParticipantRole string
+
+const (
+	UpdateOnCallRotationOrderOKTeamOnDutyParticipantRoleMember     UpdateOnCallRotationOrderOKTeamOnDutyParticipantRole = "member"
+	UpdateOnCallRotationOrderOKTeamOnDutyParticipantRoleSubstitute UpdateOnCallRotationOrderOKTeamOnDutyParticipantRole = "substitute"
+)
+
+// AllValues returns all UpdateOnCallRotationOrderOKTeamOnDutyParticipantRole values.
+func (UpdateOnCallRotationOrderOKTeamOnDutyParticipantRole) AllValues() []UpdateOnCallRotationOrderOKTeamOnDutyParticipantRole {
+	return []UpdateOnCallRotationOrderOKTeamOnDutyParticipantRole{
+		UpdateOnCallRotationOrderOKTeamOnDutyParticipantRoleMember,
+		UpdateOnCallRotationOrderOKTeamOnDutyParticipantRoleSubstitute,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UpdateOnCallRotationOrderOKTeamOnDutyParticipantRole) MarshalText() ([]byte, error) {
+	switch s {
+	case UpdateOnCallRotationOrderOKTeamOnDutyParticipantRoleMember:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamOnDutyParticipantRoleSubstitute:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantRole) UnmarshalText(data []byte) error {
+	switch UpdateOnCallRotationOrderOKTeamOnDutyParticipantRole(data) {
+	case UpdateOnCallRotationOrderOKTeamOnDutyParticipantRoleMember:
+		*s = UpdateOnCallRotationOrderOKTeamOnDutyParticipantRoleMember
+		return nil
+	case UpdateOnCallRotationOrderOKTeamOnDutyParticipantRoleSubstitute:
+		*s = UpdateOnCallRotationOrderOKTeamOnDutyParticipantRoleSubstitute
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser struct {
+	Sub       string                                                           `json:"sub"`
+	Nickname  string                                                           `json:"nickname"`
+	Picture   string                                                           `json:"picture"`
+	Status    UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatus       `json:"status"`
+	SlackUser NilUpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser `json:"slack_user"`
+	// 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。.
+	PhoneVerified bool      `json:"phone_verified"`
+	CreatedAt     time.Time `json:"created_at"`
+}
+
+// GetSub returns the value of Sub.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser) GetSub() string {
+	return s.Sub
+}
+
+// GetNickname returns the value of Nickname.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser) GetNickname() string {
+	return s.Nickname
+}
+
+// GetPicture returns the value of Picture.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser) GetPicture() string {
+	return s.Picture
+}
+
+// GetStatus returns the value of Status.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser) GetStatus() UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatus {
+	return s.Status
+}
+
+// GetSlackUser returns the value of SlackUser.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser) GetSlackUser() NilUpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser {
+	return s.SlackUser
+}
+
+// GetPhoneVerified returns the value of PhoneVerified.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser) GetPhoneVerified() bool {
+	return s.PhoneVerified
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// SetSub sets the value of Sub.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser) SetSub(val string) {
+	s.Sub = val
+}
+
+// SetNickname sets the value of Nickname.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser) SetNickname(val string) {
+	s.Nickname = val
+}
+
+// SetPicture sets the value of Picture.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser) SetPicture(val string) {
+	s.Picture = val
+}
+
+// SetStatus sets the value of Status.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser) SetStatus(val UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatus) {
+	s.Status = val
+}
+
+// SetSlackUser sets the value of SlackUser.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser) SetSlackUser(val NilUpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser) {
+	s.SlackUser = val
+}
+
+// SetPhoneVerified sets the value of PhoneVerified.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser) SetPhoneVerified(val bool) {
+	s.PhoneVerified = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantUser) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+type UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser struct {
+	Key string `json:"key"`
+}
+
+// GetKey returns the value of Key.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser) GetKey() string {
+	return s.Key
+}
+
+// SetKey sets the value of Key.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserSlackUser) SetKey(val string) {
+	s.Key = val
+}
+
+type UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatus string
+
+const (
+	UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusActive            UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatus = "active"
+	UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInactive          UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatus = "inactive"
+	UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInvited           UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatus = "invited"
+	UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInvitationPending UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatus = "invitation_pending"
+	UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInvitationFailed  UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatus = "invitation_failed"
+	UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusDeactivated       UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatus = "deactivated"
+)
+
+// AllValues returns all UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatus values.
+func (UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatus) AllValues() []UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatus {
+	return []UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatus{
+		UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusActive,
+		UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInactive,
+		UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInvited,
+		UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInvitationPending,
+		UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInvitationFailed,
+		UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusDeactivated,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusActive:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInactive:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInvited:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInvitationPending:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInvitationFailed:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusDeactivated:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatus) UnmarshalText(data []byte) error {
+	switch UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatus(data) {
+	case UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusActive:
+		*s = UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusActive
+		return nil
+	case UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInactive:
+		*s = UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInactive
+		return nil
+	case UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInvited:
+		*s = UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInvited
+		return nil
+	case UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInvitationPending:
+		*s = UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInvitationPending
+		return nil
+	case UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInvitationFailed:
+		*s = UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusInvitationFailed
+		return nil
+	case UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusDeactivated:
+		*s = UpdateOnCallRotationOrderOKTeamOnDutyParticipantUserStatusDeactivated
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type UpdateOnCallRotationOrderOKTeamRotation struct {
+	UUID uuid.UUID `json:"uuid"`
+	// 同じチームの中の並び順。有効な時間が重なったときは小さい方のローテーションの当番が呼ばれる.
+	Position int `json:"position"`
+	// ローテーションの基準になるタイムゾーン（IANA 形式）。started_at
+	// のオフセットもこれに従う.
+	Timezone string `json:"timezone"`
+	// 最初のシフトが始まった日時。ここから引き継ぎの曜日と時刻が決まる.
+	StartedAt time.Time `json:"started_at"`
+	// 交代の間隔（日数）。started_at から interval_days
+	// 日ごとに次の参加者へ引き継ぐ。7 なら毎週.
+	IntervalDays int `json:"interval_days"`
+	// 引き継ぎの曜日。0 が日曜、6 が土曜。 interval_days が 7
+	// の倍数でないときは、引き継ぎの曜日が毎回変わるため null になる.
+	ShiftHandoffWday NilInt `json:"shift_handoff_wday"`
+	// 引き継ぎの時刻（HH:MM）。timezone における時刻.
+	ShiftHandoffTime string `json:"shift_handoff_time"`
+	// このローテーションが有効な曜日・時間。day_of_week、start_time の昇順。
+	// 空のときはいつでも有効.
+	TimeSlots []UpdateOnCallRotationOrderOKTeamRotationTimeSlotsItem `json:"time_slots"`
+	// Position の昇順.
+	Participants []UpdateOnCallRotationOrderOKTeamRotationParticipantsItem `json:"participants"`
+	// 現在の当番。次の場合は null になる。 参加者が全員不在のとき /
+	// ローテーションがまだ始まっていないとき / 参加者が 1 人もいないとき /
+	// 今がこのローテーションの有効な曜日・時間（time_slots）の外のとき。
+	// participants のいずれかと同じ要素が入るため、absent は常に false になる。.
+	OnDutyParticipant NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant `json:"on_duty_participant"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetPosition returns the value of Position.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) GetPosition() int {
+	return s.Position
+}
+
+// GetTimezone returns the value of Timezone.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) GetTimezone() string {
+	return s.Timezone
+}
+
+// GetStartedAt returns the value of StartedAt.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) GetStartedAt() time.Time {
+	return s.StartedAt
+}
+
+// GetIntervalDays returns the value of IntervalDays.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) GetIntervalDays() int {
+	return s.IntervalDays
+}
+
+// GetShiftHandoffWday returns the value of ShiftHandoffWday.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) GetShiftHandoffWday() NilInt {
+	return s.ShiftHandoffWday
+}
+
+// GetShiftHandoffTime returns the value of ShiftHandoffTime.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) GetShiftHandoffTime() string {
+	return s.ShiftHandoffTime
+}
+
+// GetTimeSlots returns the value of TimeSlots.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) GetTimeSlots() []UpdateOnCallRotationOrderOKTeamRotationTimeSlotsItem {
+	return s.TimeSlots
+}
+
+// GetParticipants returns the value of Participants.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) GetParticipants() []UpdateOnCallRotationOrderOKTeamRotationParticipantsItem {
+	return s.Participants
+}
+
+// GetOnDutyParticipant returns the value of OnDutyParticipant.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) GetOnDutyParticipant() NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant {
+	return s.OnDutyParticipant
+}
+
+// SetUUID sets the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetPosition sets the value of Position.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) SetPosition(val int) {
+	s.Position = val
+}
+
+// SetTimezone sets the value of Timezone.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) SetTimezone(val string) {
+	s.Timezone = val
+}
+
+// SetStartedAt sets the value of StartedAt.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) SetStartedAt(val time.Time) {
+	s.StartedAt = val
+}
+
+// SetIntervalDays sets the value of IntervalDays.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) SetIntervalDays(val int) {
+	s.IntervalDays = val
+}
+
+// SetShiftHandoffWday sets the value of ShiftHandoffWday.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) SetShiftHandoffWday(val NilInt) {
+	s.ShiftHandoffWday = val
+}
+
+// SetShiftHandoffTime sets the value of ShiftHandoffTime.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) SetShiftHandoffTime(val string) {
+	s.ShiftHandoffTime = val
+}
+
+// SetTimeSlots sets the value of TimeSlots.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) SetTimeSlots(val []UpdateOnCallRotationOrderOKTeamRotationTimeSlotsItem) {
+	s.TimeSlots = val
+}
+
+// SetParticipants sets the value of Participants.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) SetParticipants(val []UpdateOnCallRotationOrderOKTeamRotationParticipantsItem) {
+	s.Participants = val
+}
+
+// SetOnDutyParticipant sets the value of OnDutyParticipant.
+func (s *UpdateOnCallRotationOrderOKTeamRotation) SetOnDutyParticipant(val NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) {
+	s.OnDutyParticipant = val
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant struct {
+	UUID uuid.UUID `json:"uuid"`
+	// ローテーションの順番。0 から始まる。代役（role が
+	// substitute）は順番を持たないので null.
+	Position NilInt `json:"position"`
+	// Member: ローテーションの順番に入るメンバー。 substitute:
+	// 代役として登録された期間だけ当番になる人。on_duty_participant
+	// にだけ現れ、participants には含まれない.
+	Role UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRole `json:"role"`
+	// 現在、不在として登録されているかどうか.
+	Absent bool                                                         `json:"absent"`
+	User   UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser `json:"user"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetPosition returns the value of Position.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) GetPosition() NilInt {
+	return s.Position
+}
+
+// GetRole returns the value of Role.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) GetRole() UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRole {
+	return s.Role
+}
+
+// GetAbsent returns the value of Absent.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) GetAbsent() bool {
+	return s.Absent
+}
+
+// GetUser returns the value of User.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) GetUser() UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser {
+	return s.User
+}
+
+// SetUUID sets the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetPosition sets the value of Position.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) SetPosition(val NilInt) {
+	s.Position = val
+}
+
+// SetRole sets the value of Role.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) SetRole(val UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRole) {
+	s.Role = val
+}
+
+// SetAbsent sets the value of Absent.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) SetAbsent(val bool) {
+	s.Absent = val
+}
+
+// SetUser sets the value of User.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipant) SetUser(val UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser) {
+	s.User = val
+}
+
+// Member: ローテーションの順番に入るメンバー。 substitute:
+// 代役として登録された期間だけ当番になる人。on_duty_participant
+// にだけ現れ、participants には含まれない.
+type UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRole string
+
+const (
+	UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRoleMember     UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRole = "member"
+	UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRoleSubstitute UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRole = "substitute"
+)
+
+// AllValues returns all UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRole values.
+func (UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRole) AllValues() []UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRole {
+	return []UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRole{
+		UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRoleMember,
+		UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRoleSubstitute,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRole) MarshalText() ([]byte, error) {
+	switch s {
+	case UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRoleMember:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRoleSubstitute:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRole) UnmarshalText(data []byte) error {
+	switch UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRole(data) {
+	case UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRoleMember:
+		*s = UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRoleMember
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRoleSubstitute:
+		*s = UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantRoleSubstitute
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser struct {
+	Sub       string                                                                   `json:"sub"`
+	Nickname  string                                                                   `json:"nickname"`
+	Picture   string                                                                   `json:"picture"`
+	Status    UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatus       `json:"status"`
+	SlackUser NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser `json:"slack_user"`
+	// 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。.
+	PhoneVerified bool      `json:"phone_verified"`
+	CreatedAt     time.Time `json:"created_at"`
+}
+
+// GetSub returns the value of Sub.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser) GetSub() string {
+	return s.Sub
+}
+
+// GetNickname returns the value of Nickname.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser) GetNickname() string {
+	return s.Nickname
+}
+
+// GetPicture returns the value of Picture.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser) GetPicture() string {
+	return s.Picture
+}
+
+// GetStatus returns the value of Status.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser) GetStatus() UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatus {
+	return s.Status
+}
+
+// GetSlackUser returns the value of SlackUser.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser) GetSlackUser() NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser {
+	return s.SlackUser
+}
+
+// GetPhoneVerified returns the value of PhoneVerified.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser) GetPhoneVerified() bool {
+	return s.PhoneVerified
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// SetSub sets the value of Sub.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser) SetSub(val string) {
+	s.Sub = val
+}
+
+// SetNickname sets the value of Nickname.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser) SetNickname(val string) {
+	s.Nickname = val
+}
+
+// SetPicture sets the value of Picture.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser) SetPicture(val string) {
+	s.Picture = val
+}
+
+// SetStatus sets the value of Status.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser) SetStatus(val UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatus) {
+	s.Status = val
+}
+
+// SetSlackUser sets the value of SlackUser.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser) SetSlackUser(val NilUpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser) {
+	s.SlackUser = val
+}
+
+// SetPhoneVerified sets the value of PhoneVerified.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser) SetPhoneVerified(val bool) {
+	s.PhoneVerified = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUser) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser struct {
+	Key string `json:"key"`
+}
+
+// GetKey returns the value of Key.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser) GetKey() string {
+	return s.Key
+}
+
+// SetKey sets the value of Key.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserSlackUser) SetKey(val string) {
+	s.Key = val
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatus string
+
+const (
+	UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusActive            UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatus = "active"
+	UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInactive          UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatus = "inactive"
+	UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInvited           UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatus = "invited"
+	UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInvitationPending UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatus = "invitation_pending"
+	UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInvitationFailed  UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatus = "invitation_failed"
+	UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusDeactivated       UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatus = "deactivated"
+)
+
+// AllValues returns all UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatus values.
+func (UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatus) AllValues() []UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatus {
+	return []UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatus{
+		UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusActive,
+		UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInactive,
+		UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInvited,
+		UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInvitationPending,
+		UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInvitationFailed,
+		UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusDeactivated,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusActive:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInactive:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInvited:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInvitationPending:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInvitationFailed:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusDeactivated:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatus) UnmarshalText(data []byte) error {
+	switch UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatus(data) {
+	case UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusActive:
+		*s = UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusActive
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInactive:
+		*s = UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInactive
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInvited:
+		*s = UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInvited
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInvitationPending:
+		*s = UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInvitationPending
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInvitationFailed:
+		*s = UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusInvitationFailed
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusDeactivated:
+		*s = UpdateOnCallRotationOrderOKTeamRotationOnDutyParticipantUserStatusDeactivated
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationParticipantsItem struct {
+	UUID uuid.UUID `json:"uuid"`
+	// ローテーションの順番。0 から始まる。代役（role が
+	// substitute）は順番を持たないので null.
+	Position NilInt `json:"position"`
+	// Member: ローテーションの順番に入るメンバー。 substitute:
+	// 代役として登録された期間だけ当番になる人。on_duty_participant
+	// にだけ現れ、participants には含まれない.
+	Role UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRole `json:"role"`
+	// 現在、不在として登録されているかどうか.
+	Absent bool                                                        `json:"absent"`
+	User   UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser `json:"user"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItem) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetPosition returns the value of Position.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItem) GetPosition() NilInt {
+	return s.Position
+}
+
+// GetRole returns the value of Role.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItem) GetRole() UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRole {
+	return s.Role
+}
+
+// GetAbsent returns the value of Absent.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItem) GetAbsent() bool {
+	return s.Absent
+}
+
+// GetUser returns the value of User.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItem) GetUser() UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser {
+	return s.User
+}
+
+// SetUUID sets the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItem) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetPosition sets the value of Position.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItem) SetPosition(val NilInt) {
+	s.Position = val
+}
+
+// SetRole sets the value of Role.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItem) SetRole(val UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRole) {
+	s.Role = val
+}
+
+// SetAbsent sets the value of Absent.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItem) SetAbsent(val bool) {
+	s.Absent = val
+}
+
+// SetUser sets the value of User.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItem) SetUser(val UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser) {
+	s.User = val
+}
+
+// Member: ローテーションの順番に入るメンバー。 substitute:
+// 代役として登録された期間だけ当番になる人。on_duty_participant
+// にだけ現れ、participants には含まれない.
+type UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRole string
+
+const (
+	UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRoleMember     UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRole = "member"
+	UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRoleSubstitute UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRole = "substitute"
+)
+
+// AllValues returns all UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRole values.
+func (UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRole) AllValues() []UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRole {
+	return []UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRole{
+		UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRoleMember,
+		UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRoleSubstitute,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRole) MarshalText() ([]byte, error) {
+	switch s {
+	case UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRoleMember:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRoleSubstitute:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRole) UnmarshalText(data []byte) error {
+	switch UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRole(data) {
+	case UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRoleMember:
+		*s = UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRoleMember
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRoleSubstitute:
+		*s = UpdateOnCallRotationOrderOKTeamRotationParticipantsItemRoleSubstitute
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser struct {
+	Sub       string                                                                  `json:"sub"`
+	Nickname  string                                                                  `json:"nickname"`
+	Picture   string                                                                  `json:"picture"`
+	Status    UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatus       `json:"status"`
+	SlackUser NilUpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser `json:"slack_user"`
+	// 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。.
+	PhoneVerified bool      `json:"phone_verified"`
+	CreatedAt     time.Time `json:"created_at"`
+}
+
+// GetSub returns the value of Sub.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser) GetSub() string {
+	return s.Sub
+}
+
+// GetNickname returns the value of Nickname.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser) GetNickname() string {
+	return s.Nickname
+}
+
+// GetPicture returns the value of Picture.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser) GetPicture() string {
+	return s.Picture
+}
+
+// GetStatus returns the value of Status.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser) GetStatus() UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatus {
+	return s.Status
+}
+
+// GetSlackUser returns the value of SlackUser.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser) GetSlackUser() NilUpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser {
+	return s.SlackUser
+}
+
+// GetPhoneVerified returns the value of PhoneVerified.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser) GetPhoneVerified() bool {
+	return s.PhoneVerified
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// SetSub sets the value of Sub.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser) SetSub(val string) {
+	s.Sub = val
+}
+
+// SetNickname sets the value of Nickname.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser) SetNickname(val string) {
+	s.Nickname = val
+}
+
+// SetPicture sets the value of Picture.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser) SetPicture(val string) {
+	s.Picture = val
+}
+
+// SetStatus sets the value of Status.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser) SetStatus(val UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatus) {
+	s.Status = val
+}
+
+// SetSlackUser sets the value of SlackUser.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser) SetSlackUser(val NilUpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser) {
+	s.SlackUser = val
+}
+
+// SetPhoneVerified sets the value of PhoneVerified.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser) SetPhoneVerified(val bool) {
+	s.PhoneVerified = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUser) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser struct {
+	Key string `json:"key"`
+}
+
+// GetKey returns the value of Key.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser) GetKey() string {
+	return s.Key
+}
+
+// SetKey sets the value of Key.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserSlackUser) SetKey(val string) {
+	s.Key = val
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatus string
+
+const (
+	UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusActive            UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatus = "active"
+	UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInactive          UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatus = "inactive"
+	UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInvited           UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatus = "invited"
+	UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInvitationPending UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatus = "invitation_pending"
+	UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInvitationFailed  UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatus = "invitation_failed"
+	UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusDeactivated       UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatus = "deactivated"
+)
+
+// AllValues returns all UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatus values.
+func (UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatus) AllValues() []UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatus {
+	return []UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatus{
+		UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusActive,
+		UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInactive,
+		UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInvited,
+		UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInvitationPending,
+		UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInvitationFailed,
+		UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusDeactivated,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusActive:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInactive:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInvited:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInvitationPending:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInvitationFailed:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusDeactivated:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatus) UnmarshalText(data []byte) error {
+	switch UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatus(data) {
+	case UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusActive:
+		*s = UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusActive
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInactive:
+		*s = UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInactive
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInvited:
+		*s = UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInvited
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInvitationPending:
+		*s = UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInvitationPending
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInvitationFailed:
+		*s = UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusInvitationFailed
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusDeactivated:
+		*s = UpdateOnCallRotationOrderOKTeamRotationParticipantsItemUserStatusDeactivated
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationTimeSlotsItem struct {
+	UUID uuid.UUID `json:"uuid"`
+	// 0 が日曜、6 が土曜.
+	DayOfWeek int `json:"day_of_week"`
+	// 開始時刻（HH:MM）。ローテーションの timezone における時刻.
+	StartTime string `json:"start_time"`
+	// 終了時刻（HH:MM）。ローテーションの timezone における時刻。 start_time
+	// より前の値のときは翌日まで続く時間帯を表す（例 22:00-02:00）。 23:59
+	// は日末（翌日 00:00 の直前）までを含む。.
+	EndTime string `json:"end_time"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamRotationTimeSlotsItem) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetDayOfWeek returns the value of DayOfWeek.
+func (s *UpdateOnCallRotationOrderOKTeamRotationTimeSlotsItem) GetDayOfWeek() int {
+	return s.DayOfWeek
+}
+
+// GetStartTime returns the value of StartTime.
+func (s *UpdateOnCallRotationOrderOKTeamRotationTimeSlotsItem) GetStartTime() string {
+	return s.StartTime
+}
+
+// GetEndTime returns the value of EndTime.
+func (s *UpdateOnCallRotationOrderOKTeamRotationTimeSlotsItem) GetEndTime() string {
+	return s.EndTime
+}
+
+// SetUUID sets the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamRotationTimeSlotsItem) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetDayOfWeek sets the value of DayOfWeek.
+func (s *UpdateOnCallRotationOrderOKTeamRotationTimeSlotsItem) SetDayOfWeek(val int) {
+	s.DayOfWeek = val
+}
+
+// SetStartTime sets the value of StartTime.
+func (s *UpdateOnCallRotationOrderOKTeamRotationTimeSlotsItem) SetStartTime(val string) {
+	s.StartTime = val
+}
+
+// SetEndTime sets the value of EndTime.
+func (s *UpdateOnCallRotationOrderOKTeamRotationTimeSlotsItem) SetEndTime(val string) {
+	s.EndTime = val
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationsItem struct {
+	UUID uuid.UUID `json:"uuid"`
+	// 同じチームの中の並び順。有効な時間が重なったときは小さい方のローテーションの当番が呼ばれる.
+	Position int `json:"position"`
+	// ローテーションの基準になるタイムゾーン（IANA 形式）。started_at
+	// のオフセットもこれに従う.
+	Timezone string `json:"timezone"`
+	// 最初のシフトが始まった日時。ここから引き継ぎの曜日と時刻が決まる.
+	StartedAt time.Time `json:"started_at"`
+	// 交代の間隔（日数）。started_at から interval_days
+	// 日ごとに次の参加者へ引き継ぐ。7 なら毎週.
+	IntervalDays int `json:"interval_days"`
+	// 引き継ぎの曜日。0 が日曜、6 が土曜。 interval_days が 7
+	// の倍数でないときは、引き継ぎの曜日が毎回変わるため null になる.
+	ShiftHandoffWday NilInt `json:"shift_handoff_wday"`
+	// 引き継ぎの時刻（HH:MM）。timezone における時刻.
+	ShiftHandoffTime string `json:"shift_handoff_time"`
+	// このローテーションが有効な曜日・時間。day_of_week、start_time の昇順。
+	// 空のときはいつでも有効.
+	TimeSlots []UpdateOnCallRotationOrderOKTeamRotationsItemTimeSlotsItem `json:"time_slots"`
+	// Position の昇順.
+	Participants []UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItem `json:"participants"`
+	// 現在の当番。次の場合は null になる。 参加者が全員不在のとき /
+	// ローテーションがまだ始まっていないとき / 参加者が 1 人もいないとき /
+	// 今がこのローテーションの有効な曜日・時間（time_slots）の外のとき。
+	// participants のいずれかと同じ要素が入るため、absent は常に false になる。.
+	OnDutyParticipant NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant `json:"on_duty_participant"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetPosition returns the value of Position.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) GetPosition() int {
+	return s.Position
+}
+
+// GetTimezone returns the value of Timezone.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) GetTimezone() string {
+	return s.Timezone
+}
+
+// GetStartedAt returns the value of StartedAt.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) GetStartedAt() time.Time {
+	return s.StartedAt
+}
+
+// GetIntervalDays returns the value of IntervalDays.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) GetIntervalDays() int {
+	return s.IntervalDays
+}
+
+// GetShiftHandoffWday returns the value of ShiftHandoffWday.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) GetShiftHandoffWday() NilInt {
+	return s.ShiftHandoffWday
+}
+
+// GetShiftHandoffTime returns the value of ShiftHandoffTime.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) GetShiftHandoffTime() string {
+	return s.ShiftHandoffTime
+}
+
+// GetTimeSlots returns the value of TimeSlots.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) GetTimeSlots() []UpdateOnCallRotationOrderOKTeamRotationsItemTimeSlotsItem {
+	return s.TimeSlots
+}
+
+// GetParticipants returns the value of Participants.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) GetParticipants() []UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItem {
+	return s.Participants
+}
+
+// GetOnDutyParticipant returns the value of OnDutyParticipant.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) GetOnDutyParticipant() NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant {
+	return s.OnDutyParticipant
+}
+
+// SetUUID sets the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetPosition sets the value of Position.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) SetPosition(val int) {
+	s.Position = val
+}
+
+// SetTimezone sets the value of Timezone.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) SetTimezone(val string) {
+	s.Timezone = val
+}
+
+// SetStartedAt sets the value of StartedAt.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) SetStartedAt(val time.Time) {
+	s.StartedAt = val
+}
+
+// SetIntervalDays sets the value of IntervalDays.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) SetIntervalDays(val int) {
+	s.IntervalDays = val
+}
+
+// SetShiftHandoffWday sets the value of ShiftHandoffWday.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) SetShiftHandoffWday(val NilInt) {
+	s.ShiftHandoffWday = val
+}
+
+// SetShiftHandoffTime sets the value of ShiftHandoffTime.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) SetShiftHandoffTime(val string) {
+	s.ShiftHandoffTime = val
+}
+
+// SetTimeSlots sets the value of TimeSlots.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) SetTimeSlots(val []UpdateOnCallRotationOrderOKTeamRotationsItemTimeSlotsItem) {
+	s.TimeSlots = val
+}
+
+// SetParticipants sets the value of Participants.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) SetParticipants(val []UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItem) {
+	s.Participants = val
+}
+
+// SetOnDutyParticipant sets the value of OnDutyParticipant.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItem) SetOnDutyParticipant(val NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) {
+	s.OnDutyParticipant = val
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant struct {
+	UUID uuid.UUID `json:"uuid"`
+	// ローテーションの順番。0 から始まる。代役（role が
+	// substitute）は順番を持たないので null.
+	Position NilInt `json:"position"`
+	// Member: ローテーションの順番に入るメンバー。 substitute:
+	// 代役として登録された期間だけ当番になる人。on_duty_participant
+	// にだけ現れ、participants には含まれない.
+	Role UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRole `json:"role"`
+	// 現在、不在として登録されているかどうか.
+	Absent bool                                                              `json:"absent"`
+	User   UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser `json:"user"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetPosition returns the value of Position.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) GetPosition() NilInt {
+	return s.Position
+}
+
+// GetRole returns the value of Role.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) GetRole() UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRole {
+	return s.Role
+}
+
+// GetAbsent returns the value of Absent.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) GetAbsent() bool {
+	return s.Absent
+}
+
+// GetUser returns the value of User.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) GetUser() UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser {
+	return s.User
+}
+
+// SetUUID sets the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetPosition sets the value of Position.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) SetPosition(val NilInt) {
+	s.Position = val
+}
+
+// SetRole sets the value of Role.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) SetRole(val UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRole) {
+	s.Role = val
+}
+
+// SetAbsent sets the value of Absent.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) SetAbsent(val bool) {
+	s.Absent = val
+}
+
+// SetUser sets the value of User.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipant) SetUser(val UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser) {
+	s.User = val
+}
+
+// Member: ローテーションの順番に入るメンバー。 substitute:
+// 代役として登録された期間だけ当番になる人。on_duty_participant
+// にだけ現れ、participants には含まれない.
+type UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRole string
+
+const (
+	UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRoleMember     UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRole = "member"
+	UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRoleSubstitute UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRole = "substitute"
+)
+
+// AllValues returns all UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRole values.
+func (UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRole) AllValues() []UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRole {
+	return []UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRole{
+		UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRoleMember,
+		UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRoleSubstitute,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRole) MarshalText() ([]byte, error) {
+	switch s {
+	case UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRoleMember:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRoleSubstitute:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRole) UnmarshalText(data []byte) error {
+	switch UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRole(data) {
+	case UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRoleMember:
+		*s = UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRoleMember
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRoleSubstitute:
+		*s = UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantRoleSubstitute
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser struct {
+	Sub       string                                                                        `json:"sub"`
+	Nickname  string                                                                        `json:"nickname"`
+	Picture   string                                                                        `json:"picture"`
+	Status    UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatus       `json:"status"`
+	SlackUser NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser `json:"slack_user"`
+	// 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。.
+	PhoneVerified bool      `json:"phone_verified"`
+	CreatedAt     time.Time `json:"created_at"`
+}
+
+// GetSub returns the value of Sub.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser) GetSub() string {
+	return s.Sub
+}
+
+// GetNickname returns the value of Nickname.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser) GetNickname() string {
+	return s.Nickname
+}
+
+// GetPicture returns the value of Picture.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser) GetPicture() string {
+	return s.Picture
+}
+
+// GetStatus returns the value of Status.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser) GetStatus() UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatus {
+	return s.Status
+}
+
+// GetSlackUser returns the value of SlackUser.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser) GetSlackUser() NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser {
+	return s.SlackUser
+}
+
+// GetPhoneVerified returns the value of PhoneVerified.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser) GetPhoneVerified() bool {
+	return s.PhoneVerified
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// SetSub sets the value of Sub.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser) SetSub(val string) {
+	s.Sub = val
+}
+
+// SetNickname sets the value of Nickname.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser) SetNickname(val string) {
+	s.Nickname = val
+}
+
+// SetPicture sets the value of Picture.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser) SetPicture(val string) {
+	s.Picture = val
+}
+
+// SetStatus sets the value of Status.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser) SetStatus(val UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatus) {
+	s.Status = val
+}
+
+// SetSlackUser sets the value of SlackUser.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser) SetSlackUser(val NilUpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser) {
+	s.SlackUser = val
+}
+
+// SetPhoneVerified sets the value of PhoneVerified.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser) SetPhoneVerified(val bool) {
+	s.PhoneVerified = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUser) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser struct {
+	Key string `json:"key"`
+}
+
+// GetKey returns the value of Key.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser) GetKey() string {
+	return s.Key
+}
+
+// SetKey sets the value of Key.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserSlackUser) SetKey(val string) {
+	s.Key = val
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatus string
+
+const (
+	UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusActive            UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatus = "active"
+	UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInactive          UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatus = "inactive"
+	UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInvited           UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatus = "invited"
+	UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInvitationPending UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatus = "invitation_pending"
+	UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInvitationFailed  UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatus = "invitation_failed"
+	UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusDeactivated       UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatus = "deactivated"
+)
+
+// AllValues returns all UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatus values.
+func (UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatus) AllValues() []UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatus {
+	return []UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatus{
+		UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusActive,
+		UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInactive,
+		UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInvited,
+		UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInvitationPending,
+		UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInvitationFailed,
+		UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusDeactivated,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusActive:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInactive:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInvited:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInvitationPending:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInvitationFailed:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusDeactivated:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatus) UnmarshalText(data []byte) error {
+	switch UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatus(data) {
+	case UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusActive:
+		*s = UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusActive
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInactive:
+		*s = UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInactive
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInvited:
+		*s = UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInvited
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInvitationPending:
+		*s = UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInvitationPending
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInvitationFailed:
+		*s = UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusInvitationFailed
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusDeactivated:
+		*s = UpdateOnCallRotationOrderOKTeamRotationsItemOnDutyParticipantUserStatusDeactivated
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItem struct {
+	UUID uuid.UUID `json:"uuid"`
+	// ローテーションの順番。0 から始まる。代役（role が
+	// substitute）は順番を持たないので null.
+	Position NilInt `json:"position"`
+	// Member: ローテーションの順番に入るメンバー。 substitute:
+	// 代役として登録された期間だけ当番になる人。on_duty_participant
+	// にだけ現れ、participants には含まれない.
+	Role UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRole `json:"role"`
+	// 現在、不在として登録されているかどうか.
+	Absent bool                                                             `json:"absent"`
+	User   UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser `json:"user"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItem) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetPosition returns the value of Position.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItem) GetPosition() NilInt {
+	return s.Position
+}
+
+// GetRole returns the value of Role.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItem) GetRole() UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRole {
+	return s.Role
+}
+
+// GetAbsent returns the value of Absent.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItem) GetAbsent() bool {
+	return s.Absent
+}
+
+// GetUser returns the value of User.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItem) GetUser() UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser {
+	return s.User
+}
+
+// SetUUID sets the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItem) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetPosition sets the value of Position.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItem) SetPosition(val NilInt) {
+	s.Position = val
+}
+
+// SetRole sets the value of Role.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItem) SetRole(val UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRole) {
+	s.Role = val
+}
+
+// SetAbsent sets the value of Absent.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItem) SetAbsent(val bool) {
+	s.Absent = val
+}
+
+// SetUser sets the value of User.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItem) SetUser(val UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser) {
+	s.User = val
+}
+
+// Member: ローテーションの順番に入るメンバー。 substitute:
+// 代役として登録された期間だけ当番になる人。on_duty_participant
+// にだけ現れ、participants には含まれない.
+type UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRole string
+
+const (
+	UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRoleMember     UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRole = "member"
+	UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRoleSubstitute UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRole = "substitute"
+)
+
+// AllValues returns all UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRole values.
+func (UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRole) AllValues() []UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRole {
+	return []UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRole{
+		UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRoleMember,
+		UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRoleSubstitute,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRole) MarshalText() ([]byte, error) {
+	switch s {
+	case UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRoleMember:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRoleSubstitute:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRole) UnmarshalText(data []byte) error {
+	switch UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRole(data) {
+	case UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRoleMember:
+		*s = UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRoleMember
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRoleSubstitute:
+		*s = UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemRoleSubstitute
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser struct {
+	Sub       string                                                                       `json:"sub"`
+	Nickname  string                                                                       `json:"nickname"`
+	Picture   string                                                                       `json:"picture"`
+	Status    UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatus       `json:"status"`
+	SlackUser NilUpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser `json:"slack_user"`
+	// 電話番号の認証が済んでいるか。オンコールのローテーションに入れられるのは認証済みのユーザーだけ。.
+	PhoneVerified bool      `json:"phone_verified"`
+	CreatedAt     time.Time `json:"created_at"`
+}
+
+// GetSub returns the value of Sub.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser) GetSub() string {
+	return s.Sub
+}
+
+// GetNickname returns the value of Nickname.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser) GetNickname() string {
+	return s.Nickname
+}
+
+// GetPicture returns the value of Picture.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser) GetPicture() string {
+	return s.Picture
+}
+
+// GetStatus returns the value of Status.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser) GetStatus() UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatus {
+	return s.Status
+}
+
+// GetSlackUser returns the value of SlackUser.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser) GetSlackUser() NilUpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser {
+	return s.SlackUser
+}
+
+// GetPhoneVerified returns the value of PhoneVerified.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser) GetPhoneVerified() bool {
+	return s.PhoneVerified
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser) GetCreatedAt() time.Time {
+	return s.CreatedAt
+}
+
+// SetSub sets the value of Sub.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser) SetSub(val string) {
+	s.Sub = val
+}
+
+// SetNickname sets the value of Nickname.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser) SetNickname(val string) {
+	s.Nickname = val
+}
+
+// SetPicture sets the value of Picture.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser) SetPicture(val string) {
+	s.Picture = val
+}
+
+// SetStatus sets the value of Status.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser) SetStatus(val UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatus) {
+	s.Status = val
+}
+
+// SetSlackUser sets the value of SlackUser.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser) SetSlackUser(val NilUpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser) {
+	s.SlackUser = val
+}
+
+// SetPhoneVerified sets the value of PhoneVerified.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser) SetPhoneVerified(val bool) {
+	s.PhoneVerified = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUser) SetCreatedAt(val time.Time) {
+	s.CreatedAt = val
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser struct {
+	Key string `json:"key"`
+}
+
+// GetKey returns the value of Key.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser) GetKey() string {
+	return s.Key
+}
+
+// SetKey sets the value of Key.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserSlackUser) SetKey(val string) {
+	s.Key = val
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatus string
+
+const (
+	UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusActive            UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatus = "active"
+	UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInactive          UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatus = "inactive"
+	UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInvited           UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatus = "invited"
+	UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInvitationPending UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatus = "invitation_pending"
+	UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInvitationFailed  UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatus = "invitation_failed"
+	UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusDeactivated       UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatus = "deactivated"
+)
+
+// AllValues returns all UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatus values.
+func (UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatus) AllValues() []UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatus {
+	return []UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatus{
+		UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusActive,
+		UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInactive,
+		UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInvited,
+		UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInvitationPending,
+		UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInvitationFailed,
+		UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusDeactivated,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusActive:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInactive:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInvited:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInvitationPending:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInvitationFailed:
+		return []byte(s), nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusDeactivated:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatus) UnmarshalText(data []byte) error {
+	switch UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatus(data) {
+	case UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusActive:
+		*s = UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusActive
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInactive:
+		*s = UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInactive
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInvited:
+		*s = UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInvited
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInvitationPending:
+		*s = UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInvitationPending
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInvitationFailed:
+		*s = UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusInvitationFailed
+		return nil
+	case UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusDeactivated:
+		*s = UpdateOnCallRotationOrderOKTeamRotationsItemParticipantsItemUserStatusDeactivated
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type UpdateOnCallRotationOrderOKTeamRotationsItemTimeSlotsItem struct {
+	UUID uuid.UUID `json:"uuid"`
+	// 0 が日曜、6 が土曜.
+	DayOfWeek int `json:"day_of_week"`
+	// 開始時刻（HH:MM）。ローテーションの timezone における時刻.
+	StartTime string `json:"start_time"`
+	// 終了時刻（HH:MM）。ローテーションの timezone における時刻。 start_time
+	// より前の値のときは翌日まで続く時間帯を表す（例 22:00-02:00）。 23:59
+	// は日末（翌日 00:00 の直前）までを含む。.
+	EndTime string `json:"end_time"`
+}
+
+// GetUUID returns the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemTimeSlotsItem) GetUUID() uuid.UUID {
+	return s.UUID
+}
+
+// GetDayOfWeek returns the value of DayOfWeek.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemTimeSlotsItem) GetDayOfWeek() int {
+	return s.DayOfWeek
+}
+
+// GetStartTime returns the value of StartTime.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemTimeSlotsItem) GetStartTime() string {
+	return s.StartTime
+}
+
+// GetEndTime returns the value of EndTime.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemTimeSlotsItem) GetEndTime() string {
+	return s.EndTime
+}
+
+// SetUUID sets the value of UUID.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemTimeSlotsItem) SetUUID(val uuid.UUID) {
+	s.UUID = val
+}
+
+// SetDayOfWeek sets the value of DayOfWeek.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemTimeSlotsItem) SetDayOfWeek(val int) {
+	s.DayOfWeek = val
+}
+
+// SetStartTime sets the value of StartTime.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemTimeSlotsItem) SetStartTime(val string) {
+	s.StartTime = val
+}
+
+// SetEndTime sets the value of EndTime.
+func (s *UpdateOnCallRotationOrderOKTeamRotationsItemTimeSlotsItem) SetEndTime(val string) {
+	s.EndTime = val
+}
+
+type UpdateOnCallRotationOrderPaymentRequired struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateOnCallRotationOrderPaymentRequired) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateOnCallRotationOrderPaymentRequired) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateOnCallRotationOrderPaymentRequired) updateOnCallRotationOrderRes() {}
+
+type UpdateOnCallRotationOrderReq struct {
+	RotationOrder UpdateOnCallRotationOrderReqRotationOrder `json:"rotation_order"`
+}
+
+// GetRotationOrder returns the value of RotationOrder.
+func (s *UpdateOnCallRotationOrderReq) GetRotationOrder() UpdateOnCallRotationOrderReqRotationOrder {
+	return s.RotationOrder
+}
+
+// SetRotationOrder sets the value of RotationOrder.
+func (s *UpdateOnCallRotationOrderReq) SetRotationOrder(val UpdateOnCallRotationOrderReqRotationOrder) {
+	s.RotationOrder = val
+}
+
+type UpdateOnCallRotationOrderReqRotationOrder struct {
+	// チームの全てのローテーションの uuid を、新しい並び順で 1
+	// 回ずつ入れる。
+	// 過不足や重複があるとき（ほかのチームのローテーションの uuid
+	// を含むときも）は 422 になり、並び順は変わらない.
+	RotationUuids []uuid.UUID `json:"rotation_uuids"`
+}
+
+// GetRotationUuids returns the value of RotationUuids.
+func (s *UpdateOnCallRotationOrderReqRotationOrder) GetRotationUuids() []uuid.UUID {
+	return s.RotationUuids
+}
+
+// SetRotationUuids sets the value of RotationUuids.
+func (s *UpdateOnCallRotationOrderReqRotationOrder) SetRotationUuids(val []uuid.UUID) {
+	s.RotationUuids = val
+}
+
+type UpdateOnCallRotationOrderUnauthorized struct {
+	Errors []string `json:"errors"`
+}
+
+// GetErrors returns the value of Errors.
+func (s *UpdateOnCallRotationOrderUnauthorized) GetErrors() []string {
+	return s.Errors
+}
+
+// SetErrors sets the value of Errors.
+func (s *UpdateOnCallRotationOrderUnauthorized) SetErrors(val []string) {
+	s.Errors = val
+}
+
+func (*UpdateOnCallRotationOrderUnauthorized) updateOnCallRotationOrderRes() {}
+
+type UpdateOnCallRotationOrderUnprocessableEntity struct {
+	Errors []string `json:"errors"`
+}
+
+// GetErrors returns the value of Errors.
+func (s *UpdateOnCallRotationOrderUnprocessableEntity) GetErrors() []string {
+	return s.Errors
+}
+
+// SetErrors sets the value of Errors.
+func (s *UpdateOnCallRotationOrderUnprocessableEntity) SetErrors(val []string) {
+	s.Errors = val
+}
+
+func (*UpdateOnCallRotationOrderUnprocessableEntity) updateOnCallRotationOrderRes() {}
+
 type UpdateOnCallRotationOverrideBadRequest struct {
 	Error OptString `json:"error"`
 }
@@ -31689,6 +37853,22 @@ func (s *UpdateOnCallRotationOverrideBadRequest) SetError(val OptString) {
 }
 
 func (*UpdateOnCallRotationOverrideBadRequest) updateOnCallRotationOverrideRes() {}
+
+type UpdateOnCallRotationOverrideForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateOnCallRotationOverrideForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateOnCallRotationOverrideForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateOnCallRotationOverrideForbidden) updateOnCallRotationOverrideRes() {}
 
 type UpdateOnCallRotationOverrideNotFound struct {
 	Error OptString `json:"error"`
@@ -32268,6 +38448,233 @@ func (s *UpdateOnCallRotationOverrideUnprocessableEntity) SetErrors(val []string
 
 func (*UpdateOnCallRotationOverrideUnprocessableEntity) updateOnCallRotationOverrideRes() {}
 
+type UpdateOnCallRotationPaymentRequired struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateOnCallRotationPaymentRequired) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateOnCallRotationPaymentRequired) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateOnCallRotationPaymentRequired) updateOnCallRotationRes() {}
+
+type UpdateOnCallRotationReq struct {
+	// ローテーションの更新の入力。送った項目だけを更新する。 timezone /
+	// started_at / shift_handoff_time / shift_handoff_wday / interval_days
+	// のどれかを送ったときは、 送らなかった項目を今の値で補って started_at
+	// を補正し直す。どれも送らなければ今のまま残す.
+	Rotation UpdateOnCallRotationReqRotation `json:"rotation"`
+}
+
+// GetRotation returns the value of Rotation.
+func (s *UpdateOnCallRotationReq) GetRotation() UpdateOnCallRotationReqRotation {
+	return s.Rotation
+}
+
+// SetRotation sets the value of Rotation.
+func (s *UpdateOnCallRotationReq) SetRotation(val UpdateOnCallRotationReqRotation) {
+	s.Rotation = val
+}
+
+// ローテーションの更新の入力。送った項目だけを更新する。 timezone /
+// started_at / shift_handoff_time / shift_handoff_wday / interval_days
+// のどれかを送ったときは、 送らなかった項目を今の値で補って started_at
+// を補正し直す。どれも送らなければ今のまま残す.
+type UpdateOnCallRotationReqRotation struct {
+	// ローテーションの基準になるタイムゾーン（IANA 形式。例 Asia/Tokyo）.
+	Timezone OptString `json:"timezone"`
+	// 最初のシフトの基準日時（ISO 8601）。shift_handoff_wday / shift_handoff_time
+	// に合わせて補正して保存する。 interval_days が 7
+	// の倍数のときは、この日時以前で直近の交代の曜日・時刻に、それ以外は同じ日の交代の時刻にする.
+	StartedAt OptString `json:"started_at"`
+	// 交代の時刻（HH:MM）。timezone における時刻.
+	ShiftHandoffTime OptString `json:"shift_handoff_time"`
+	// 交代の曜日（0 が日曜、6 が土曜）。interval_days が 7 の倍数のときは必須.
+	ShiftHandoffWday OptNilInt `json:"shift_handoff_wday"`
+	// 交代の間隔（日数、1〜14）.
+	IntervalDays OptInt `json:"interval_days"`
+	// 参加者。送ると丸ごと置き換える（空の配列なら参加者なし）。省略すると、作成では参加者なし、更新では今の参加者のまま。
+	// 電話番号の確認が済んでいるユーザーだけを指定できる.
+	Participants []UpdateOnCallRotationReqRotationParticipantsItem `json:"participants"`
+	// 有効な曜日・時間。送ると丸ごと置き換える（空の配列なら、いつでも有効）。省略すると、作成ではいつでも有効、更新では今のまま.
+	TimeSlots []UpdateOnCallRotationReqRotationTimeSlotsItem `json:"time_slots"`
+}
+
+// GetTimezone returns the value of Timezone.
+func (s *UpdateOnCallRotationReqRotation) GetTimezone() OptString {
+	return s.Timezone
+}
+
+// GetStartedAt returns the value of StartedAt.
+func (s *UpdateOnCallRotationReqRotation) GetStartedAt() OptString {
+	return s.StartedAt
+}
+
+// GetShiftHandoffTime returns the value of ShiftHandoffTime.
+func (s *UpdateOnCallRotationReqRotation) GetShiftHandoffTime() OptString {
+	return s.ShiftHandoffTime
+}
+
+// GetShiftHandoffWday returns the value of ShiftHandoffWday.
+func (s *UpdateOnCallRotationReqRotation) GetShiftHandoffWday() OptNilInt {
+	return s.ShiftHandoffWday
+}
+
+// GetIntervalDays returns the value of IntervalDays.
+func (s *UpdateOnCallRotationReqRotation) GetIntervalDays() OptInt {
+	return s.IntervalDays
+}
+
+// GetParticipants returns the value of Participants.
+func (s *UpdateOnCallRotationReqRotation) GetParticipants() []UpdateOnCallRotationReqRotationParticipantsItem {
+	return s.Participants
+}
+
+// GetTimeSlots returns the value of TimeSlots.
+func (s *UpdateOnCallRotationReqRotation) GetTimeSlots() []UpdateOnCallRotationReqRotationTimeSlotsItem {
+	return s.TimeSlots
+}
+
+// SetTimezone sets the value of Timezone.
+func (s *UpdateOnCallRotationReqRotation) SetTimezone(val OptString) {
+	s.Timezone = val
+}
+
+// SetStartedAt sets the value of StartedAt.
+func (s *UpdateOnCallRotationReqRotation) SetStartedAt(val OptString) {
+	s.StartedAt = val
+}
+
+// SetShiftHandoffTime sets the value of ShiftHandoffTime.
+func (s *UpdateOnCallRotationReqRotation) SetShiftHandoffTime(val OptString) {
+	s.ShiftHandoffTime = val
+}
+
+// SetShiftHandoffWday sets the value of ShiftHandoffWday.
+func (s *UpdateOnCallRotationReqRotation) SetShiftHandoffWday(val OptNilInt) {
+	s.ShiftHandoffWday = val
+}
+
+// SetIntervalDays sets the value of IntervalDays.
+func (s *UpdateOnCallRotationReqRotation) SetIntervalDays(val OptInt) {
+	s.IntervalDays = val
+}
+
+// SetParticipants sets the value of Participants.
+func (s *UpdateOnCallRotationReqRotation) SetParticipants(val []UpdateOnCallRotationReqRotationParticipantsItem) {
+	s.Participants = val
+}
+
+// SetTimeSlots sets the value of TimeSlots.
+func (s *UpdateOnCallRotationReqRotation) SetTimeSlots(val []UpdateOnCallRotationReqRotationTimeSlotsItem) {
+	s.TimeSlots = val
+}
+
+type UpdateOnCallRotationReqRotationParticipantsItem struct {
+	// ユーザーの sub（GET /api/v0/users で調べられる）.
+	UserSub string `json:"user_sub"`
+	// 当番の順番（0 から）.
+	Position int `json:"position"`
+}
+
+// GetUserSub returns the value of UserSub.
+func (s *UpdateOnCallRotationReqRotationParticipantsItem) GetUserSub() string {
+	return s.UserSub
+}
+
+// GetPosition returns the value of Position.
+func (s *UpdateOnCallRotationReqRotationParticipantsItem) GetPosition() int {
+	return s.Position
+}
+
+// SetUserSub sets the value of UserSub.
+func (s *UpdateOnCallRotationReqRotationParticipantsItem) SetUserSub(val string) {
+	s.UserSub = val
+}
+
+// SetPosition sets the value of Position.
+func (s *UpdateOnCallRotationReqRotationParticipantsItem) SetPosition(val int) {
+	s.Position = val
+}
+
+type UpdateOnCallRotationReqRotationTimeSlotsItem struct {
+	// 0 が日曜、6 が土曜.
+	DayOfWeek int `json:"day_of_week"`
+	// 開始時刻（HH:MM）.
+	StartTime string `json:"start_time"`
+	// 終了時刻（HH:MM）。start_time より前なら翌日まで続く。23:59
+	// は日末までを含む.
+	EndTime string `json:"end_time"`
+}
+
+// GetDayOfWeek returns the value of DayOfWeek.
+func (s *UpdateOnCallRotationReqRotationTimeSlotsItem) GetDayOfWeek() int {
+	return s.DayOfWeek
+}
+
+// GetStartTime returns the value of StartTime.
+func (s *UpdateOnCallRotationReqRotationTimeSlotsItem) GetStartTime() string {
+	return s.StartTime
+}
+
+// GetEndTime returns the value of EndTime.
+func (s *UpdateOnCallRotationReqRotationTimeSlotsItem) GetEndTime() string {
+	return s.EndTime
+}
+
+// SetDayOfWeek sets the value of DayOfWeek.
+func (s *UpdateOnCallRotationReqRotationTimeSlotsItem) SetDayOfWeek(val int) {
+	s.DayOfWeek = val
+}
+
+// SetStartTime sets the value of StartTime.
+func (s *UpdateOnCallRotationReqRotationTimeSlotsItem) SetStartTime(val string) {
+	s.StartTime = val
+}
+
+// SetEndTime sets the value of EndTime.
+func (s *UpdateOnCallRotationReqRotationTimeSlotsItem) SetEndTime(val string) {
+	s.EndTime = val
+}
+
+type UpdateOnCallRotationUnauthorized struct {
+	Errors []string `json:"errors"`
+}
+
+// GetErrors returns the value of Errors.
+func (s *UpdateOnCallRotationUnauthorized) GetErrors() []string {
+	return s.Errors
+}
+
+// SetErrors sets the value of Errors.
+func (s *UpdateOnCallRotationUnauthorized) SetErrors(val []string) {
+	s.Errors = val
+}
+
+func (*UpdateOnCallRotationUnauthorized) updateOnCallRotationRes() {}
+
+type UpdateOnCallRotationUnprocessableEntity struct {
+	Errors []string `json:"errors"`
+}
+
+// GetErrors returns the value of Errors.
+func (s *UpdateOnCallRotationUnprocessableEntity) GetErrors() []string {
+	return s.Errors
+}
+
+// SetErrors sets the value of Errors.
+func (s *UpdateOnCallRotationUnprocessableEntity) SetErrors(val []string) {
+	s.Errors = val
+}
+
+func (*UpdateOnCallRotationUnprocessableEntity) updateOnCallRotationRes() {}
+
 type UpdateOnCallTeamBadRequest struct {
 	Error OptString `json:"error"`
 }
@@ -32283,6 +38690,22 @@ func (s *UpdateOnCallTeamBadRequest) SetError(val OptString) {
 }
 
 func (*UpdateOnCallTeamBadRequest) updateOnCallTeamRes() {}
+
+type UpdateOnCallTeamForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateOnCallTeamForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateOnCallTeamForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateOnCallTeamForbidden) updateOnCallTeamRes() {}
 
 type UpdateOnCallTeamNotFound struct {
 	Error OptString `json:"error"`
@@ -34421,6 +40844,22 @@ func (s *UpdateOnCallTriggerBadRequest) SetError(val OptString) {
 
 func (*UpdateOnCallTriggerBadRequest) updateOnCallTriggerRes() {}
 
+type UpdateOnCallTriggerForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateOnCallTriggerForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateOnCallTriggerForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateOnCallTriggerForbidden) updateOnCallTriggerRes() {}
+
 type UpdateOnCallTriggerNotFound struct {
 	Error OptString `json:"error"`
 }
@@ -35067,6 +41506,22 @@ func (s *UpdateOnCallUserAbsenceBadRequest) SetError(val OptString) {
 
 func (*UpdateOnCallUserAbsenceBadRequest) updateOnCallUserAbsenceRes() {}
 
+type UpdateOnCallUserAbsenceForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateOnCallUserAbsenceForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateOnCallUserAbsenceForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateOnCallUserAbsenceForbidden) updateOnCallUserAbsenceRes() {}
+
 type UpdateOnCallUserAbsenceNotFound struct {
 	Error OptString `json:"error"`
 }
@@ -35369,6 +41824,22 @@ func (s *UpdateOnCallUserAbsenceUnprocessableEntity) SetErrors(val []string) {
 }
 
 func (*UpdateOnCallUserAbsenceUnprocessableEntity) updateOnCallUserAbsenceRes() {}
+
+type UpdatePostmortemForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdatePostmortemForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdatePostmortemForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdatePostmortemForbidden) updatePostmortemRes() {}
 
 type UpdatePostmortemNotFound struct {
 	Error OptString `json:"error"`
@@ -35774,6 +42245,22 @@ func (s *UpdatePostmortemReqStatus) UnmarshalText(data []byte) error {
 	}
 }
 
+type UpdatePostmortemTemplateByUuidForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdatePostmortemTemplateByUuidForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdatePostmortemTemplateByUuidForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdatePostmortemTemplateByUuidForbidden) updatePostmortemTemplateByUuidRes() {}
+
 type UpdatePostmortemTemplateByUuidNotFound struct {
 	Error OptString `json:"error"`
 }
@@ -35958,6 +42445,22 @@ func (s *UpdatePostmortemTemplateByUuidUnprocessableEntity) SetErrors(val []stri
 
 func (*UpdatePostmortemTemplateByUuidUnprocessableEntity) updatePostmortemTemplateByUuidRes() {}
 
+type UpdatePostmortemTemplateForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdatePostmortemTemplateForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdatePostmortemTemplateForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdatePostmortemTemplateForbidden) updatePostmortemTemplateRes() {}
+
 type UpdatePostmortemTemplateOK struct {
 	// Template content (markdown).
 	Blob string `json:"blob"`
@@ -36053,6 +42556,22 @@ func (s *UpdatePostmortemUnprocessableEntity) SetErrors(val []string) {
 }
 
 func (*UpdatePostmortemUnprocessableEntity) updatePostmortemRes() {}
+
+type UpdateRunbookForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateRunbookForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateRunbookForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateRunbookForbidden) updateRunbookRes() {}
 
 type UpdateRunbookNotFound struct {
 	Error OptString `json:"error"`
@@ -36226,6 +42745,22 @@ func (s *UpdateRunbookUnprocessableEntity) SetErrors(val []string) {
 
 func (*UpdateRunbookUnprocessableEntity) updateRunbookRes() {}
 
+type UpdateServiceArchitectureContextForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateServiceArchitectureContextForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateServiceArchitectureContextForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateServiceArchitectureContextForbidden) updateServiceArchitectureContextRes() {}
+
 type UpdateServiceArchitectureContextNotFound struct {
 	Error OptString `json:"error"`
 }
@@ -36393,6 +42928,22 @@ func (s *UpdateServiceArchitectureContextUnprocessableEntity) SetErrors(val []st
 }
 
 func (*UpdateServiceArchitectureContextUnprocessableEntity) updateServiceArchitectureContextRes() {}
+
+type UpdateServiceLabelForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateServiceLabelForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateServiceLabelForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateServiceLabelForbidden) updateServiceLabelRes() {}
 
 type UpdateServiceLabelNotFound struct {
 	Error OptString `json:"error"`
@@ -36572,6 +43123,22 @@ func (s *UpdateServiceLabelUnprocessableEntity) SetErrors(val []string) {
 }
 
 func (*UpdateServiceLabelUnprocessableEntity) updateServiceLabelRes() {}
+
+type UpdateServiceRunbookRuleForbidden struct {
+	Error string `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *UpdateServiceRunbookRuleForbidden) GetError() string {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *UpdateServiceRunbookRuleForbidden) SetError(val string) {
+	s.Error = val
+}
+
+func (*UpdateServiceRunbookRuleForbidden) updateServiceRunbookRuleRes() {}
 
 type UpdateServiceRunbookRuleNotFound struct {
 	Error OptString `json:"error"`
