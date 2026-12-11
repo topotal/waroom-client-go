@@ -16,6 +16,12 @@ type CreateIncidentMetricsParams struct {
 	UUID uuid.UUID
 }
 
+// CreateOnCallRotationParams is parameters of createOnCallRotation operation.
+type CreateOnCallRotationParams struct {
+	// On-call team UUID.
+	UUID uuid.UUID
+}
+
 // CreateOnCallRotationOverrideParams is parameters of createOnCallRotationOverride operation.
 type CreateOnCallRotationOverrideParams struct {
 	// Rotation UUID.
@@ -62,6 +68,12 @@ type DeleteIncidentDocumentTemplateParams struct {
 // DeleteOnCallEscalationPolicyParams is parameters of deleteOnCallEscalationPolicy operation.
 type DeleteOnCallEscalationPolicyParams struct {
 	// On-call escalation policy UUID.
+	UUID uuid.UUID
+}
+
+// DeleteOnCallRotationParams is parameters of deleteOnCallRotation operation.
+type DeleteOnCallRotationParams struct {
+	// Rotation UUID.
 	UUID uuid.UUID
 }
 
@@ -172,6 +184,12 @@ type GetOnCallEscalationPolicyScheduleParams struct {
 	StartDate OptDate `json:",omitempty,omitzero"`
 	// 終了日（YYYY-MM-DD）。省略時は start_date から 7 日分.
 	EndDate OptDate `json:",omitempty,omitzero"`
+}
+
+// GetOnCallRotationParams is parameters of getOnCallRotation operation.
+type GetOnCallRotationParams struct {
+	// Rotation UUID.
+	UUID uuid.UUID
 }
 
 // GetOnCallRotationOverrideParams is parameters of getOnCallRotationOverride operation.
@@ -428,6 +446,18 @@ type UpdateIncidentStatusParams struct {
 // UpdateOnCallEscalationPolicyParams is parameters of updateOnCallEscalationPolicy operation.
 type UpdateOnCallEscalationPolicyParams struct {
 	// On-call escalation policy UUID.
+	UUID uuid.UUID
+}
+
+// UpdateOnCallRotationParams is parameters of updateOnCallRotation operation.
+type UpdateOnCallRotationParams struct {
+	// Rotation UUID.
+	UUID uuid.UUID
+}
+
+// UpdateOnCallRotationOrderParams is parameters of updateOnCallRotationOrder operation.
+type UpdateOnCallRotationOrderParams struct {
+	// On-call team UUID.
 	UUID uuid.UUID
 }
 

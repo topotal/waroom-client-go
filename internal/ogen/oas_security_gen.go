@@ -12,7 +12,8 @@ import (
 // SecuritySource is provider of security values (tokens, passwords, etc.).
 type SecuritySource interface {
 	// BearerAuth provides bearerAuth security value.
-	// API key authentication via Bearer token.
+	// API key authentication via Bearer token. A read only API key can be used only for GET requests;
+	// other requests return 403.
 	BearerAuth(ctx context.Context, operationName OperationName, client *Client) (BearerAuth, error)
 }
 
@@ -22,6 +23,7 @@ var operationRolesBearerAuth = map[string][]string{
 	CreateIncidentActionItemOperation:              []string{},
 	CreateIncidentMetricsOperation:                 []string{},
 	CreateOnCallEscalationPolicyOperation:          []string{},
+	CreateOnCallRotationOperation:                  []string{},
 	CreateOnCallRotationOverrideOperation:          []string{},
 	CreateOnCallTeamOperation:                      []string{},
 	CreateOnCallTriggerOperation:                   []string{},
@@ -37,6 +39,7 @@ var operationRolesBearerAuth = map[string][]string{
 	DeleteIncidentDescriptionTemplateOperation:     []string{},
 	DeleteIncidentDocumentTemplateOperation:        []string{},
 	DeleteOnCallEscalationPolicyOperation:          []string{},
+	DeleteOnCallRotationOperation:                  []string{},
 	DeleteOnCallRotationOverrideOperation:          []string{},
 	DeleteOnCallTeamOperation:                      []string{},
 	DeleteOnCallTriggerOperation:                   []string{},
@@ -54,6 +57,7 @@ var operationRolesBearerAuth = map[string][]string{
 	GetIncidentDocumentTemplateOperation:           []string{},
 	GetOnCallEscalationPolicyOperation:             []string{},
 	GetOnCallEscalationPolicyScheduleOperation:     []string{},
+	GetOnCallRotationOperation:                     []string{},
 	GetOnCallRotationOverrideOperation:             []string{},
 	GetOnCallSessionOperation:                      []string{},
 	GetOnCallTeamOperation:                         []string{},
@@ -96,6 +100,8 @@ var operationRolesBearerAuth = map[string][]string{
 	UpdateIncidentSeverityOperation:                []string{},
 	UpdateIncidentStatusOperation:                  []string{},
 	UpdateOnCallEscalationPolicyOperation:          []string{},
+	UpdateOnCallRotationOperation:                  []string{},
+	UpdateOnCallRotationOrderOperation:             []string{},
 	UpdateOnCallRotationOverrideOperation:          []string{},
 	UpdateOnCallTeamOperation:                      []string{},
 	UpdateOnCallTriggerOperation:                   []string{},

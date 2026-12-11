@@ -46,6 +46,13 @@ type Invoker interface {
 	//
 	// POST /api/v0/on_call/escalation_policies
 	CreateOnCallEscalationPolicy(ctx context.Context, request *CreateOnCallEscalationPolicyReq) (CreateOnCallEscalationPolicyRes, error)
+	// CreateOnCallRotation invokes createOnCallRotation operation.
+	//
+	// チームにローテーションを 1 件足す。並び順はチームの末尾になる。
+	// 並び順を変えるときは PUT /api/v0/on_call/teams/{uuid}/rotation_order を使う。.
+	//
+	// POST /api/v0/on_call/teams/{uuid}/rotations
+	CreateOnCallRotation(ctx context.Context, request *CreateOnCallRotationReq, params CreateOnCallRotationParams) (CreateOnCallRotationRes, error)
 	// CreateOnCallRotationOverride invokes createOnCallRotationOverride operation.
 	//
 	// ローテーションの代役を登録する。start_at から end_at
@@ -58,7 +65,10 @@ type Invoker interface {
 	CreateOnCallRotationOverride(ctx context.Context, request *CreateOnCallRotationOverrideReq, params CreateOnCallRotationOverrideParams) (CreateOnCallRotationOverrideRes, error)
 	// CreateOnCallTeam invokes createOnCallTeam operation.
 	//
-	// オンコールのチームを、ローテーションつきで作る。.
+	// オンコールのチームを作る。rotations
+	// を省略するか空の配列にすると、ローテーション 0 件のチームを作る
+	// （ローテーションは POST /api/v0/on_call/teams/{uuid}/rotations で 1
+	// 件ずつ足せる）。.
 	//
 	// POST /api/v0/on_call/teams
 	CreateOnCallTeam(ctx context.Context, request *CreateOnCallTeamReq) (CreateOnCallTeamRes, error)
@@ -144,6 +154,15 @@ type Invoker interface {
 	//
 	// DELETE /api/v0/on_call/escalation_policies/{uuid}
 	DeleteOnCallEscalationPolicy(ctx context.Context, params DeleteOnCallEscalationPolicyParams) (DeleteOnCallEscalationPolicyRes, error)
+	// DeleteOnCallRotation invokes deleteOnCallRotation operation.
+	//
+	// ローテーションを、参加者・有効な時間帯・代役の登録ごと削除する。後ろのローテーションの並び順は
+	// 1 つずつ詰める。
+	// チームの最後のローテーションも削除でき、ローテーション 0
+	// 件のチームになる。.
+	//
+	// DELETE /api/v0/on_call/rotations/{uuid}
+	DeleteOnCallRotation(ctx context.Context, params DeleteOnCallRotationParams) (DeleteOnCallRotationRes, error)
 	// DeleteOnCallRotationOverride invokes deleteOnCallRotationOverride operation.
 	//
 	// ローテーションの代役の登録を削除する。.
@@ -258,6 +277,12 @@ type Invoker interface {
 	//
 	// GET /api/v0/on_call/escalation_policies/{uuid}/schedule
 	GetOnCallEscalationPolicySchedule(ctx context.Context, params GetOnCallEscalationPolicyScheduleParams) (GetOnCallEscalationPolicyScheduleRes, error)
+	// GetOnCallRotation invokes getOnCallRotation operation.
+	//
+	// ローテーションを、属するチームの uuid と現在の当番つきで返す。.
+	//
+	// GET /api/v0/on_call/rotations/{uuid}
+	GetOnCallRotation(ctx context.Context, params GetOnCallRotationParams) (GetOnCallRotationRes, error)
 	// GetOnCallRotationOverride invokes getOnCallRotationOverride operation.
 	//
 	// ローテーションの代役の登録を返す。.
@@ -542,6 +567,22 @@ type Invoker interface {
 	//
 	// PATCH /api/v0/on_call/escalation_policies/{uuid}
 	UpdateOnCallEscalationPolicy(ctx context.Context, request *UpdateOnCallEscalationPolicyReq, params UpdateOnCallEscalationPolicyParams) (UpdateOnCallEscalationPolicyRes, error)
+	// UpdateOnCallRotation invokes updateOnCallRotation operation.
+	//
+	// 送った項目だけを更新する。participants / time_slots
+	// は送ったときだけ置き換える。 並び順は変わらない（変えるときは PUT
+	// /api/v0/on_call/teams/{uuid}/rotation_order を使う）。.
+	//
+	// PATCH /api/v0/on_call/rotations/{uuid}
+	UpdateOnCallRotation(ctx context.Context, request *UpdateOnCallRotationReq, params UpdateOnCallRotationParams) (UpdateOnCallRotationRes, error)
+	// UpdateOnCallRotationOrder invokes updateOnCallRotationOrder operation.
+	//
+	// チームのローテーションの並び順だけを変える。ローテーションの追加・削除や、参加者・有効な時間帯の変更はしない。
+	// 並び順は、有効な時間が重なったときの優先順になる（position
+	// が小さい方の当番が呼ばれる）。.
+	//
+	// PUT /api/v0/on_call/teams/{uuid}/rotation_order
+	UpdateOnCallRotationOrder(ctx context.Context, request *UpdateOnCallRotationOrderReq, params UpdateOnCallRotationOrderParams) (UpdateOnCallRotationOrderRes, error)
 	// UpdateOnCallRotationOverride invokes updateOnCallRotationOverride operation.
 	//
 	// 送った項目だけを更新する。reason に null を送ると消える。
@@ -1047,6 +1088,114 @@ func (c *Client) sendCreateOnCallEscalationPolicy(ctx context.Context, request *
 	return result, nil
 }
 
+// CreateOnCallRotation invokes createOnCallRotation operation.
+//
+// チームにローテーションを 1 件足す。並び順はチームの末尾になる。
+// 並び順を変えるときは PUT /api/v0/on_call/teams/{uuid}/rotation_order を使う。.
+//
+// POST /api/v0/on_call/teams/{uuid}/rotations
+func (c *Client) CreateOnCallRotation(ctx context.Context, request *CreateOnCallRotationReq, params CreateOnCallRotationParams) (CreateOnCallRotationRes, error) {
+	res, err := c.sendCreateOnCallRotation(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendCreateOnCallRotation(ctx context.Context, request *CreateOnCallRotationReq, params CreateOnCallRotationParams) (res CreateOnCallRotationRes, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if err := request.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/api/v0/on_call/teams/"
+	{
+		// Encode "uuid" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "uuid",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.UUID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/rotations"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCreateOnCallRotationRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, CreateOnCallRotationOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeCreateOnCallRotationResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // CreateOnCallRotationOverride invokes createOnCallRotationOverride operation.
 //
 // ローテーションの代役を登録する。start_at から end_at
@@ -1160,7 +1309,10 @@ func (c *Client) sendCreateOnCallRotationOverride(ctx context.Context, request *
 
 // CreateOnCallTeam invokes createOnCallTeam operation.
 //
-// オンコールのチームを、ローテーションつきで作る。.
+// オンコールのチームを作る。rotations
+// を省略するか空の配列にすると、ローテーション 0 件のチームを作る
+// （ローテーションは POST /api/v0/on_call/teams/{uuid}/rotations で 1
+// 件ずつ足せる）。.
 //
 // POST /api/v0/on_call/teams
 func (c *Client) CreateOnCallTeam(ctx context.Context, request *CreateOnCallTeamReq) (CreateOnCallTeamRes, error) {
@@ -2467,6 +2619,103 @@ func (c *Client) sendDeleteOnCallEscalationPolicy(ctx context.Context, params De
 	}()
 
 	result, err := decodeDeleteOnCallEscalationPolicyResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// DeleteOnCallRotation invokes deleteOnCallRotation operation.
+//
+// ローテーションを、参加者・有効な時間帯・代役の登録ごと削除する。後ろのローテーションの並び順は
+// 1 つずつ詰める。
+// チームの最後のローテーションも削除でき、ローテーション 0
+// 件のチームになる。.
+//
+// DELETE /api/v0/on_call/rotations/{uuid}
+func (c *Client) DeleteOnCallRotation(ctx context.Context, params DeleteOnCallRotationParams) (DeleteOnCallRotationRes, error) {
+	res, err := c.sendDeleteOnCallRotation(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendDeleteOnCallRotation(ctx context.Context, params DeleteOnCallRotationParams) (res DeleteOnCallRotationRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/api/v0/on_call/rotations/"
+	{
+		// Encode "uuid" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "uuid",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.UUID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, DeleteOnCallRotationOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeDeleteOnCallRotationResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -4194,6 +4443,100 @@ func (c *Client) sendGetOnCallEscalationPolicySchedule(ctx context.Context, para
 	}()
 
 	result, err := decodeGetOnCallEscalationPolicyScheduleResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// GetOnCallRotation invokes getOnCallRotation operation.
+//
+// ローテーションを、属するチームの uuid と現在の当番つきで返す。.
+//
+// GET /api/v0/on_call/rotations/{uuid}
+func (c *Client) GetOnCallRotation(ctx context.Context, params GetOnCallRotationParams) (GetOnCallRotationRes, error) {
+	res, err := c.sendGetOnCallRotation(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendGetOnCallRotation(ctx context.Context, params GetOnCallRotationParams) (res GetOnCallRotationRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/api/v0/on_call/rotations/"
+	{
+		// Encode "uuid" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "uuid",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.UUID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, GetOnCallRotationOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeGetOnCallRotationResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -8833,6 +9176,223 @@ func (c *Client) sendUpdateOnCallEscalationPolicy(ctx context.Context, request *
 	}()
 
 	result, err := decodeUpdateOnCallEscalationPolicyResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// UpdateOnCallRotation invokes updateOnCallRotation operation.
+//
+// 送った項目だけを更新する。participants / time_slots
+// は送ったときだけ置き換える。 並び順は変わらない（変えるときは PUT
+// /api/v0/on_call/teams/{uuid}/rotation_order を使う）。.
+//
+// PATCH /api/v0/on_call/rotations/{uuid}
+func (c *Client) UpdateOnCallRotation(ctx context.Context, request *UpdateOnCallRotationReq, params UpdateOnCallRotationParams) (UpdateOnCallRotationRes, error) {
+	res, err := c.sendUpdateOnCallRotation(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendUpdateOnCallRotation(ctx context.Context, request *UpdateOnCallRotationReq, params UpdateOnCallRotationParams) (res UpdateOnCallRotationRes, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if err := request.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/api/v0/on_call/rotations/"
+	{
+		// Encode "uuid" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "uuid",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.UUID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "PATCH", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeUpdateOnCallRotationRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, UpdateOnCallRotationOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeUpdateOnCallRotationResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// UpdateOnCallRotationOrder invokes updateOnCallRotationOrder operation.
+//
+// チームのローテーションの並び順だけを変える。ローテーションの追加・削除や、参加者・有効な時間帯の変更はしない。
+// 並び順は、有効な時間が重なったときの優先順になる（position
+// が小さい方の当番が呼ばれる）。.
+//
+// PUT /api/v0/on_call/teams/{uuid}/rotation_order
+func (c *Client) UpdateOnCallRotationOrder(ctx context.Context, request *UpdateOnCallRotationOrderReq, params UpdateOnCallRotationOrderParams) (UpdateOnCallRotationOrderRes, error) {
+	res, err := c.sendUpdateOnCallRotationOrder(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendUpdateOnCallRotationOrder(ctx context.Context, request *UpdateOnCallRotationOrderReq, params UpdateOnCallRotationOrderParams) (res UpdateOnCallRotationOrderRes, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if err := request.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/api/v0/on_call/teams/"
+	{
+		// Encode "uuid" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "uuid",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.UUID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/rotation_order"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "PUT", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeUpdateOnCallRotationOrderRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+
+			switch err := c.securityBearerAuth(ctx, UpdateOnCallRotationOrderOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeUpdateOnCallRotationOrderResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

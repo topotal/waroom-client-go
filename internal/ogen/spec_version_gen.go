@@ -3,4 +3,4 @@
 package ogen
 
 // SpecVersion is info.version of the OpenAPI spec this package was generated from.
-const SpecVersion = "0.6.0"
+const SpecVersion = "0.7.0"
