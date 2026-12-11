@@ -53,8 +53,8 @@ func (s *OnCallTeamService) Get(ctx context.Context, params GetOnCallTeamParams)
 	}
 }
 
-// Create creates an on-call team with its rotations. req.Rotations must
-// contain at least one rotation.
+// Create creates an on-call team with its rotations. When req.Rotations is
+// nil or empty, the team is created with no rotations.
 func (s *OnCallTeamService) Create(ctx context.Context, req CreateOnCallTeamReq) (*CreatedOnCallTeam, error) {
 	res, err := s.client.raw.CreateOnCallTeam(ctx, &gen.CreateOnCallTeamReq{Team: req})
 	if err != nil {

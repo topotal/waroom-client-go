@@ -256,6 +256,33 @@ func TestOnCallTeamService_Create(t *testing.T) {
 	assert.Len(t, team.Rotations[0].Participants, 2)
 }
 
+func TestOnCallTeamService_Create_WithoutRotations(t *testing.T) {
+	fixture := testutil.JSONFixtureHandler(t, "testdata/on_call_team_create_response.json", testutil.WithStatus(http.StatusCreated))
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/v0/on_call/teams", func(w http.ResponseWriter, r *http.Request) {
+		var body map[string]any
+		require.NoError(t, json.NewDecoder(r.Body).Decode(&body))
+		// rotations is omitted when nil, and the team is created with no rotations.
+		assert.Equal(t, map[string]any{
+			"team": map[string]any{
+				"name":  "SRE",
+				"color": "FF0000",
+			},
+		}, body)
+
+		fixture(w, r)
+	})
+
+	client, cleanup := newOnCallTeamTestClient(t, mux)
+	defer cleanup()
+
+	team, err := client.OnCallTeams.Create(context.Background(), CreateOnCallTeamReq{Name: "SRE", Color: "FF0000"})
+
+	require.NoError(t, err)
+	require.NotNil(t, team)
+}
+
 func TestOnCallTeamService_Create_Errors(t *testing.T) {
 	tests := []onCallTeamErrorCase{
 		{name: "bad request error", handler: onCallTeamBadRequestHandler, wantAPIErr: onCallTeamBadRequestErr},
