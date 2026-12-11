@@ -58,6 +58,7 @@ type Client struct {
 	OnCallEscalationPolicies    *OnCallEscalationPolicyService
 	OnCallTriggers              *OnCallTriggerService
 	OnCallUserAbsences          *OnCallUserAbsenceService
+	OnCallRotationOverrides     *OnCallRotationOverrideService
 }
 
 // service holds the state shared by all resource services. Each service
@@ -144,5 +145,6 @@ func NewClient(ctx context.Context, opts ...Option) (*Client, error) {
 	c.OnCallEscalationPolicies = (*OnCallEscalationPolicyService)(&c.common)
 	c.OnCallTriggers = (*OnCallTriggerService)(&c.common)
 	c.OnCallUserAbsences = (*OnCallUserAbsenceService)(&c.common)
+	c.OnCallRotationOverrides = (*OnCallRotationOverrideService)(&c.common)
 	return c, nil
 }
