@@ -1,0 +1,15 @@
+{
+  "rotation": {
+    "uuid": "660e8400-e29b-41d4-a716-446655440001",
+    "position": 0,
+    "timezone": "Asia/Tokyo",
+    "started_at": "2026-11-04T18:00:00+09:00",
+    "interval_days": 14,
+    "shift_handoff_wday": 3,
+    "shift_handoff_time": "18:00",
+    "time_slots": [],
+    "participants": [],
+    "on_duty_participant": null,
+    "team_uuid": "550e8400-e29b-41d4-a716-446655440001"
+  }
+}

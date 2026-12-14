@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"testing"
 
+	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 
 	gen "github.com/topotal/waroom-client-go/internal/ogen"
@@ -109,6 +110,21 @@ func TestWriteMethods_Forbidden(t *testing.T) {
 		}},
 		{"OnCallTeams.Delete", "waroom: delete on-call team:", func(c *Client) error {
 			return c.OnCallTeams.Delete(ctx, DeleteOnCallTeamParams{})
+		}},
+		{"OnCallTeams.UpdateRotationOrder", "waroom: reorder on-call team rotations:", func(c *Client) error {
+			_, err := c.OnCallTeams.UpdateRotationOrder(ctx, UpdateOnCallRotationOrderReq{RotationUuids: []uuid.UUID{}}, UpdateOnCallRotationOrderParams{})
+			return err
+		}},
+		{"OnCallRotations.Create", "waroom: create on-call rotation:", func(c *Client) error {
+			_, err := c.OnCallRotations.Create(ctx, CreateOnCallRotationReq{}, CreateOnCallRotationParams{})
+			return err
+		}},
+		{"OnCallRotations.Update", "waroom: update on-call rotation:", func(c *Client) error {
+			_, err := c.OnCallRotations.Update(ctx, UpdateOnCallRotationReq{}, UpdateOnCallRotationParams{})
+			return err
+		}},
+		{"OnCallRotations.Delete", "waroom: delete on-call rotation:", func(c *Client) error {
+			return c.OnCallRotations.Delete(ctx, DeleteOnCallRotationParams{})
 		}},
 		{"OnCallTriggers.Create", "waroom: create on-call trigger:", func(c *Client) error {
 			_, err := c.OnCallTriggers.Create(ctx, newCreateOnCallTriggerReq())

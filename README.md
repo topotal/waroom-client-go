@@ -55,6 +55,7 @@ Access each service through a field on `*waroom.Client` (e.g. `client.Incidents.
 | `Runbooks` | `List`, `Create`, `Get`, `Update`, `Delete` |
 | `IncidentDescriptionTemplate` | `Get`, `Update`, `Delete` |
 | `Users` | `List` |
+| `OnCallRotations` | `Get`, `Create`, `Update`, `Delete` (reorder with `OnCallTeams.UpdateRotationOrder`) |
 
 For convenience, `Incidents` also exposes wrappers that delegate to the canonical services: `ListActionItems` / `CreateActionItem` / `GetActionItem` / `DeleteActionItem` (→ `ActionItems`), `UpdateLabels` (→ `Labels.UpdateIncidentLabels`), and `UpdateService` (→ `Services.UpdateIncidentService`).
 
