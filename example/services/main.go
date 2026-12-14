@@ -31,7 +31,7 @@ func newClient() *waroom.Client {
 	ctx := context.Background()
 
 	client, err := waroom.NewClient(ctx,
-		waroom.WithBaseURL("http://api.staging.waroom.com"),
+		waroom.WithBaseURL("https://api.staging.waroom.com"),
 		// waroom.WithBaseURL("http://127.0.0.1:4010"),
 		waroom.WithUserAgent("waroom-sdk-go/0.0.1"),
 		waroom.WithRequestDump(),
