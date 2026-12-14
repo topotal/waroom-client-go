@@ -104,11 +104,11 @@ The implementation follows OpenAPI Specification standards and provides type-saf
 
 ### Client Configuration
 
-The SDK provides flexible client configuration options:
+The SDK provides flexible client configuration options. `NewClient` sends requests to the production API (`waroom.DefaultBaseURL`, `https://api.app.waroom.com`) by default; `WithBaseURL` takes the host only, without `/api/v0`, since the generated paths already include it:
 
 ```go
 client, err := waroom.NewClient(ctx,
-    waroom.WithBaseURL("https://api.waroom.com/api/v0"),
+    waroom.WithBaseURL("https://api.staging.waroom.com"), // optional; host only
     waroom.WithHTTPClient(customHTTPClient),
     waroom.WithUserAgent("my-app/1.0"),
     waroom.WithRequestDump(),  // Enable request debugging
