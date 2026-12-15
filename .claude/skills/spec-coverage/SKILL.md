@@ -195,7 +195,7 @@ gh api --paginate 'repos/{owner}/{repo}/issues?state=open&per_page=100' \
 
 If there is none (or more than one trusted), tell the user and stop; do not create one without asking.
 
-Rewrite only the `## Coverage (checked <YYYY-MM-DD>)` and `## Candidates` sections. Keep the text above them as it is.
+Rewrite only the `## Coverage (checked <YYYY-MM-DD>)` and `## Candidates` sections. Keep the text above them and the `## Upstream changes` section below them (owned by `/upstream-changes`) as they are.
 
 ```markdown
 ## Coverage (checked <YYYY-MM-DD>)
@@ -221,7 +221,7 @@ Rewrite only the `## Coverage (checked <YYYY-MM-DD>)` and `## Candidates` sectio
 ```
 
 - Coverage values come from the script's `#` header lines. `synced in #<PR>` is the merged PR of the commit printed in `# repo spec: ... (synced in <sha>)`: `gh pr list --state merged --search <sha> --json number -q '.[].number'`
-- Candidates has one row per sub-issue (`gh api 'repos/{owner}/{repo}/issues/<tracking>/sub_issues' -q '.[].number'`). Keep the existing row order (it is the priority order) and append new sub-issues at the end
+- Candidates has one row per sub-issue labeled `api-candidate` (`gh api 'repos/{owner}/{repo}/issues/<tracking>/sub_issues' -q '.[] | select(any(.labels[]; .name == "api-candidate")) | .number'`; `api-change` sub-issues belong to `/upstream-changes`). Keep the existing row order (it is the priority order) and append new sub-issues at the end
 - status: `✅ implemented (#<PR>)` for closed as completed with every op wrapped (PR from `gh issue view <n> --json closedByPullRequestsReferences -q '.closedByPullRequestsReferences[].number'`; keep the PR already in the row if the lookup returns nothing), `🚧 open` for open, `⛔ not planned — <reason>` for closed as not planned, `⚠️ closed but not wrapped` for the inconsistency in step 3
 
 Write the new body to `temp/issue-<tracking>.md`, show the user the `diff` against the current body, then apply it with `gh issue edit <tracking> --body-file temp/issue-<tracking>.md`. If the diff is empty apart from the checked date, still apply it (the date records when coverage was last confirmed).
