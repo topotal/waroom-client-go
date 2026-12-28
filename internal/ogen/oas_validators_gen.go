@@ -6184,6 +6184,17 @@ func (s *GetOnCallSessionOKSession) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
+		if err := s.Kind.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "kind",
+			Error: err,
+		})
+	}
+	if err := func() error {
 		if err := s.Status.Validate(); err != nil {
 			return err
 		}
@@ -6593,6 +6604,17 @@ func (s GetOnCallSessionOKSessionCreatedByStatus) Validate() error {
 	case "invitation_failed":
 		return nil
 	case "deactivated":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s GetOnCallSessionOKSessionKind) Validate() error {
+	switch s {
+	case "escalation":
+		return nil
+	case "oneshot":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
@@ -9429,6 +9451,17 @@ func (s *ListOnCallSessionsOKSessionsItem) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
+		if err := s.Kind.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "kind",
+			Error: err,
+		})
+	}
+	if err := func() error {
 		if err := s.Status.Validate(); err != nil {
 			return err
 		}
@@ -9630,6 +9663,17 @@ func (s ListOnCallSessionsOKSessionsItemCreatedByStatus) Validate() error {
 	case "invitation_failed":
 		return nil
 	case "deactivated":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s ListOnCallSessionsOKSessionsItemKind) Validate() error {
+	switch s {
+	case "escalation":
+		return nil
+	case "oneshot":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
