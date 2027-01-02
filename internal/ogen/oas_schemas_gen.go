@@ -13051,6 +13051,10 @@ func (*GetOnCallSessionOK) getOnCallSessionRes() {}
 // Merged schema.
 type GetOnCallSessionOKSession struct {
 	UUID uuid.UUID `json:"uuid"`
+	// Escalation はエスカレーションポリシーを辿った架電、oneshot は 1
+	// 人だけへの架電。 1 人だけへの架電かどうかは、escalation_policy が null
+	// かどうかではなくこの値で判定する.
+	Kind GetOnCallSessionOKSessionKind `json:"kind"`
 	// Running は架電中、repeating
 	// はエスカレーションを最初からやり直している途中、acked
 	// は誰かが応答した、 exhausted は誰も応答しないまま終わった、cancelled
@@ -13085,6 +13089,11 @@ type GetOnCallSessionOKSession struct {
 // GetUUID returns the value of UUID.
 func (s *GetOnCallSessionOKSession) GetUUID() uuid.UUID {
 	return s.UUID
+}
+
+// GetKind returns the value of Kind.
+func (s *GetOnCallSessionOKSession) GetKind() GetOnCallSessionOKSessionKind {
+	return s.Kind
 }
 
 // GetStatus returns the value of Status.
@@ -13155,6 +13164,11 @@ func (s *GetOnCallSessionOKSession) GetActivities() []GetOnCallSessionOKSessionA
 // SetUUID sets the value of UUID.
 func (s *GetOnCallSessionOKSession) SetUUID(val uuid.UUID) {
 	s.UUID = val
+}
+
+// SetKind sets the value of Kind.
+func (s *GetOnCallSessionOKSession) SetKind(val GetOnCallSessionOKSessionKind) {
+	s.Kind = val
 }
 
 // SetStatus sets the value of Status.
@@ -14108,6 +14122,50 @@ func (s *GetOnCallSessionOKSessionIncident) GetUUID() uuid.UUID {
 // SetUUID sets the value of UUID.
 func (s *GetOnCallSessionOKSessionIncident) SetUUID(val uuid.UUID) {
 	s.UUID = val
+}
+
+// Escalation はエスカレーションポリシーを辿った架電、oneshot は 1
+// 人だけへの架電。 1 人だけへの架電かどうかは、escalation_policy が null
+// かどうかではなくこの値で判定する.
+type GetOnCallSessionOKSessionKind string
+
+const (
+	GetOnCallSessionOKSessionKindEscalation GetOnCallSessionOKSessionKind = "escalation"
+	GetOnCallSessionOKSessionKindOneshot    GetOnCallSessionOKSessionKind = "oneshot"
+)
+
+// AllValues returns all GetOnCallSessionOKSessionKind values.
+func (GetOnCallSessionOKSessionKind) AllValues() []GetOnCallSessionOKSessionKind {
+	return []GetOnCallSessionOKSessionKind{
+		GetOnCallSessionOKSessionKindEscalation,
+		GetOnCallSessionOKSessionKindOneshot,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s GetOnCallSessionOKSessionKind) MarshalText() ([]byte, error) {
+	switch s {
+	case GetOnCallSessionOKSessionKindEscalation:
+		return []byte(s), nil
+	case GetOnCallSessionOKSessionKindOneshot:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *GetOnCallSessionOKSessionKind) UnmarshalText(data []byte) error {
+	switch GetOnCallSessionOKSessionKind(data) {
+	case GetOnCallSessionOKSessionKindEscalation:
+		*s = GetOnCallSessionOKSessionKindEscalation
+		return nil
+	case GetOnCallSessionOKSessionKindOneshot:
+		*s = GetOnCallSessionOKSessionKindOneshot
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // オンコールを呼び出した起点.
@@ -20422,6 +20480,10 @@ func (s *ListOnCallSessionsOKResponseMetadata) SetTotalCount(val int) {
 
 type ListOnCallSessionsOKSessionsItem struct {
 	UUID uuid.UUID `json:"uuid"`
+	// Escalation はエスカレーションポリシーを辿った架電、oneshot は 1
+	// 人だけへの架電。 1 人だけへの架電かどうかは、escalation_policy が null
+	// かどうかではなくこの値で判定する.
+	Kind ListOnCallSessionsOKSessionsItemKind `json:"kind"`
 	// Running は架電中、repeating
 	// はエスカレーションを最初からやり直している途中、acked
 	// は誰かが応答した、 exhausted は誰も応答しないまま終わった、cancelled
@@ -20455,6 +20517,11 @@ type ListOnCallSessionsOKSessionsItem struct {
 // GetUUID returns the value of UUID.
 func (s *ListOnCallSessionsOKSessionsItem) GetUUID() uuid.UUID {
 	return s.UUID
+}
+
+// GetKind returns the value of Kind.
+func (s *ListOnCallSessionsOKSessionsItem) GetKind() ListOnCallSessionsOKSessionsItemKind {
+	return s.Kind
 }
 
 // GetStatus returns the value of Status.
@@ -20520,6 +20587,11 @@ func (s *ListOnCallSessionsOKSessionsItem) GetCreatedAt() time.Time {
 // SetUUID sets the value of UUID.
 func (s *ListOnCallSessionsOKSessionsItem) SetUUID(val uuid.UUID) {
 	s.UUID = val
+}
+
+// SetKind sets the value of Kind.
+func (s *ListOnCallSessionsOKSessionsItem) SetKind(val ListOnCallSessionsOKSessionsItemKind) {
+	s.Kind = val
 }
 
 // SetStatus sets the value of Status.
@@ -20947,6 +21019,50 @@ func (s *ListOnCallSessionsOKSessionsItemIncident) GetUUID() uuid.UUID {
 // SetUUID sets the value of UUID.
 func (s *ListOnCallSessionsOKSessionsItemIncident) SetUUID(val uuid.UUID) {
 	s.UUID = val
+}
+
+// Escalation はエスカレーションポリシーを辿った架電、oneshot は 1
+// 人だけへの架電。 1 人だけへの架電かどうかは、escalation_policy が null
+// かどうかではなくこの値で判定する.
+type ListOnCallSessionsOKSessionsItemKind string
+
+const (
+	ListOnCallSessionsOKSessionsItemKindEscalation ListOnCallSessionsOKSessionsItemKind = "escalation"
+	ListOnCallSessionsOKSessionsItemKindOneshot    ListOnCallSessionsOKSessionsItemKind = "oneshot"
+)
+
+// AllValues returns all ListOnCallSessionsOKSessionsItemKind values.
+func (ListOnCallSessionsOKSessionsItemKind) AllValues() []ListOnCallSessionsOKSessionsItemKind {
+	return []ListOnCallSessionsOKSessionsItemKind{
+		ListOnCallSessionsOKSessionsItemKindEscalation,
+		ListOnCallSessionsOKSessionsItemKindOneshot,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ListOnCallSessionsOKSessionsItemKind) MarshalText() ([]byte, error) {
+	switch s {
+	case ListOnCallSessionsOKSessionsItemKindEscalation:
+		return []byte(s), nil
+	case ListOnCallSessionsOKSessionsItemKindOneshot:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ListOnCallSessionsOKSessionsItemKind) UnmarshalText(data []byte) error {
+	switch ListOnCallSessionsOKSessionsItemKind(data) {
+	case ListOnCallSessionsOKSessionsItemKindEscalation:
+		*s = ListOnCallSessionsOKSessionsItemKindEscalation
+		return nil
+	case ListOnCallSessionsOKSessionsItemKindOneshot:
+		*s = ListOnCallSessionsOKSessionsItemKindOneshot
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // オンコールを呼び出した起点.

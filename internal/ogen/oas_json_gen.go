@@ -40050,6 +40050,10 @@ func (s *GetOnCallSessionOKSession) encodeFields(e *jx.Encoder) {
 		json.EncodeUUID(e, s.UUID)
 	}
 	{
+		e.FieldStart("kind")
+		s.Kind.Encode(e)
+	}
+	{
 		e.FieldStart("status")
 		s.Status.Encode(e)
 	}
@@ -40107,21 +40111,22 @@ func (s *GetOnCallSessionOKSession) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfGetOnCallSessionOKSession = [14]string{
+var jsonFieldsNameOfGetOnCallSessionOKSession = [15]string{
 	0:  "uuid",
-	1:  "status",
-	2:  "source",
-	3:  "current_step_position",
-	4:  "current_repeat",
-	5:  "incident",
-	6:  "escalation_policy",
-	7:  "target_user",
-	8:  "trigger",
-	9:  "created_by",
-	10: "acked_by",
-	11: "acked_at",
-	12: "created_at",
-	13: "activities",
+	1:  "kind",
+	2:  "status",
+	3:  "source",
+	4:  "current_step_position",
+	5:  "current_repeat",
+	6:  "incident",
+	7:  "escalation_policy",
+	8:  "target_user",
+	9:  "trigger",
+	10: "created_by",
+	11: "acked_by",
+	12: "acked_at",
+	13: "created_at",
+	14: "activities",
 }
 
 // Decode decodes GetOnCallSessionOKSession from json.
@@ -40145,8 +40150,18 @@ func (s *GetOnCallSessionOKSession) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"uuid\"")
 			}
-		case "status":
+		case "kind":
 			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Kind.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"kind\"")
+			}
+		case "status":
+			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
 				if err := s.Status.Decode(d); err != nil {
 					return err
@@ -40156,7 +40171,7 @@ func (s *GetOnCallSessionOKSession) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"status\"")
 			}
 		case "source":
-			requiredBitSet[0] |= 1 << 2
+			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
 				if err := s.Source.Decode(d); err != nil {
 					return err
@@ -40166,7 +40181,7 @@ func (s *GetOnCallSessionOKSession) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"source\"")
 			}
 		case "current_step_position":
-			requiredBitSet[0] |= 1 << 3
+			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
 				v, err := d.Int()
 				s.CurrentStepPosition = int(v)
@@ -40178,7 +40193,7 @@ func (s *GetOnCallSessionOKSession) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"current_step_position\"")
 			}
 		case "current_repeat":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Int()
 				s.CurrentRepeat = int(v)
@@ -40190,7 +40205,7 @@ func (s *GetOnCallSessionOKSession) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"current_repeat\"")
 			}
 		case "incident":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				if err := s.Incident.Decode(d); err != nil {
 					return err
@@ -40200,7 +40215,7 @@ func (s *GetOnCallSessionOKSession) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"incident\"")
 			}
 		case "escalation_policy":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				if err := s.EscalationPolicy.Decode(d); err != nil {
 					return err
@@ -40210,7 +40225,7 @@ func (s *GetOnCallSessionOKSession) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"escalation_policy\"")
 			}
 		case "target_user":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				if err := s.TargetUser.Decode(d); err != nil {
 					return err
@@ -40220,7 +40235,7 @@ func (s *GetOnCallSessionOKSession) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"target_user\"")
 			}
 		case "trigger":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				if err := s.Trigger.Decode(d); err != nil {
 					return err
@@ -40230,7 +40245,7 @@ func (s *GetOnCallSessionOKSession) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"trigger\"")
 			}
 		case "created_by":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				if err := s.CreatedBy.Decode(d); err != nil {
 					return err
@@ -40240,7 +40255,7 @@ func (s *GetOnCallSessionOKSession) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"created_by\"")
 			}
 		case "acked_by":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				if err := s.AckedBy.Decode(d); err != nil {
 					return err
@@ -40250,7 +40265,7 @@ func (s *GetOnCallSessionOKSession) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"acked_by\"")
 			}
 		case "acked_at":
-			requiredBitSet[1] |= 1 << 3
+			requiredBitSet[1] |= 1 << 4
 			if err := func() error {
 				if err := s.AckedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
@@ -40260,7 +40275,7 @@ func (s *GetOnCallSessionOKSession) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"acked_at\"")
 			}
 		case "created_at":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
@@ -40272,7 +40287,7 @@ func (s *GetOnCallSessionOKSession) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"created_at\"")
 			}
 		case "activities":
-			requiredBitSet[1] |= 1 << 5
+			requiredBitSet[1] |= 1 << 6
 			if err := func() error {
 				s.Activities = make([]GetOnCallSessionOKSessionActivitiesItem, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -40300,7 +40315,7 @@ func (s *GetOnCallSessionOKSession) Decode(d *jx.Decoder) error {
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
 		0b11111111,
-		0b00111111,
+		0b01111111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -42014,6 +42029,46 @@ func (s *GetOnCallSessionOKSessionIncident) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *GetOnCallSessionOKSessionIncident) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetOnCallSessionOKSessionKind as json.
+func (s GetOnCallSessionOKSessionKind) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes GetOnCallSessionOKSessionKind from json.
+func (s *GetOnCallSessionOKSessionKind) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetOnCallSessionOKSessionKind to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch GetOnCallSessionOKSessionKind(v) {
+	case GetOnCallSessionOKSessionKindEscalation:
+		*s = GetOnCallSessionOKSessionKindEscalation
+	case GetOnCallSessionOKSessionKindOneshot:
+		*s = GetOnCallSessionOKSessionKindOneshot
+	default:
+		*s = GetOnCallSessionOKSessionKind(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s GetOnCallSessionOKSessionKind) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetOnCallSessionOKSessionKind) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -59469,6 +59524,10 @@ func (s *ListOnCallSessionsOKSessionsItem) encodeFields(e *jx.Encoder) {
 		json.EncodeUUID(e, s.UUID)
 	}
 	{
+		e.FieldStart("kind")
+		s.Kind.Encode(e)
+	}
+	{
 		e.FieldStart("status")
 		s.Status.Encode(e)
 	}
@@ -59518,20 +59577,21 @@ func (s *ListOnCallSessionsOKSessionsItem) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfListOnCallSessionsOKSessionsItem = [13]string{
+var jsonFieldsNameOfListOnCallSessionsOKSessionsItem = [14]string{
 	0:  "uuid",
-	1:  "status",
-	2:  "source",
-	3:  "current_step_position",
-	4:  "current_repeat",
-	5:  "incident",
-	6:  "escalation_policy",
-	7:  "target_user",
-	8:  "trigger",
-	9:  "created_by",
-	10: "acked_by",
-	11: "acked_at",
-	12: "created_at",
+	1:  "kind",
+	2:  "status",
+	3:  "source",
+	4:  "current_step_position",
+	5:  "current_repeat",
+	6:  "incident",
+	7:  "escalation_policy",
+	8:  "target_user",
+	9:  "trigger",
+	10: "created_by",
+	11: "acked_by",
+	12: "acked_at",
+	13: "created_at",
 }
 
 // Decode decodes ListOnCallSessionsOKSessionsItem from json.
@@ -59555,8 +59615,18 @@ func (s *ListOnCallSessionsOKSessionsItem) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"uuid\"")
 			}
-		case "status":
+		case "kind":
 			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Kind.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"kind\"")
+			}
+		case "status":
+			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
 				if err := s.Status.Decode(d); err != nil {
 					return err
@@ -59566,7 +59636,7 @@ func (s *ListOnCallSessionsOKSessionsItem) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"status\"")
 			}
 		case "source":
-			requiredBitSet[0] |= 1 << 2
+			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
 				if err := s.Source.Decode(d); err != nil {
 					return err
@@ -59576,7 +59646,7 @@ func (s *ListOnCallSessionsOKSessionsItem) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"source\"")
 			}
 		case "current_step_position":
-			requiredBitSet[0] |= 1 << 3
+			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
 				v, err := d.Int()
 				s.CurrentStepPosition = int(v)
@@ -59588,7 +59658,7 @@ func (s *ListOnCallSessionsOKSessionsItem) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"current_step_position\"")
 			}
 		case "current_repeat":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				v, err := d.Int()
 				s.CurrentRepeat = int(v)
@@ -59600,7 +59670,7 @@ func (s *ListOnCallSessionsOKSessionsItem) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"current_repeat\"")
 			}
 		case "incident":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
 				if err := s.Incident.Decode(d); err != nil {
 					return err
@@ -59610,7 +59680,7 @@ func (s *ListOnCallSessionsOKSessionsItem) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"incident\"")
 			}
 		case "escalation_policy":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				if err := s.EscalationPolicy.Decode(d); err != nil {
 					return err
@@ -59620,7 +59690,7 @@ func (s *ListOnCallSessionsOKSessionsItem) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"escalation_policy\"")
 			}
 		case "target_user":
-			requiredBitSet[0] |= 1 << 7
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				if err := s.TargetUser.Decode(d); err != nil {
 					return err
@@ -59630,7 +59700,7 @@ func (s *ListOnCallSessionsOKSessionsItem) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"target_user\"")
 			}
 		case "trigger":
-			requiredBitSet[1] |= 1 << 0
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				if err := s.Trigger.Decode(d); err != nil {
 					return err
@@ -59640,7 +59710,7 @@ func (s *ListOnCallSessionsOKSessionsItem) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"trigger\"")
 			}
 		case "created_by":
-			requiredBitSet[1] |= 1 << 1
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				if err := s.CreatedBy.Decode(d); err != nil {
 					return err
@@ -59650,7 +59720,7 @@ func (s *ListOnCallSessionsOKSessionsItem) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"created_by\"")
 			}
 		case "acked_by":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				if err := s.AckedBy.Decode(d); err != nil {
 					return err
@@ -59660,7 +59730,7 @@ func (s *ListOnCallSessionsOKSessionsItem) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"acked_by\"")
 			}
 		case "acked_at":
-			requiredBitSet[1] |= 1 << 3
+			requiredBitSet[1] |= 1 << 4
 			if err := func() error {
 				if err := s.AckedAt.Decode(d, json.DecodeDateTime); err != nil {
 					return err
@@ -59670,7 +59740,7 @@ func (s *ListOnCallSessionsOKSessionsItem) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"acked_at\"")
 			}
 		case "created_at":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				v, err := json.DecodeDateTime(d)
 				s.CreatedAt = v
@@ -59692,7 +59762,7 @@ func (s *ListOnCallSessionsOKSessionsItem) Decode(d *jx.Decoder) error {
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
 		0b11111111,
-		0b00011111,
+		0b00111111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -60619,6 +60689,46 @@ func (s *ListOnCallSessionsOKSessionsItemIncident) MarshalJSON() ([]byte, error)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *ListOnCallSessionsOKSessionsItemIncident) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ListOnCallSessionsOKSessionsItemKind as json.
+func (s ListOnCallSessionsOKSessionsItemKind) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes ListOnCallSessionsOKSessionsItemKind from json.
+func (s *ListOnCallSessionsOKSessionsItemKind) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ListOnCallSessionsOKSessionsItemKind to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch ListOnCallSessionsOKSessionsItemKind(v) {
+	case ListOnCallSessionsOKSessionsItemKindEscalation:
+		*s = ListOnCallSessionsOKSessionsItemKindEscalation
+	case ListOnCallSessionsOKSessionsItemKindOneshot:
+		*s = ListOnCallSessionsOKSessionsItemKindOneshot
+	default:
+		*s = ListOnCallSessionsOKSessionsItemKind(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s ListOnCallSessionsOKSessionsItemKind) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ListOnCallSessionsOKSessionsItemKind) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

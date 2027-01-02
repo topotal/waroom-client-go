@@ -2,7 +2,7 @@
 openapi: 3.1.0
 info:
   title: Waroom V0 Public API
-  version: 0.7.0
+  version: 0.7.1
   description: Public API for Waroom incident management
 servers:
 - url: https://api.app.waroom.com
@@ -12589,6 +12589,7 @@ paths:
                       type: object
                       required:
                       - uuid
+                      - kind
                       - status
                       - source
                       - current_step_position
@@ -12605,6 +12606,14 @@ paths:
                         uuid:
                           type: string
                           format: uuid
+                        kind:
+                          type: string
+                          enum:
+                          - escalation
+                          - oneshot
+                          description: |
+                            escalation はエスカレーションポリシーを辿った架電、oneshot は 1 人だけへの架電。
+                            1 人だけへの架電かどうかは、escalation_policy が null かどうかではなくこの値で判定する
                         status:
                           type: string
                           enum:
@@ -12903,6 +12912,7 @@ paths:
                     - type: object
                       required:
                       - uuid
+                      - kind
                       - status
                       - source
                       - current_step_position
@@ -12919,6 +12929,14 @@ paths:
                         uuid:
                           type: string
                           format: uuid
+                        kind:
+                          type: string
+                          enum:
+                          - escalation
+                          - oneshot
+                          description: |
+                            escalation はエスカレーションポリシーを辿った架電、oneshot は 1 人だけへの架電。
+                            1 人だけへの架電かどうかは、escalation_policy が null かどうかではなくこの値で判定する
                         status:
                           type: string
                           enum:
