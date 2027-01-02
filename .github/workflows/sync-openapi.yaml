@@ -5,9 +5,9 @@ name: Sync OpenAPI Spec
 # Two jobs, so that App access never shares a job with repository code:
 # - generate runs task gen (Taskfile, aqua tools, ogen) with no environment and a
 #   read-only GITHUB_TOKEN, and hands the result over as an artifact.
-# - publish can authenticate as the App (id-token: write in the release environment)
-#   and only copies the artifact into place, commits it and opens the PR. It must not
-#   run repository code: any code in the job could request an App token.
+# - publish can authenticate as the App (id-token: write) and only copies the artifact
+#   into place, commits it and opens the PR. It must not run repository code: any code
+#   in the job could request an App token.
 
 on:
   schedule:
