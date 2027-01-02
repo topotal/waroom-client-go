@@ -19,14 +19,16 @@ jobs:
     environment: release
     permissions:
       contents: write
+      id-token: write # authenticates as the App, see below
     steps:
+      # The App trusts this workflow's OIDC token (workload federation), so there is no private key.
+      # Any code in this job could request an App token: do not run repository code here.
       # The App must be a bypass actor of the release-tag ruleset to push v* tags
       - name: Generate token
         id: app-token
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.WAROOM_ECOSYSTEM_APP_CLIENT_ID }}
-          private-key: ${{ secrets.WAROOM_ECOSYSTEM_APP_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
           permission-issues: read
